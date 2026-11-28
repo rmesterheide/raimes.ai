@@ -61,7 +61,7 @@ The service in VCF Automation uses the same ArgoCD operator as the ArgoCD Superv
 
 The upper three rows belong to NVIDIA AI Enterprise. The joint offering of both vendors is called VMware Private AI Foundation with NVIDIA, and its [documentation](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1.html) covers most of the lower rows.
 
-Each vendor supports its own parts. The NVIDIA rows are part of NVIDIA AI Enterprise, and a subscription [includes NVIDIA's support services](https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/licensing.html). The VCF rows are Broadcom products with Broadcom support. Broadcom lists the licenses that the joint offering needs on the page [Requirements for Deploying VMware Private AI Foundation with NVIDIA](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/deploying-private-ai-foundation-with-nvidia/requirements-for-deploying-private-ai-foundation-with-nvidia.html). For the support terms, please use the documentation of both vendors.
+Each vendor supports its own parts. The NVIDIA rows are part of NVIDIA AI Enterprise, and a subscription [includes NVIDIA's support services](https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/licensing.html). The VCF rows are Broadcom products with Broadcom support. The page [Requirements for Deploying VMware Private AI Foundation with NVIDIA](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/deploying-private-ai-foundation-with-nvidia/requirements-for-deploying-private-ai-foundation-with-nvidia.html) lists the licenses that the joint offering needs. For the support terms, please use the documentation of both vendors.
 
 Two things in this post are not covered by vendor support. The evaluation license that my lab uses does not include NVIDIA Enterprise Support. The chart and the blueprint in my repository are lab examples, not a product.
 
@@ -69,7 +69,7 @@ Two things in this post are not covered by vendor support. The evaluation licens
 
 These steps are the work of the platform team. A consumer does not see them.
 
-**1. A VKS cluster with a GPU worker.** I ordered it from the catalog item AI Kubernetes Cluster, which the [Private AI Foundation Quickstart](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/deploying-private-ai-foundation-with-nvidia/finalizing-the-setup-for-deep-learning-vms-and-vks-cluster-with-gpu/how-do-i-use-the-paif-quickstart-in-aria-automation.html) creates. I named the deployment `nim-cluster`. The order took under 12 minutes. It built one control plane node and one worker node with the whole card as a 24 GB slice, and it installed NVIDIA's GPU Operator and the vGPU guest driver. I did not install a driver by hand.
+**1. A VKS cluster with a GPU worker.** I ordered it from the catalog item AI Kubernetes Cluster, which the [Private AI Foundation Quickstart](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/deploying-private-ai-foundation-with-nvidia/finalizing-the-setup-for-deep-learning-vms-and-vks-cluster-with-gpu/how-do-i-use-the-paif-quickstart-in-aria-automation.html) creates. I named the deployment `nim-cluster`. The order took about 12 minutes. It built one control plane node and one worker node with the whole card as a 24 GB slice, and it installed NVIDIA's GPU Operator and the vGPU guest driver. I did not install a driver by hand.
 
 ![The deployment nim-cluster in VCF Automation with the status Create Successful, created at 9:05:21 AM and last updated at 9:17:41 AM, from the catalog item AI Kubernetes Cluster. The page states that the cluster comes with the NVIDIA GPU operator.](/images/nvidia-nim-as-a-catalog-item-in-vcf-automation-part-2/cluster-deployment.png)
 
@@ -89,7 +89,7 @@ The operator was running after 17 seconds. The Pod Security label on the namespa
 
 **3. A namespace with two secrets.** The NIM needs a key for NGC, the registry of NVIDIA, once to pull the image and once to download the model. I created the namespace `nim` with the Pod Security label `privileged` and two secrets that the NIM Operator documentation names: `ngc-secret` for the image pull and `ngc-api-secret` with the key `NGC_API_KEY`. The key is typed once by the platform team. It is not in Git, and it is not in the order form.
 
-In my lab these are two Kubernetes secrets that I created by hand. On a shared platform I would keep the key in a central secret store and let the cluster read it from there. Then the key is rotated and audited in one place. Broadcom documents the [Secret Store Service](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/using-secret-store-service-with-vsphere-supervisor.html) for this: a central service for secrets that pods in VKS clusters can consume. I have not installed it yet.
+In my lab these are two Kubernetes secrets that I created by hand. On a shared platform, one option is a central secret store that the cluster reads the key from. With it, the key is rotated and audited in one place. The documentation of the [Secret Store Service](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/using-secret-store-service-with-vsphere-supervisor.html) describes it as a central service for secrets that pods in VKS clusters can consume. I have not installed it yet.
 
 **4. An ArgoCD project.** The project limits what an order can do: one repository, one cluster, one namespace, and three kinds of objects (`NIMCache`, `NIMService` and `Service`). Its destination is the API address that the attached cluster shows in its status, as in the last step of part 1.
 
@@ -155,7 +155,7 @@ Before I wrote the chart, I started three Nemotron NIMs in a VM with Docker, fir
 | Nemotron Nano 9B v2, version 1.12.2 | 16-bit weights, 17.3 GiB | needs more memory at start than the 24 GB slice offers, seen in three runs |
 | Nemotron 3 Nano, version 2.1.7 | BF16 from 80 GB, 8-bit weights (FP8) from 34 GB, NVIDIA's 4-bit format (NVFP4) from 21 GB for cards of the Blackwell generation | made for larger and newer cards than an RTX A5000 |
 
-For my card the result is one model: the 8B with 16-bit weights on the whole card. A 12 GB slice was too small for all three. These numbers describe one workstation card with 24 GB. A card with 48 GB or more should have more choices in the same list, but I have not measured that.
+For my card the result is one model: the 8B with 16-bit weights on the whole card. A 12 GB slice was too small for all three. These numbers describe one workstation card with 24 GB. A card with 48 GB or more may have more choices in the same list, but I have not measured that.
 
 Three sizing notes from these runs:
 
@@ -244,9 +244,9 @@ Three details in this file need an explanation.
 
 **The finalizer.** When a user deletes the order, ArgoCD removes the NIM and the service from the cluster before the `Application` object goes away. In my lab the NIM, the service and the gateway route were gone 70 seconds after the delete. The cache stayed, as the annotation in the chart says.
 
-**The route.** It is the same kind of object that the PAIS documentation describes in [Connect to a Remote Model Running in the Cloud](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/what-is-private-ai-services/connect-to-a-remote-model-running-in-the-cloud.html). Here the backend is the NIM in my own cluster. A NIM speaks the OpenAI API, so the engine is `OpenAI`, and the route needs no `auth` block. The token check happens at the gateway. The gateway is the only caller the NIM address needs, so on a shared platform I would allow only the gateway to reach it.
+**The route.** It is the same kind of object that the PAIS documentation describes in [Connect to a Remote Model Running in the Cloud](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/what-is-private-ai-services/connect-to-a-remote-model-running-in-the-cloud.html). Here the backend is the NIM in my own cluster. A NIM speaks the OpenAI API, so the engine is `OpenAI`, and the route needs no `auth` block. The token check happens at the gateway. Only the gateway needs to reach the NIM address. On a shared platform, a network rule can limit access to the gateway.
 
-The full blueprint is in the repository. Broadcom documents blueprints in [Managing Blueprints in VCF Automation](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/organization-management/managing-blueprints-in-vcf-automation.html).
+The full blueprint is in the repository. Blueprints are described in [Managing Blueprints in VCF Automation](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/organization-management/managing-blueprints-in-vcf-automation.html).
 
 ## Where Git comes in
 
@@ -339,7 +339,7 @@ The gateway listed the new name next to the three other routes of the lab. An ap
 
 The speed was the same on both paths: 33 tokens per second directly at the NIM, 34 through the gateway. All prompts were short, so the ratio of tokens in to tokens out is between about 1:1.4 and 1:11. I made the gateway calls with the token of my administrator account.
 
-Four parallel requests gave almost four times the throughput of one request. For a small team that shares one endpoint, the number for parallel requests is the more useful one.
+Four parallel requests gave almost four times the throughput of one request. For a small team that shares one endpoint, the number for parallel requests shows what the card delivers when several people use it at the same time.
 
 ## What I build next
 
