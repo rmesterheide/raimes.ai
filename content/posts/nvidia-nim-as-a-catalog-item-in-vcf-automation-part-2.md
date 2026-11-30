@@ -365,3 +365,5 @@ The pages for single steps are linked in the text. These are the entry points:
 - Broadcom: [Installing and Configuring the Argo CD Service in VCF and vSphere](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/using-argo-cd-service.html)
 - William Lam: [VCF 9.1.1 - Single ESX Host for VCF Fleet, VCF Workload Domain or VCF Cluster](https://williamlam.com/2026/09/vcf-9-1-1-single-esx-host-for-vcf-fleet-vcf-workload-domain-or-vcf-cluster.html), the guide my lab is built along
 - Christian Ferber: [VMware Private AI Services - a beginner's experience](https://vrealize.it/2026/11/10/9973/), an install guide for Private AI Services with VCF Automation on vrealize.it
+
+Christian Ferber reviewed this post before it was published. Thank you, Christian.
