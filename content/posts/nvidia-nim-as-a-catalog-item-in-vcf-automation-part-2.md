@@ -1,6 +1,6 @@
 ---
 title: "GitOps for Private AI with VCF Automation, part 2: NVIDIA NIM as a catalog item, rolled out by ArgoCD and connected to Private AI Services"
-date: 2026-11-24T21:55:00+01:00
+date: 2026-12-01T07:29:26+01:00
 draft: false
 written_with_claude: true
 cover:
@@ -9,16 +9,7 @@ cover:
 categories: ["vmware"]
 tags: ["gitops", "argo-cd", "vcf-automation", "nvidia-nim", "private-ai", "homelab"]
 summary: "A catalog item in VMware Cloud Foundation Automation that rolls out an NVIDIA NIM through ArgoCD: the NIM Operator runs the Nemotron model on a virtual GPU slice, and the gateway of Private AI Services makes it available under one name. Lab example: with two health checks, the catalog reports success 21 seconds after the NIM gives its first answer."
-url: /review/nim-catalog-item-5e6c03d063/
-review_draft: true
-build:
-  list: never
-  render: always
-sitemap:
-  disable: true
 ---
-
-<div class="review-draft"><strong>Review draft, not published.</strong> This text is shared with a few readers for comments before it goes on the blog. Please do not forward the link. Comments by mail are welcome: use the "Found an error? Mail me" link at the end of the page.</div>
 
 An organization user opens the catalog of VMware Cloud Foundation (VCF) Automation, selects the item NVIDIA NIM Endpoint, picks a model, types a name and clicks Submit. Two and a half minutes later the order is done, and the model answers under that name at the gateway of Private AI Services (PAIS). The model weights were already in a cache at that point. The form does not ask for a key or a password.
 
