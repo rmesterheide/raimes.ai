@@ -17,6 +17,7 @@
   });
 </script>
 {{- end }}
+{{- partial "season.html" . }}
 {{- /* Page-view counter (2026-10-18): one POST per page view to static/stats/hit.php, which keeps a number per day and nothing else (no cookie, no IP, no referrer; see /privacy/). Production builds only, so the Hugo preview on the Mini counts nothing; the hostname guard covers stray copies. */ -}}
 {{- if hugo.IsProduction }}
 <script>

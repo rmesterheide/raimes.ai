@@ -1,0 +1,62 @@
+{{- /* Seasonal touch (2026-12-06, preview only until Raiko approves). Winter (Dec to Feb): a few soft
+       snowflakes fall once in the side margins next to the reading column and then stop, plus a small
+       still mark next to the site title. No third-party script, no cookie, no storage.
+       Rules: never over the text column (wide screens only), no motion with prefers-reduced-motion,
+       not on the building-block page and not on review drafts. Topic colours stay untouched.
+       The footer partial is cached per page kind, so the two exclusions are checked in the script by path.
+       Test on any page with ?season=winter or ?season=off. Other seasons are not built yet. */ -}}
+<style>
+  :root { --season-flake: #8fa9bf; --season-flake-alpha: 0.5; }
+  .dark { --season-flake: #e6eef3; --season-flake-alpha: 0.42; }
+  .season-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .season-flake { position: absolute; top: -12px; border-radius: 50%; background: var(--season-flake); opacity: 0;
+    animation: season-fall linear 1 both; will-change: transform, opacity; }
+  @keyframes season-fall {
+    0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+    8%   { opacity: var(--season-flake-alpha); }
+    50%  { transform: translate3d(var(--drift), 52vh, 0); }
+    85%  { opacity: var(--season-flake-alpha); }
+    100% { transform: translate3d(0, 104vh, 0); opacity: 0; }
+  }
+  [data-season="winter"] .logo a::after { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-left: 0.45em;
+    vertical-align: 0.5em; background: var(--season-flake); opacity: 0.8;
+    -webkit-mask: var(--season-mark) center / contain no-repeat; mask: var(--season-mark) center / contain no-repeat; }
+  :root { --season-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 6l-2.5-2M12 6l2.5-2M12 18l-2.5 2M12 18l2.5 2'/%3E%3C/svg%3E"); }
+  @media (prefers-reduced-motion: reduce) { .season-layer { display: none; } }
+</style>
+<script>
+  (() => {
+    if (/^\/(building-block|review)\//.test(location.pathname)) return;
+    const forced = new URLSearchParams(location.search).get("season");
+    const month = new Date().getMonth();
+    const season = forced || (month === 11 || month <= 1 ? "winter" : "");
+    if (season !== "winter") return;
+    document.documentElement.dataset.season = "winter";
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Flakes only in the free margins beside the 720 px text column.
+    const margin = innerWidth / 2 - 400;
+    if (margin < 150) return;
+    const layer = document.createElement("div");
+    layer.className = "season-layer";
+    layer.setAttribute("aria-hidden", "true");
+    const count = 8;
+    let longest = 0;
+    for (let i = 0; i < count; i++) {
+      const flake = document.createElement("span");
+      flake.className = "season-flake";
+      const size = 4 + Math.random() * 4;
+      const offset = 20 + Math.random() * (margin - 40);
+      const x = i % 2 ? innerWidth - offset : offset;
+      const duration = 13 + Math.random() * 8;
+      const delay = Math.random() * 7;
+      longest = Math.max(longest, duration + delay);
+      flake.style.cssText = `left:${x}px;width:${size}px;height:${size}px;` +
+        `--drift:${(Math.random() * 50 - 25).toFixed(0)}px;` +
+        `animation-duration:${duration.toFixed(1)}s;animation-delay:${delay.toFixed(1)}s;` +
+        (size > 6 ? "filter:blur(1px);" : "");
+      layer.appendChild(flake);
+    }
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), (longest + 1) * 1000);
+  })();
+</script>
