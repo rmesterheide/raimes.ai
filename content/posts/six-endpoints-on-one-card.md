@@ -12,6 +12,8 @@ summary: "Third piece of part 4. The RTX A5000 is cut into six 4 GB vGPU slices,
 linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7523287868069298176/"
 ---
 
+{{< naming-note >}}
+
 [Part 4a](/posts/from-passthrough-to-vgpu-slices-in-one-evening/) was the route to NVIDIA vGPU on one host and the three checks I would do first. [Part 4b](/posts/one-card-cut-into-slices/) ran one, two and three endpoints on the card and measured them. This piece puts six endpoints on the same card: six slices of 4 GB, six Private AI Services (PAIS) model endpoints, all busy at the same time. NVIDIA's table says the RTX A5000 takes six of the 4C profile. Getting there took one host reboot and one visit to the licensing portal.
 
 The setting is the same as in parts 1 to 4b: one EPYC host with ESX 9.1.1, a vSphere Supervisor, and PAIS 3.0 activated from vCenter. The card is a refurbished RTX A5000 with 24 GB.

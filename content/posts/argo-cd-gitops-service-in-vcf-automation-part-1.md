@@ -12,6 +12,8 @@ summary: "I installed the ArgoCD-based GitOps service of VMware Cloud Foundation
 linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7530972972371681282/"
 ---
 
+{{< naming-note >}}
+
 My lab already runs ArgoCD as a Supervisor Service. I installed it in vCenter, and I create instances with `kubectl`. VMware Cloud Foundation (VCF) Automation 9.1.1 offers a second way: a GitOps service that a provider installs once, and that organization users then use from their portal.
 
 I wanted that second way for a catalog item that rolls out an NVIDIA NIM inference microservice through ArgoCD. The catalog of my lab organization shows what I am building toward: five items for private AI, and the NVIDIA NIM Endpoint is the one that ArgoCD rolls out.

@@ -13,6 +13,8 @@ summary: "In September 2024 I wrote on Medium why I replaced two Intel consumer 
 linkedin: ""
 ---
 
+{{< naming-note >}}
+
 In September 2024 I published a post on Medium about my move from Intel consumer CPUs to one AMD EPYC server. I no longer write on Medium, so the post moves here. The original is still there: [Why I Switched from Intel to AMD EPYC for My Homelab](https://medium.com/@rmesterheide/why-i-switched-from-intel-to-amd-epyc-for-my-homelab-9cc182dfe230). This version keeps the reasons from 2024 and adds what happened since: the host ran every VCF Holodeck release for two years, it is now a vSphere 9.1.1 lab with a GPU, and three new parts are waiting to be installed.
 
 

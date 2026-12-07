@@ -12,6 +12,8 @@ summary: "Part 5 turns on the full set of Private AI Services 3.0 capabilities, 
 linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7525814884509458432/"
 ---
 
+{{< naming-note >}}
+
 Parts 1 to 4 of this series built model endpoints: first with Claude behind the gateway, then with a local model on a GPU, then with six endpoints on one card. Since part 2 the Private AI Services (PAIS) UI has shown Data Indexing and Retrieval, Model Context Protocol (MCP) and Agent Builder as locked. This part unlocks them. It connects a small tool server over MCP, builds one agent and measures how well small local models call tools. In the last section the agent gets the lab documentation and read access to vCenter.
 
 The setting is the same as in the earlier parts: one EPYC host with ESX 9.1.1, a vSphere Supervisor, and PAIS 3.0 activated from vCenter. The card is a refurbished RTX A5000 with 24 GB, shared as virtual GPU (vGPU) slices as in [part 4a](/posts/from-passthrough-to-vgpu-slices-in-one-evening/).

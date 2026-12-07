@@ -12,6 +12,8 @@ summary: "Notes from preparing a VMware Explore on Tour session. Model sharing, 
 linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7516563095662608384/"
 ---
 
+{{< naming-note >}}
+
 Yesterday I co-presented "Design & Architect: VMware Cloud Foundation Private AI Services" at VMware Explore on Tour in Frankfurt. Four weeks of preparation went into thirty minutes on stage. This post is the condensed version: what Private AI Services (PAIS) 3.0 changes on VMware Cloud Foundation (VCF) 9.1.1, and what I would decide first.
 
 A disclosure: I work at Broadcom. This is my own reading of public documentation and the session. Nothing here is an official statement, and the home-lab numbers are mine.

@@ -12,6 +12,8 @@ summary: "Second of three pieces of part 4. The RTX A5000 is cut into NVIDIA vGP
 linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7523287868069298176/"
 ---
 
+{{< naming-note >}}
+
 This is the second of three pieces of part 4, published together. [Part 4a](/posts/from-passthrough-to-vgpu-slices-in-one-evening/) is the route from passthrough to NVIDIA vGPU slices on one host and the three checks to do first. This piece has the numbers for one to three endpoints, first from `nvidia-smi` on the host, then as curves from VCF Operations. [Part 4c](/posts/six-endpoints-on-one-card/) goes on to six.
 
 The setting in one sentence: one EPYC host with ESX 9.1.1, a vSphere Supervisor, Private AI Services (PAIS) 3.0, and a refurbished RTX A5000 with 24 GB, now in vGPU mode with the host scheduler on its default, best effort.

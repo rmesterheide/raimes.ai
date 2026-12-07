@@ -12,6 +12,8 @@ summary: "Part 1 of my route to Private AI Services 3.0 on plain vSphere and vCe
 linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7518036658362155008/"
 ---
 
+{{< naming-note >}}
+
 I have installed ESX and vCenter by hand many times. DNS records, Network Time Protocol (NTP), a distributed switch, a storage policy, then the long road to anything that looks like Kubernetes: an NSX Manager or an external load balancer, certificates, a second appliance to look after. This evening was different. From a freshly installed ESX host to a Kubernetes API that answers on its own name took one evening, and the part I expected to take longest, the Supervisor activation, was the shortest step of all.
 
 This is part 1 of my route to Private AI Services (PAIS) 3.0 on a plain vSphere and vCenter basis: vCenter and a vSphere Distributed Switch, no NSX, no VMware Cloud Foundation (VCF) Automation. PAIS 3.0 is fully supported on that basis, and that is what the lab rebuilds. I would like to have the multi-tenancy and the NSX-based Virtual Private Cloud (VPC) networking of VCF as well, but the lab is small. Within a few hours I had every platform prerequisite for that deployment in place: the Supervisor with its load balancer, the Kubernetes Service, the Local Consumption Interface in vCenter, a content library with Kubernetes releases, a namespace for PAIS and a registry appliance. The registry appliance is the VCF Infrastructure Services (VIS) Fling. It is meant for labs and proofs of concept and is not a supported way to run a registry in production. Part 2 activates PAIS without a GPU and puts a public model (Claude) behind its gateway, part 3 brings the local GPU.

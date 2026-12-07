@@ -12,6 +12,8 @@ summary: "A short map of the ways one GPU can be shared: passthrough, flexible t
 linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7528700502814040065/"
 ---
 
+{{< naming-note >}}
+
 Three conversations in the last two weeks ended at the same question. A customer wants to run every workload on VMware Cloud Foundation (VCF), including AI. NVIDIA virtual GPU (vGPU) fits the VMware operating model well: vMotion, host maintenance without downtime, a GPU slice per VM. At the same time, the Kubernetes community builds everything around Dynamic Resource Allocation (DRA), and schedulers such as NVIDIA Run:ai expect a GPU that Kubernetes can partition itself. So which sharing technique belongs where, and what does each one cost?
 
 This post is a map, not a series part. It sorts the techniques by layer, puts the numbers from my lab next to each other, and ends with how I position them. The lab is the same single-host setup as in the [Private AI Services route](/posts/private-ai-services-on-one-host-in-15-steps/): one EPYC host with ESX 9.1.1, a vSphere Supervisor, Private AI Services (PAIS) 3.0, and a refurbished RTX A5000 with 24 GB.

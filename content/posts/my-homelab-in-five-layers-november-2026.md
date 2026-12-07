@@ -11,6 +11,8 @@ tags: ["homelab", "claude-code", "private-ai"]
 summary: "The October picture of my house, redrawn three weeks later: the big server is back on with a job, one gateway instead of two, and two new cloud boxes that only the lab depends on. The layers held, the boxes inside them changed."
 ---
 
+{{< naming-note >}}
+
 Every few months I draw the whole setup on one page. Not because anything is finished, but because the drawing shows what the week-by-week work hides: which parts have one job, which parts have three, and where the house would notice if a machine went away.
 
 Here is the November 2026 version, with five layers. The [October version](/posts/my-homelab-in-five-layers/) appeared on 15 October 2026. Three weeks later three of the five layers had changed enough that the picture was wrong, so here is the post again with a new card and a section on what changed. The [October card](/images/homelab-october-2026/architecture-card.svg) stays online for comparison.

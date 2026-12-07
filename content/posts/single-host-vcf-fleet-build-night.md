@@ -13,6 +13,8 @@ summary: "On 11 November 2026 I swapped the CPU of my lab host, added an Optane 
 linkedin: ""
 ---
 
+{{< naming-note >}}
+
 On the evening of 11 November 2026 my lab host got a new CPU, a memory tier and a new vSAN drive. The same evening I reinstalled ESX and started the VMware Cloud Foundation (VCF) 9.1.1 Installer. At 01:45 the next morning the fleet was complete: vCenter, NSX, VCF Operations, VCF Automation and SDDC Manager, all on one physical host. The fleet deployment took 5 hours 13 minutes 40 seconds. No task failed, and I did not have to restart anything.
 
 A VCF fleet on one host is not a supported deployment. Broadcom asks for at least three hosts with vSAN, or two with Network File System (NFS) or Fibre Channel ([VCF Fleet Sizing Models](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/design/vmware-cloud-foundation-concepts/vcf-fleet-sizing-models-9-x.html)). One host works with a feature flag that William Lam documents for lab use in [VCF 9.1.1 - Single ESX Host for VCF Fleet, VCF Workload Domain or VCF Cluster](https://williamlam.com/2026/09/vcf-9-1-1-single-esx-host-for-vcf-fleet-vcf-workload-domain-or-vcf-cluster.html). I followed his steps and used his repository [vcf-91-in-box](https://github.com/lamw/vcf-91-in-box).

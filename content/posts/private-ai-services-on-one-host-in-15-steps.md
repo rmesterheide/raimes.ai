@@ -13,6 +13,8 @@ summary: "Parts 1 to 4 of this series describe the route to Private AI Services 
 linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7524376884713820161/"
 ---
 
+{{< naming-note long="true" >}}
+
 Parts 1 to 4 of this series describe the route to Private AI Services (PAIS) 3.0 in the order I built it. They include the detours and the things I got wrong first, so they are long. What they do not have is a short version: which steps are there, and where does each one happen?
 
 This page is that overview. It has one diagram with 15 configuration steps. The first step is a fresh ESX host, and after the last one a local model answers behind a service name. Each step links to the part that has the commands and the screenshots.

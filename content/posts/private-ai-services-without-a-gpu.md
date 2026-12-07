@@ -12,6 +12,8 @@ summary: "Part 2 of my route to Private AI Services 3.0 on plain vSphere and vCe
 linkedin: ""
 ---
 
+{{< naming-note >}}
+
 Yesterday, in [part 1](/posts/kubernetes-api-on-vsphere-in-one-evening/), a single EPYC server went from a fresh ESX install to a vSphere Supervisor with a Kubernetes API in one evening. This morning's part puts Private AI Services (PAIS) 3.0 on top of it. The GPU is still in the other machine; that is part 3. So the first model behind my private gateway is a public one: Claude.
 
 That is not a workaround, it is the point I made on stage at VMware Explore on Tour last week: private AI does not mean "no public models". It means you decide which model sees which data, behind a gateway you own. Starting on day zero without a single GPU is supported. When the GPU arrives, the route points to a local model instead.

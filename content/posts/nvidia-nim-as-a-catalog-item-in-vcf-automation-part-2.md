@@ -12,6 +12,8 @@ summary: "A catalog item in VMware Cloud Foundation Automation that rolls out an
 linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7533420986558431232/"
 ---
 
+{{< naming-note >}}
+
 An organization user opens the catalog of VMware Cloud Foundation (VCF) Automation, selects the item NVIDIA NIM Endpoint, picks a model, types a name and clicks Submit. Two and a half minutes later the order is done, and the model answers under that name at the gateway of Private AI Services (PAIS). The model weights were already in a cache at that point. The form does not ask for a key or a password.
 
 ![The request form of the catalog item NVIDIA NIM Endpoint with four fields: Project, Deployment Name, Model with Llama 3.1 Nemotron Nano 8B v1 selected, and Model name in the gateway](/images/nvidia-nim-as-a-catalog-item-in-vcf-automation-part-2/request-form.png)

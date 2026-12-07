@@ -12,6 +12,8 @@ summary: "Part 3 of my route to Private AI Services 3.0: a refurbished RTX A5000
 linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7520939694763872256/"
 ---
 
+{{< naming-note >}}
+
 [Part 2](/posts/private-ai-services-without-a-gpu/) ended with a promise: the RTX 3090 moves from the Ubuntu GPU instance into the ESX server. It did not. The 3090 found a new home, and I bought a refurbished RTX A5000 for the lab instead: 24 GB, 230 W, one power connector, on the vSphere compatibility list for both passthrough and vGPU. The last point is the reason. The 3090 could only ever do passthrough; this card can do both, which is what parts 4 and later need. And since the A5000 has an NVLink connector, a second card may follow one day.
 
 So this part is the one with a GPU inside the platform. The setting is unchanged from parts 1 and 2: one EPYC host with ESX 9.1.1, a vSphere Supervisor, and Private AI Services (PAIS) 3.0 activated from vCenter.

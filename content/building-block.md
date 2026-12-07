@@ -216,7 +216,7 @@ The Broadcom documentation names accelerators for Private AI from three partners
 
 The guide also has the program "VM Direct Path IO for General GPU" for pairs of a server and a card with passthrough: [open the program](https://compatibilityguide.broadcom.com/search?program=vmdirect&persona=live).
 
-Private AI Services in VCF 9.1 can also run a model on CPUs, without an accelerator. The post [Streamline, Simplify and Protect all your AI workloads with VCF 9.1](https://blogs.vmware.com/cloud-foundation/2026/05/05/streamline-simplify-and-protect-all-your-ai-workloads-with-vcf-9-1/) describes this.
+AI Services in VCF 9.1 can also run a model on CPUs, without an accelerator. The post [Streamline, Simplify and Protect all your AI workloads with VCF 9.1](https://blogs.vmware.com/cloud-foundation/2026/05/05/streamline-simplify-and-protect-all-your-ai-workloads-with-vcf-9-1/) describes this.
 
 Each partner has a card in the PCIe form factor, like the cards of both sizes. The MI350P is the PCIe card of the AMD Instinct MI350 series. The values come from the data sheets of the vendors.
 
@@ -339,6 +339,10 @@ This page has no prices and no cost calculation. I also do not compare adapters,
 If you find an error, please [mail me](/imprint/).
 
 ## Change log
+
+**December 2026**
+
+- Naming: the page now uses the name AI Services in VCF instead of Private AI Services, as the [Broadcom product page](https://www.vmware.com/products/cloud-infrastructure/vcf-private-ai-services) does.
 
 **November 2026, first edition**
 

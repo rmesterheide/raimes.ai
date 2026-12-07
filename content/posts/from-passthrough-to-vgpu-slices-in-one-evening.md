@@ -12,6 +12,8 @@ summary: "Part 4 of my route to Private AI Services 3.0 comes in three pieces, p
 linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7523287868069298176/"
 ---
 
+{{< naming-note >}}
+
 [Part 3](/posts/rtx-a5000-behind-the-same-service-name/) ended with 15 GB of the RTX A5000 sitting idle because passthrough gives the whole card to one VM. While NVIDIA sorted out my licence entitlement, I took an unplanned [detour on the Kubernetes layer](/posts/sharing-one-gpu-on-the-kubernetes-layer/): Dynamic Resource Allocation (DRA) on a vSphere Kubernetes Service (VKS) cluster, two model instances sharing the card with time-slicing and MPS, no licence and no host driver involved. That detour gave me numbers to compare against, and it raised the question: what does vGPU add on top? Part 4 answers it, in three pieces published together:
 
 - **4a, this piece:** the route from passthrough to vGPU slices on one host, and the three checks I would do first.

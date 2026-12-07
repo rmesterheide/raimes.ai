@@ -12,6 +12,8 @@ summary: "The second half of my Explore on Tour session, written down. Three way
 linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7516828018703749120/"
 ---
 
+{{< naming-note >}}
+
 In [the first post](/posts/private-ai-services-3-on-vcf-9-1-1/) I covered what Private AI Services 3.0 changes on VMware Cloud Foundation (VCF) 9.1.1. This one covers the part of the talk below the platform: how the GPU reaches the VM. A model endpoint carries two things: a model, and a VM class. Everything below is about what is inside that VM class.
 
 As before: I work at Broadcom, this is my own reading of public material, and the lab numbers are from consumer hardware.

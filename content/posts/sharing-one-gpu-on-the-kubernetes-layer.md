@@ -12,6 +12,8 @@ summary: "A detour on the route to Private AI Services 3.0: while the virtual GP
 linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7522055231984115712/"
 ---
 
+{{< naming-note >}}
+
 [Part 3](/posts/rtx-a5000-behind-the-same-service-name/) ended with the plan for part 4: NVIDIA vGPU on the same card, so that several vSphere Kubernetes Service (VKS) workers share the A5000 and the platform can hand out slices instead of whole GPUs. The 90-day NVIDIA AI Enterprise (NVAIE) evaluation was approved within hours. Then NVIDIA's own portal could not attach it to my account. Their support answered quickly and confirmed a known issue on their side; the fix is in the works, and the card has time until then. The card was ready, the weekend was free, and the question behind part 4 does not need vGPU to be asked: **how do you share one GPU between several workloads, and what does each way cost?**
 
 So this is a detour, on purpose. It stays one layer up, in Kubernetes, and it uses what VKS ships today: Kubernetes 1.36 with Dynamic Resource Allocation (DRA), the NVIDIA GPU Operator in its new mode that brings the DRA driver along, and one RTX A5000 in passthrough. No licence server, no entitlement, nothing that waits in a queue. When vGPU arrives, it becomes the third row of the same table.
