@@ -9,7 +9,7 @@ cover:
 categories: ["vmware"]
 tags: ["homelab", "vcf", "upgrade", "lifecycle", "nsx", "claude-code"]
 summary: "I upgraded my single-host VMware Cloud Foundation lab from 9.1.1 to 9.1.2. A small script asked 15 endpoints every 30 seconds during the whole run. So this post has two numbers for every step: how long the step ran, and how long its endpoint did not answer. The upgrades of the eleven management components took about seven hours in total, and their own endpoints did not answer for 15 minutes at most. I patched the host with everything powered off. The longest gaps were on the workload path. The lab has one NSX edge and one Supervisor control plane VM."
-linkedin: ""
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7535943554720976896/"
 ---
 
 My lab is a single-host VMware Cloud Foundation (VCF) fleet, the one from the [build night post](/posts/single-host-vcf-fleet-build-night/). It follows William Lam's guide [VCF 9.1.1 - Single ESX Host for VCF Fleet, VCF Workload Domain or VCF Cluster](https://williamlam.com/2026/09/vcf-9-1-1-single-esx-host-for-vcf-fleet-vcf-workload-domain-or-vcf-cluster.html). On 6 and 7 December 2026 I upgraded it from 9.1.1 to 9.1.2.
