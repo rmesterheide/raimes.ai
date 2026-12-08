@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Which endpoint did not answer, and when">
+<rect width="1000" height="560" fill="#ffffff"/>
+<text x="24" y="26" font-size="15" font-weight="500" fill="#2c2c2a">Which endpoint did not answer, and when</text>
+<text x="24" y="45" fill="#6b6a66" font-size="12">15 endpoints, one request every 30 seconds, from the first click to the new cluster image</text>
+<text x="976" y="82" text-anchor="end" fill="#6b6a66" font-size="12">not answering</text>
+<rect x="241.1" y="88" width="220.7" height="358" fill="#f6f5f1"/>
+<text x="351.5" y="82" text-anchor="middle" fill="#6b6a66" font-size="12">1</text>
+<rect x="650.0" y="88" width="6.4" height="358" fill="#f6f5f1"/>
+<text x="653.2" y="82" text-anchor="middle" fill="#6b6a66" font-size="12">2</text>
+<rect x="669.1" y="88" width="67.2" height="358" fill="#f6f5f1"/>
+<text x="702.8" y="82" text-anchor="middle" fill="#6b6a66" font-size="12">3</text>
+<rect x="748.0" y="88" width="12.7" height="358" fill="#f6f5f1"/>
+<text x="754.3" y="82" text-anchor="middle" fill="#6b6a66" font-size="12">4</text>
+<rect x="769.9" y="88" width="93.1" height="358" fill="#f6f5f1"/>
+<text x="816.4" y="82" text-anchor="middle" fill="#6b6a66" font-size="12">5</text>
+<line x1="236.0" y1="446" x2="236.0" y2="451" stroke="#e1e0d9" stroke-width="1"/>
+<text x="236.0" y="465" text-anchor="middle" fill="#6b6a66" font-size="12">15:00</text>
+<text x="236.0" y="480" text-anchor="middle" fill="#6b6a66" font-size="12">Dec 6</text>
+<line x1="302.2" y1="446" x2="302.2" y2="451" stroke="#e1e0d9" stroke-width="1"/>
+<text x="302.2" y="465" text-anchor="middle" fill="#6b6a66" font-size="12">18:00</text>
+<line x1="368.4" y1="446" x2="368.4" y2="451" stroke="#e1e0d9" stroke-width="1"/>
+<text x="368.4" y="465" text-anchor="middle" fill="#6b6a66" font-size="12">21:00</text>
+<line x1="434.6" y1="446" x2="434.6" y2="451" stroke="#e1e0d9" stroke-width="1"/>
+<text x="434.6" y="465" text-anchor="middle" fill="#6b6a66" font-size="12">00:00</text>
+<text x="434.6" y="480" text-anchor="middle" fill="#6b6a66" font-size="12">Dec 7</text>
+<line x1="500.8" y1="446" x2="500.8" y2="451" stroke="#e1e0d9" stroke-width="1"/>
+<text x="500.8" y="465" text-anchor="middle" fill="#6b6a66" font-size="12">03:00</text>
+<line x1="567.0" y1="446" x2="567.0" y2="451" stroke="#e1e0d9" stroke-width="1"/>
+<text x="567.0" y="465" text-anchor="middle" fill="#6b6a66" font-size="12">06:00</text>
+<line x1="633.2" y1="446" x2="633.2" y2="451" stroke="#e1e0d9" stroke-width="1"/>
+<text x="633.2" y="465" text-anchor="middle" fill="#6b6a66" font-size="12">09:00</text>
+<line x1="699.4" y1="446" x2="699.4" y2="451" stroke="#e1e0d9" stroke-width="1"/>
+<text x="699.4" y="465" text-anchor="middle" fill="#6b6a66" font-size="12">12:00</text>
+<line x1="765.7" y1="446" x2="765.7" y2="451" stroke="#e1e0d9" stroke-width="1"/>
+<text x="765.7" y="465" text-anchor="middle" fill="#6b6a66" font-size="12">15:00</text>
+<line x1="831.9" y1="446" x2="831.9" y2="451" stroke="#e1e0d9" stroke-width="1"/>
+<text x="831.9" y="465" text-anchor="middle" fill="#6b6a66" font-size="12">18:00</text>
+<text x="226" y="112.0" text-anchor="end" fill="#2c2c2a">Fleet lifecycle</text>
+<rect x="240.8" y="103.0" width="631.5" height="10" fill="#eeede8"/>
+<rect x="332.8" y="103.0" width="2.0" height="10" fill="#76557e"><title>Fleet lifecycle: Dec 06 19:23:10 to 19:24:20</title></rect>
+<rect x="760.1" y="103.0" width="2.0" height="10" fill="#76557e"><title>Fleet lifecycle: Dec 07 14:44:47 to 14:46:18</title></rect>
+<rect x="773.4" y="103.0" width="10.8" height="10" fill="#76557e"><title>Fleet lifecycle: Dec 07 15:21:09 to 15:50:23</title></rect>
+<text x="976" y="112.0" text-anchor="end" fill="#6b6a66" font-size="12">32 min</text>
+<text x="226" y="136.0" text-anchor="end" fill="#2c2c2a">VCF Operations, API</text>
+<rect x="240.8" y="127.0" width="631.5" height="10" fill="#eeede8"/>
+<rect x="294.7" y="127.0" width="4.5" height="10" fill="#76557e"><title>VCF Operations, API: Dec 06 17:39:41 to 17:51:57</title></rect>
+<rect x="770.0" y="127.0" width="14.2" height="10" fill="#76557e"><title>VCF Operations, API: Dec 07 15:11:53 to 15:50:23</title></rect>
+<text x="976" y="136.0" text-anchor="end" fill="#6b6a66" font-size="12">51 min</text>
+<text x="226" y="160.0" text-anchor="end" fill="#2c2c2a">VCF Operations, UI</text>
+<rect x="240.8" y="151.0" width="631.5" height="10" fill="#eeede8"/>
+<rect x="295.2" y="151.0" width="3.6" height="10" fill="#76557e"><title>VCF Operations, UI: Dec 06 17:40:56 to 17:50:47</title></rect>
+<rect x="770.4" y="151.0" width="13.3" height="10" fill="#76557e"><title>VCF Operations, UI: Dec 07 15:12:58 to 15:49:13</title></rect>
+<text x="976" y="160.0" text-anchor="end" fill="#6b6a66" font-size="12">46 min</text>
+<text x="226" y="184.0" text-anchor="end" fill="#2c2c2a">VCF services runtime</text>
+<rect x="240.8" y="175.0" width="631.5" height="10" fill="#eeede8"/>
+<rect x="332.8" y="175.0" width="2.0" height="10" fill="#76557e"><title>VCF services runtime: Dec 06 19:23:10 to 19:24:20</title></rect>
+<rect x="760.1" y="175.0" width="2.0" height="10" fill="#76557e"><title>VCF services runtime: Dec 07 14:44:47 to 14:46:18</title></rect>
+<rect x="773.4" y="175.0" width="10.8" height="10" fill="#76557e"><title>VCF services runtime: Dec 07 15:21:09 to 15:50:23</title></rect>
+<text x="976" y="184.0" text-anchor="end" fill="#6b6a66" font-size="12">32 min</text>
+<text x="226" y="208.0" text-anchor="end" fill="#2c2c2a">Identity broker</text>
+<rect x="240.8" y="199.0" width="631.5" height="10" fill="#eeede8"/>
+<rect x="332.8" y="199.0" width="2.0" height="10" fill="#76557e"><title>Identity broker: Dec 06 19:23:10 to 19:24:20</title></rect>
+<rect x="760.1" y="199.0" width="2.0" height="10" fill="#76557e"><title>Identity broker: Dec 07 14:44:47 to 14:46:18</title></rect>
+<rect x="773.4" y="199.0" width="10.8" height="10" fill="#76557e"><title>Identity broker: Dec 07 15:21:09 to 15:50:23</title></rect>
+<text x="976" y="208.0" text-anchor="end" fill="#6b6a66" font-size="12">32 min</text>
+<text x="226" y="232.0" text-anchor="end" fill="#2c2c2a">Log management</text>
+<rect x="240.8" y="223.0" width="631.5" height="10" fill="#eeede8"/>
+<rect x="332.8" y="223.0" width="2.0" height="10" fill="#76557e"><title>Log management: Dec 06 19:23:10 to 19:27:15</title></rect>
+<rect x="383.3" y="223.0" width="2.0" height="10" fill="#76557e"><title>Log management: Dec 06 21:40:33 to 21:42:54</title></rect>
+<rect x="760.1" y="223.0" width="2.0" height="10" fill="#76557e"><title>Log management: Dec 07 14:44:47 to 14:47:48</title></rect>
+<rect x="771.3" y="223.0" width="17.6" height="10" fill="#76557e"><title>Log management: Dec 07 15:15:18 to 16:03:15</title></rect>
+<text x="976" y="232.0" text-anchor="end" fill="#6b6a66" font-size="12">57 min</text>
+<text x="226" y="256.0" text-anchor="end" fill="#2c2c2a">VCF Automation</text>
+<rect x="240.8" y="247.0" width="631.5" height="10" fill="#eeede8"/>
+<rect x="440.3" y="247.0" width="2.2" height="10" fill="#76557e"><title>VCF Automation: Dec 07 00:15:29 to 00:21:20</title></rect>
+<rect x="445.5" y="247.0" width="2.0" height="10" fill="#76557e"><title>VCF Automation: Dec 07 00:29:31 to 00:34:47</title></rect>
+<rect x="452.4" y="247.0" width="2.0" height="10" fill="#76557e"><title>VCF Automation: Dec 07 00:48:13 to 00:51:44</title></rect>
+<rect x="770.0" y="247.0" width="14.6" height="10" fill="#76557e"><title>VCF Automation: Dec 07 15:11:53 to 15:51:33</title></rect>
+<text x="976" y="256.0" text-anchor="end" fill="#6b6a66" font-size="12">54 min</text>
+<text x="226" y="280.0" text-anchor="end" fill="#2c2c2a">SDDC Manager</text>
+<rect x="240.8" y="271.0" width="631.5" height="10" fill="#eeede8"/>
+<rect x="240.8" y="271.0" width="382.3" height="10" fill="#b4b2a9"><title>SDDC Manager: Dec 06 15:13:08 to 08:32:26</title></rect>
+<rect x="653.6" y="271.0" width="2.0" height="10" fill="#76557e"><title>SDDC Manager: Dec 07 09:55:18 to 09:55:48</title></rect>
+<rect x="770.5" y="271.0" width="11.2" height="10" fill="#76557e"><title>SDDC Manager: Dec 07 15:13:03 to 15:43:22</title></rect>
+<text x="976" y="280.0" text-anchor="end" fill="#6b6a66" font-size="12">31 min</text>
+<text x="226" y="304.0" text-anchor="end" fill="#2c2c2a">NSX Manager</text>
+<rect x="240.8" y="295.0" width="631.5" height="10" fill="#eeede8"/>
+<rect x="674.4" y="295.0" width="2.1" height="10" fill="#76557e"><title>NSX Manager: Dec 07 10:52:00 to 10:57:50</title></rect>
+<rect x="676.8" y="295.0" width="2.0" height="10" fill="#76557e"><title>NSX Manager: Dec 07 10:58:25 to 11:00:09</title></rect>
+<rect x="770.4" y="295.0" width="12.0" height="10" fill="#76557e"><title>NSX Manager: Dec 07 15:12:58 to 15:45:42</title></rect>
+<rect x="782.7" y="295.0" width="2.0" height="10" fill="#76557e"><title>NSX Manager: Dec 07 15:46:22 to 15:48:02</title></rect>
+<text x="976" y="304.0" text-anchor="end" fill="#6b6a66" font-size="12">42 min</text>
+<text x="226" y="328.0" text-anchor="end" fill="#2c2c2a">vCenter, API</text>
+<rect x="240.8" y="319.0" width="631.5" height="10" fill="#eeede8"/>
+<rect x="758.1" y="319.0" width="2.0" height="10" fill="#76557e"><title>vCenter, API: Dec 07 14:39:31 to 14:41:01</title></rect>
+<rect x="770.0" y="319.0" width="9.9" height="10" fill="#76557e"><title>vCenter, API: Dec 07 15:11:53 to 15:38:41</title></rect>
+<text x="976" y="328.0" text-anchor="end" fill="#6b6a66" font-size="12">28 min</text>
+<text x="226" y="352.0" text-anchor="end" fill="#2c2c2a">vCenter, UI</text>
+<rect x="240.8" y="343.0" width="631.5" height="10" fill="#eeede8"/>
+<rect x="758.3" y="343.0" width="2.0" height="10" fill="#76557e"><title>vCenter, UI: Dec 07 14:40:01 to 14:43:47</title></rect>
+<rect x="770.0" y="343.0" width="9.4" height="10" fill="#76557e"><title>vCenter, UI: Dec 07 15:11:53 to 15:37:31</title></rect>
+<rect x="780.3" y="343.0" width="2.0" height="10" fill="#76557e"><title>vCenter, UI: Dec 07 15:39:56 to 15:40:27</title></rect>
+<text x="976" y="352.0" text-anchor="end" fill="#6b6a66" font-size="12">30 min</text>
+<text x="226" y="376.0" text-anchor="end" fill="#2c2c2a">ESX host</text>
+<rect x="240.8" y="367.0" width="631.5" height="10" fill="#eeede8"/>
+<rect x="775.6" y="367.0" width="2.0" height="10" fill="#76557e"><title>ESX host: Dec 07 15:27:00 to 15:30:30</title></rect>
+<text x="976" y="376.0" text-anchor="end" fill="#6b6a66" font-size="12">3.5 min</text>
+<text x="226" y="400.0" text-anchor="end" fill="#2c2c2a">Offline depot registry</text>
+<rect x="240.8" y="391.0" width="631.5" height="10" fill="#eeede8"/>
+<rect x="770.5" y="391.0" width="9.0" height="10" fill="#76557e"><title>Offline depot registry: Dec 07 15:13:03 to 15:37:31</title></rect>
+<text x="976" y="400.0" text-anchor="end" fill="#6b6a66" font-size="12">24 min</text>
+<text x="226" y="424.0" text-anchor="end" fill="#2c2c2a">Workload path, behind the one edge</text>
+<rect x="240.8" y="415.0" width="631.5" height="10" fill="#eeede8"/>
+<rect x="683.4" y="415.0" width="44.1" height="10" fill="#76557e"><title>Workload path, behind the one edge: Dec 07 11:16:17 to 13:16:03</title></rect>
+<rect x="770.5" y="415.0" width="86.0" height="10" fill="#76557e"><title>Workload path, behind the one edge: Dec 07 15:13:03 to 19:06:49</title></rect>
+<rect x="856.7" y="415.0" width="2.0" height="10" fill="#76557e"><title>Workload path, behind the one edge: Dec 07 19:07:24 to 19:07:59</title></rect>
+<text x="705.4" y="439.0" text-anchor="middle" fill="#6b6a66" font-size="12"><tspan fill="#2c2c2a" font-weight="500">a</tspan>  2 h</text>
+<text x="813.4" y="439.0" text-anchor="middle" fill="#6b6a66" font-size="12"><tspan fill="#2c2c2a" font-weight="500">b</tspan>  3 h 54 min</text>
+<text x="976" y="424.0" text-anchor="end" fill="#6b6a66" font-size="12"></text>
+<rect x="24" y="493" width="10" height="10" fill="#76557e"/><text x="40" y="502" fill="#6b6a66" font-size="12">did not answer</text>
+<rect x="150" y="493" width="10" height="10" fill="#b4b2a9"/><text x="166" y="502" fill="#6b6a66" font-size="12">powered off on purpose until its own step</text>
+<rect x="430" y="493" width="10" height="10" fill="#eeede8"/><text x="446" y="502" fill="#6b6a66" font-size="12">answered</text>
+<text x="24" y="524" fill="#6b6a66" font-size="12">Steps: 1 management components,  2 SDDC Manager,  3 NSX,  4 vCenter,  5 host patch and cold start</text>
+<text x="24" y="546" fill="#6b6a66" font-size="12">Workload path: a  the one NSX edge was in its upgrade step,  b  from the shutdown for the host patch until after the cold start, see the text</text>
+</svg>

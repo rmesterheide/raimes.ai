@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Run time of each step, in the order of the run">
+<rect width="1000" height="720" fill="#ffffff"/>
+<text x="24" y="26" font-size="15" font-weight="500" fill="#2c2c2a">Run time of each step, in the order of the run</text>
+<text x="24" y="45" fill="#6b6a66" font-size="12">Minutes from start to completed, read from the task lists and status pages</text>
+<line x1="270" y1="70" x2="270" y2="676" stroke="#e1e0d9" stroke-width="1"/>
+<text x="270" y="694" text-anchor="middle" fill="#6b6a66" font-size="12">0 min</text>
+<line x1="385" y1="70" x2="385" y2="676" stroke="#e1e0d9" stroke-width="1"/>
+<text x="385" y="694" text-anchor="middle" fill="#6b6a66" font-size="12">30 min</text>
+<line x1="500" y1="70" x2="500" y2="676" stroke="#e1e0d9" stroke-width="1"/>
+<text x="500" y="694" text-anchor="middle" fill="#6b6a66" font-size="12">60 min</text>
+<line x1="615" y1="70" x2="615" y2="676" stroke="#e1e0d9" stroke-width="1"/>
+<text x="615" y="694" text-anchor="middle" fill="#6b6a66" font-size="12">90 min</text>
+<line x1="730" y1="70" x2="730" y2="676" stroke="#e1e0d9" stroke-width="1"/>
+<text x="730" y="694" text-anchor="middle" fill="#6b6a66" font-size="12">120 min</text>
+<rect x="24" y="82" width="236" height="16" fill="#ffffff"/>
+<text x="24" y="94" fill="#6b6a66" font-size="12" font-weight="500">Management components, in VCF Operations</text>
+<text x="260" y="118" text-anchor="end" fill="#2c2c2a">Fleet lifecycle</text>
+<rect x="270" y="107" width="95.8" height="11" fill="#76557e"><title>Fleet lifecycle: 25 min</title></rect>
+<text x="371.8" y="118" fill="#2c2c2a" font-size="12">25 min</text>
+<text x="260" y="142" text-anchor="end" fill="#2c2c2a">Prechecks for all eleven</text>
+<rect x="270" y="131" width="176.3" height="11" fill="#76557e"><title>Prechecks for all eleven: 46 min</title></rect>
+<text x="452.3" y="142" fill="#2c2c2a" font-size="12">46 min</text>
+<text x="260" y="166" text-anchor="end" fill="#2c2c2a">VCF Operations</text>
+<rect x="270" y="155" width="195.5" height="11" fill="#76557e"><title>VCF Operations: 51 min</title></rect>
+<text x="471.5" y="166" fill="#2c2c2a" font-size="12">51 min<tspan fill="#6b6a66">  ·  endpoint down 12 min</tspan></text>
+<text x="260" y="190" text-anchor="end" fill="#2c2c2a">VCF services runtime</text>
+<rect x="270" y="179" width="218.5" height="11" fill="#76557e"><title>VCF services runtime: 57 min</title></rect>
+<text x="494.5" y="190" fill="#2c2c2a" font-size="12">57 min<tspan fill="#6b6a66">  ·  endpoint down 1 min</tspan></text>
+<text x="260" y="214" text-anchor="end" fill="#2c2c2a">Identity broker</text>
+<rect x="270" y="203" width="95.8" height="11" fill="#76557e"><title>Identity broker: 25 min</title></rect>
+<text x="371.8" y="214" fill="#2c2c2a" font-size="12">25 min</text>
+<text x="260" y="238" text-anchor="end" fill="#2c2c2a">Salt RaaS</text>
+<rect x="270" y="227" width="99.7" height="11" fill="#76557e"><title>Salt RaaS: 26 min</title></rect>
+<text x="375.7" y="238" fill="#2c2c2a" font-size="12">26 min</text>
+<text x="260" y="262" text-anchor="end" fill="#2c2c2a">Salt master</text>
+<rect x="270" y="251" width="84.3" height="11" fill="#76557e"><title>Salt master: 22 min</title></rect>
+<text x="360.3" y="262" fill="#2c2c2a" font-size="12">22 min</text>
+<text x="260" y="286" text-anchor="end" fill="#2c2c2a">Log management</text>
+<rect x="270" y="275" width="126.5" height="11" fill="#76557e"><title>Log management: 33 min</title></rect>
+<text x="402.5" y="286" fill="#2c2c2a" font-size="12">33 min<tspan fill="#6b6a66">  ·  endpoint down 2 min</tspan></text>
+<text x="260" y="310" text-anchor="end" fill="#2c2c2a">Software depot</text>
+<rect x="270" y="299" width="99.7" height="11" fill="#76557e"><title>Software depot: 26 min</title></rect>
+<text x="375.7" y="310" fill="#2c2c2a" font-size="12">26 min</text>
+<text x="260" y="334" text-anchor="end" fill="#2c2c2a">SDDC lifecycle</text>
+<rect x="270" y="323" width="92.0" height="11" fill="#76557e"><title>SDDC lifecycle: 24 min</title></rect>
+<text x="368.0" y="334" fill="#2c2c2a" font-size="12">24 min</text>
+<text x="260" y="358" text-anchor="end" fill="#2c2c2a">Telemetry</text>
+<rect x="270" y="347" width="88.2" height="11" fill="#76557e"><title>Telemetry: 23 min</title></rect>
+<text x="364.2" y="358" fill="#2c2c2a" font-size="12">23 min</text>
+<text x="260" y="382" text-anchor="end" fill="#2c2c2a">VCF Automation</text>
+<rect x="270" y="371" width="429.3" height="11" fill="#76557e"><title>VCF Automation: 1 h 52 min</title></rect>
+<text x="705.3" y="382" fill="#2c2c2a" font-size="12">1 h 52 min<tspan fill="#6b6a66">  ·  endpoint down 15 min, in three gaps</tspan></text>
+<rect x="24" y="404" width="236" height="16" fill="#ffffff"/>
+<text x="24" y="416" fill="#6b6a66" font-size="12" font-weight="500">Management domain</text>
+<text x="260" y="440" text-anchor="end" fill="#2c2c2a">SDDC Manager</text>
+<rect x="270" y="429" width="66.7" height="11" fill="#76557e"><title>SDDC Manager: 17.4 min</title></rect>
+<text x="342.7" y="440" fill="#2c2c2a" font-size="12">17.4 min<tspan fill="#6b6a66">  ·  endpoint down under 1 min</tspan></text>
+<text x="260" y="464" text-anchor="end" fill="#2c2c2a">NSX Manager</text>
+<rect x="270" y="453" width="105.0" height="11" fill="#76557e"><title>NSX Manager: 27.4 min</title></rect>
+<text x="381.0" y="464" fill="#2c2c2a" font-size="12">27.4 min<tspan fill="#6b6a66">  ·  endpoint down 8 min, in two gaps</tspan></text>
+<text x="260" y="488" text-anchor="end" fill="#2c2c2a">NSX edge and finalize, three runs</text>
+<rect x="270" y="477" width="283.3" height="11" fill="#76557e"><title>NSX edge and finalize, three runs: 1 h 14 min</title></rect>
+<text x="559.3" y="488" fill="#2c2c2a" font-size="12">1 h 14 min<tspan fill="#6b6a66">  ·  workload path away 2 h</tspan></text>
+<text x="260" y="512" text-anchor="end" fill="#2c2c2a">vCenter, reduced downtime upgrade</text>
+<rect x="270" y="501" width="132.2" height="11" fill="#76557e"><title>vCenter, reduced downtime upgrade: 34.5 min</title></rect>
+<text x="408.2" y="512" fill="#2c2c2a" font-size="12">34.5 min<tspan fill="#6b6a66">  ·  API down 1.5 min, UI 4 min</tspan></text>
+<rect x="24" y="534" width="236" height="16" fill="#ffffff"/>
+<text x="24" y="546" fill="#6b6a66" font-size="12" font-weight="500">The host, with everything powered off</text>
+<text x="260" y="570" text-anchor="end" fill="#2c2c2a">Shut down all 42 VMs</text>
+<rect x="270" y="559" width="44.1" height="11" fill="#76557e"><title>Shut down all 42 VMs: 11.5 min</title></rect>
+<text x="320.1" y="570" fill="#2c2c2a" font-size="12">11.5 min</text>
+<text x="260" y="594" text-anchor="end" fill="#2c2c2a">ESX update from the shell</text>
+<rect x="270" y="583" width="2.3" height="11" fill="#76557e"><title>ESX update from the shell: 0.6 min</title></rect>
+<text x="278.3" y="594" fill="#2c2c2a" font-size="12">0.6 min</text>
+<text x="260" y="618" text-anchor="end" fill="#2c2c2a">Host reboot</text>
+<rect x="270" y="607" width="17.2" height="11" fill="#76557e"><title>Host reboot: 4.5 min</title></rect>
+<text x="293.2" y="618" fill="#2c2c2a" font-size="12">4.5 min</text>
+<text x="260" y="642" text-anchor="end" fill="#2c2c2a">Cold start up to VCF Automation</text>
+<rect x="270" y="631" width="62.5" height="11" fill="#76557e"><title>Cold start up to VCF Automation: 16.3 min</title></rect>
+<text x="338.5" y="642" fill="#2c2c2a" font-size="12">16.3 min</text>
+<text x="260" y="666" text-anchor="end" fill="#2c2c2a">New cluster image: imports and scan</text>
+<rect x="270" y="655" width="4.2" height="11" fill="#76557e"><title>New cluster image: imports and scan: 1.1 min</title></rect>
+<text x="280.2" y="666" fill="#2c2c2a" font-size="12">1.1 min</text>
+</svg>
