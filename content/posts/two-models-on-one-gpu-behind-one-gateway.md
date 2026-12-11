@@ -32,6 +32,10 @@ My build is a lab variant of the same idea, with four differences:
 - **Gateway API instead of an ingress controller.** The Istio add-on of VKS carries the Run:ai UI.
 - **agentgateway as the entry point for the models**, also a VKS add-on, with API keys and token budgets per team.
 
+VCF 9.1.2 also brought a faster official way. On 24 November 2026 Broadcom announced the general availability of the [AI infrastructure quickstart](https://blogs.vmware.com/cloud-foundation/2026/11/24/automate-day-0-ai-deployment-with-ai-infrastructure-quickstart-in-vcf-9-1-2/). It is a vCenter plug-in with a guided workflow in three steps: it creates a GPU cluster in a workload domain and sets the GPUs to passthrough, it activates a Supervisor with GPU VM classes and networking, and it builds a VKS cluster with the NVIDIA GPU Operator and Network Operator. NVIDIA Run:ai can be part of that cluster. Its purpose: a platform team gets a GPU-ready Kubernetes cluster from one place, instead of many manual steps across vCenter, NSX and Kubernetes.
+
+I did not use it, for one reason: my lab is a single host. The quickstart [requires](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/using-the-ai-infrastructure-quickstart/preparing-your-infrastructure-for-ai-factory/requirements-for-running-ai-factory.html) at least three GPU-enabled ESX hosts, a workload domain and a clean VCF deployment. My lab has one host, only the management domain, and it was upgraded from 9.1.1. So I built the same layers by hand, and from Git. In an environment that meets these requirements, the quickstart covers the cluster, Supervisor and GPU part of this build.
+
 {{< tldr >}}
 - **Two model types share one A5000.** Gemma 4 12B runs on 50 % of the card, Whisper large-v3 turbo on 25 %. Run:ai's scheduler, the KAI Scheduler, places both by GPU fraction.
 - **One entry point for both.** `https://ai.vcf.internal` sends chat calls to Gemma and audio uploads to Whisper. Every call needs an API key.
@@ -196,6 +200,8 @@ The values 20,000 and 5,000 are my lab choice. Gemma on half an A5000 produces a
 ## Sources
 
 - [Deploying NVIDIA Run:ai on VMware Cloud Foundation](https://blogs.vmware.com/cloud-foundation/2026/07/31/deploying-nvidia-runai-on-vmware-cloud-foundation/), VCF blog, 31 July 2026
+- [Automate Day-0 AI Deployment with AI infrastructure quickstart in VCF 9.1.2](https://blogs.vmware.com/cloud-foundation/2026/11/24/automate-day-0-ai-deployment-with-ai-infrastructure-quickstart-in-vcf-9-1-2/), VCF blog, 24 November 2026
+- [Provisioning AI VKS Clusters by Using AI Infrastructure Quickstart](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/using-the-ai-infrastructure-quickstart.html), Broadcom TechDocs
 - [Deploying NVIDIA Run:ai on VMware Cloud Foundation, technical paper](https://www.vmware.com/docs/vmw-private-ai-nvidia-run-ai-technical-paper)
 - [NVIDIA Run:ai Is Now Open Source as Part of NVIDIA DSX AI Factory Platform](https://developer.nvidia.com/blog/nvidia-runai-is-now-open-source-as-part-of-nvidia-dsx-ai-factory-platform/), NVIDIA Technical Blog, 13 October 2026
 - [dsx-ai-factory/run-ai](https://github.com/dsx-ai-factory/run-ai), the open source repository (Apache 2.0)
