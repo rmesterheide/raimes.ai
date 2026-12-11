@@ -1,0 +1,35 @@
+{
+  "name": "raimes.ai palette B: white, blue, orange, dark blue",
+  "decided": "2026-12-11, Raiko",
+  "rules": [
+    "Categorical colours are used in this order, never cycled; a seventh category folds into a neutral grey.",
+    "Marks (bars, borders, fills) use 'mark'; text in a category colour uses 'text' (at least 4.5:1).",
+    "Checked with the dataviz palette validator: lightness band, chroma floor, CVD separation, normal-vision floor, contrast, light on #ffffff and #f5f5f5, dark on #1d1e20 and #2e2e33.",
+    "Blue and orange are own hues, not the brand colours of any company."
+  ],
+  "brand": {
+    "navy": "#1b3a5c",
+    "navy_2": "#24496f",
+    "blue": "#1e6fa2",
+    "orange": "#e0893a"
+  },
+  "categories": ["blue", "orange", "aubergine", "green", "indigo", "teal"],
+  "light": {
+    "bg": "#ffffff", "band": "#f5f5f5", "box": "#ffffff", "line": "#d6d6d6", "border": "#eeeeee",
+    "ink": "#1e1e1e", "muted": "#6c6c6c", "dim": "#8a8a8a",
+    "accent": "#3276a5", "accent_warm": "#c87220",
+    "mark": ["#1e6fa2", "#c87220", "#7d4b92", "#5d9850", "#46509a", "#009c9c"],
+    "text": ["#3276a5", "#9d6230", "#89609b", "#4c7b42", "#616cac", "#007d7d"]
+  },
+  "dark": {
+    "bg": "#1d1e20", "band": "#232427", "box": "#2e2e33", "line": "#414244", "border": "#333333",
+    "ink": "#dadadb", "muted": "#9b9c9d", "dim": "#76777a",
+    "accent": "#63a6d7", "accent_warm": "#d68541",
+    "mark": ["#55a0d6", "#d68541", "#b481cb", "#57914a", "#7482d1", "#00afaf"],
+    "text": ["#63a6d7", "#cd8e5e", "#b68bc9", "#7dae72", "#8c99dd", "#41b2b1"]
+  },
+  "topics": {
+    "vmware":     {"light": "#3276a5", "dark": "#63a6d7", "cover": ["#1b3a5c", "#1e6fa2"], "cover_mark": "#e0893a"},
+    "homelab-ai": {"light": "#9d6230", "dark": "#cd8e5e", "cover": ["#9d5a22", "#6e3d14"], "cover_mark": "#ffffff"}
+  }
+}
