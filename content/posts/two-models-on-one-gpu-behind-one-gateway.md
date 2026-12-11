@@ -68,6 +68,10 @@ The cluster itself is one manifest in Git: Kubernetes v1.36.6, ClusterClass `bui
 
 From here on, every change to the cluster is a commit. The GPU pool, the add-ons and the Run:ai charts all went in the same way.
 
+In the vSphere Client the cluster shows up on the one host. Its six nodes are VMs in the namespace `ai-platform-qry7y`: one control plane, four system nodes and the GPU node. The ArgoCD instance runs next to them as vSphere Pods in the same namespace.
+
+![The vSphere Client with the host esx01: under the namespace ai-platform-qry7y the VKS cluster ai-platform with six node VMs (one GPU node, one control plane, four system nodes) and below them the ArgoCD instance as vSphere Pods. On the right the capacity of the host.](/images/two-models-on-one-gpu-behind-one-gateway/vcenter-cluster-nodes.png)
+
 ## Step 2: the A5000 in passthrough on a VKS node
 
 The GPU pool has one node of a VM class with a Dynamic DirectPath I/O device for the A5000. The pool has a taint, so only GPU workloads land there. It rolls with `maxSurge: 0`, because there is only one card and a second node would never get it.
