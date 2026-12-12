@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="892" viewBox="0 0 1200 892">
+<defs>
+<marker id="m1e6fa2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1e6fa2" stroke-width="1.8"/></marker>
+<marker id="mc87220" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#c87220" stroke-width="1.8"/></marker>
+<marker id="m7d4b92" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#7d4b92" stroke-width="1.8"/></marker>
+</defs>
+<rect width="1200" height="892" fill="#ffffff"/>
+<text x="40" y="46" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1e1e1e" text-anchor="start">Model as a service on NVIDIA Run:ai and VMware Cloud Foundation</text>
+<text x="40" y="72" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6c6c6c" text-anchor="start">Logical view of the lab: one host, one GPU, everything in the cluster comes from Git</text>
+<line x1="970" y1="28" x2="1000" y2="28" stroke="#c87220" stroke-width="3"/>
+<text x="1010" y="32" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9d6230" text-anchor="start">order and GitOps</text>
+<line x1="970" y1="46" x2="1000" y2="46" stroke="#1e6fa2" stroke-width="3"/>
+<text x="1010" y="50" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#3276a5" text-anchor="start">model call</text>
+<line x1="970" y1="64" x2="1000" y2="64" stroke="#7d4b92" stroke-width="3"/>
+<text x="1010" y="68" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#89609b" text-anchor="start">model weights</text>
+<rect x="40" y="100" width="200" height="104" rx="10" fill="#ffffff" stroke="#d6d6d6"/>
+<rect x="40" y="100" width="200" height="4" rx="2" fill="#c87220"/>
+<text x="54" y="128" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e" text-anchor="start">Platform user</text>
+<text x="54" y="147" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9d6230" text-anchor="start">restricted role</text>
+<text x="54" y="169" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">orders in the portal,</text>
+<text x="54" y="187" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">sees her own orders</text>
+<rect x="290" y="100" width="270" height="104" rx="10" fill="#ffffff" stroke="#d6d6d6"/>
+<rect x="290" y="100" width="270" height="4" rx="2" fill="#c87220"/>
+<text x="304" y="128" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e" text-anchor="start">VCF Automation</text>
+<text x="304" y="147" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9d6230" text-anchor="start">catalog item Model Endpoint</text>
+<text x="304" y="169" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">blueprint: one order creates</text>
+<text x="304" y="187" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">one ArgoCD Application</text>
+<rect x="600" y="100" width="280" height="104" rx="10" fill="#ffffff" stroke="#d6d6d6"/>
+<rect x="600" y="100" width="280" height="4" rx="2" fill="#c87220"/>
+<text x="614" y="128" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e" text-anchor="start">Git repository</text>
+<text x="614" y="147" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9d6230" text-anchor="start">single source</text>
+<text x="614" y="169" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">platform, chart model-endpoint,</text>
+<text x="614" y="187" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">list of models</text>
+<rect x="920" y="100" width="240" height="104" rx="10" fill="#ffffff" stroke="#d6d6d6"/>
+<rect x="920" y="100" width="240" height="4" rx="2" fill="#1e6fa2"/>
+<text x="934" y="128" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e" text-anchor="start">Application</text>
+<text x="934" y="147" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#3276a5" text-anchor="start">OpenAI-compatible client</text>
+<text x="934" y="169" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">calls with the API key</text>
+<text x="934" y="187" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">of its team</text>
+<rect x="270" y="225" width="630" height="128" rx="14" fill="#f5f5f5" stroke="#d6d6d6" stroke-dasharray="6 5"/>
+<text x="288" y="251" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e1e1e" text-anchor="start">Supervisor namespace</text>
+<rect x="290" y="258" width="590" height="84" rx="10" fill="#ffffff" stroke="#d6d6d6"/>
+<rect x="290" y="258" width="590" height="4" rx="2" fill="#c87220"/>
+<text x="304" y="286" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e" text-anchor="start">ArgoCD</text>
+<text x="304" y="305" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9d6230" text-anchor="start">Supervisor Service</text>
+<text x="304" y="327" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">Applications for the platform, and one Application per order</text>
+<rect x="40" y="405" width="200" height="104" rx="10" fill="#ffffff" stroke="#d6d6d6"/>
+<rect x="40" y="405" width="200" height="4" rx="2" fill="#7d4b92"/>
+<text x="54" y="433" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e" text-anchor="start">Harbor</text>
+<text x="54" y="452" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#89609b" text-anchor="start">registry in the lab</text>
+<text x="54" y="474" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">model weights as</text>
+<text x="54" y="492" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">OCI artifacts</text>
+<rect x="40" y="565" width="200" height="104" rx="10" fill="#ffffff" stroke="#d6d6d6"/>
+<rect x="40" y="565" width="200" height="4" rx="2" fill="#7d4b92"/>
+<text x="54" y="593" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e" text-anchor="start">Hugging Face</text>
+<text x="54" y="612" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#89609b" text-anchor="start">source of the models</text>
+<text x="54" y="634" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">pinned revision,</text>
+<text x="54" y="652" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">checksum per file</text>
+<rect x="270" y="365" width="890" height="340" rx="14" fill="#f5f5f5" stroke="#d6d6d6" stroke-dasharray="6 5"/>
+<text x="288" y="391" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e1e1e" text-anchor="start">vSphere Kubernetes Service (VKS) cluster</text>
+<text x="600" y="391" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6c6c6c" text-anchor="start">built by ArgoCD from Git</text>
+<rect x="290" y="405" width="270" height="100" rx="10" fill="#ffffff" stroke="#d6d6d6"/>
+<rect x="290" y="405" width="270" height="4" rx="2" fill="#7d4b92"/>
+<text x="304" y="433" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e" text-anchor="start">Model store jobs</text>
+<text x="304" y="452" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#89609b" text-anchor="start">run on every sync</text>
+<text x="304" y="474" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">import to Harbor,</text>
+<text x="304" y="492" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">pull to the volume</text>
+<rect x="590" y="405" width="270" height="100" rx="10" fill="#ffffff" stroke="#d6d6d6"/>
+<rect x="590" y="405" width="270" height="4" rx="2" fill="#c87220"/>
+<text x="604" y="433" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e" text-anchor="start">NVIDIA Run:ai</text>
+<text x="604" y="452" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9d6230" text-anchor="start">KAI Scheduler</text>
+<text x="604" y="474" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">project per team, places pods</text>
+<text x="604" y="492" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">on shares of the GPU</text>
+<rect x="890" y="405" width="250" height="100" rx="10" fill="#ffffff" stroke="#d6d6d6"/>
+<rect x="890" y="405" width="250" height="4" rx="2" fill="#1e6fa2"/>
+<text x="904" y="433" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e" text-anchor="start">agentgateway</text>
+<text x="904" y="452" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#3276a5" text-anchor="start">VKS add-on</text>
+<text x="904" y="474" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">address per endpoint, API key</text>
+<text x="904" y="492" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">per team, token count</text>
+<rect x="290" y="525" width="850" height="165" rx="14" fill="#f5f5f5" stroke="#d6d6d6" stroke-dasharray="6 5"/>
+<text x="308" y="551" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e1e1e" text-anchor="start">GPU node</text>
+<text x="850" y="551" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6c6c6c" text-anchor="start">one RTX A5000 (24 GB) in passthrough</text>
+<rect x="308" y="563" width="240" height="112" rx="10" fill="#ffffff" stroke="#d6d6d6"/>
+<rect x="308" y="563" width="240" height="4" rx="2" fill="#7d4b92"/>
+<text x="322" y="591" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e" text-anchor="start">Model volume</text>
+<text x="322" y="610" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#89609b" text-anchor="start">shared by all model pods</text>
+<text x="322" y="632" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">weights from Harbor,</text>
+<text x="322" y="650" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">pulled once per model</text>
+<rect x="572" y="563" width="270" height="112" rx="10" fill="#ffffff" stroke="#d6d6d6"/>
+<rect x="572" y="563" width="270" height="4" rx="2" fill="#1e6fa2"/>
+<text x="586" y="591" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e" text-anchor="start">Standing model</text>
+<text x="586" y="610" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#3276a5" text-anchor="start">60 % share, from Git</text>
+<text x="586" y="632" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">Gemma 4 12B on vLLM</text>
+<rect x="866" y="563" width="256" height="112" rx="10" fill="#ffffff" stroke="#d6d6d6"/>
+<rect x="866" y="563" width="256" height="4" rx="2" fill="#1e6fa2"/>
+<text x="880" y="591" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e" text-anchor="start">Ordered endpoint</text>
+<text x="880" y="610" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#3276a5" text-anchor="start">40 % share, from the catalog</text>
+<text x="880" y="632" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">Gemma 4 12B on llama.cpp</text>
+<rect x="40" y="722" width="1120" height="92" rx="10" fill="#1e6fa2"/>
+<text x="58" y="749" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">vSphere Kubernetes Service (VKS) 3.8.1</text>
+<text x="1142" y="749" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="end">CNCF Certified Kubernetes  ·  Kubernetes v1.36</text>
+<rect x="58" y="766" width="191" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
+<text x="153.5" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Cluster API, ClusterClass</text>
+<rect x="259" y="766" width="184" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
+<text x="351.0" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Ubuntu 24.04, containerd</text>
+<rect x="453" y="766" width="91" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
+<text x="498.5" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Antrea CNI</text>
+<rect x="554" y="766" width="97" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
+<text x="602.5" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">vSphere CSI</text>
+<rect x="661" y="766" width="305" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
+<text x="813.5" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Add-ons: Istio (Gateway API), agentgateway</text>
+<rect x="976" y="766" width="117" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
+<text x="1034.5" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Pinniped login</text>
+<rect x="40" y="826" width="1120" height="42" rx="10" fill="#1b3a5c"/>
+<text x="600" y="852" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">VMware Cloud Foundation 9.1.2  ·  vSphere Supervisor  ·  NSX  ·  vSAN  ·  one ESX host</text>
+<path d="M240 152 L286 152" fill="none" stroke="#c87220" stroke-width="2" marker-end="url(#mc87220)"/>
+<path d="M500 204 L500 254" fill="none" stroke="#c87220" stroke-width="2" marker-end="url(#mc87220)"/>
+<text x="508" y="222" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9d6230" text-anchor="start">creates</text>
+<path d="M740 204 L740 254" fill="none" stroke="#c87220" stroke-width="2" marker-end="url(#mc87220)"/>
+<text x="748" y="222" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9d6230" text-anchor="start">reads</text>
+<path d="M585 342 L585 361" fill="none" stroke="#c87220" stroke-width="2" marker-end="url(#mc87220)"/>
+<text x="597" y="361" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9d6230" text-anchor="start">applies</text>
+<path d="M725 505 L725 559" fill="none" stroke="#c87220" stroke-width="2" marker-end="url(#mc87220)"/>
+<path d="M1040 204 L1040 401" fill="none" stroke="#1e6fa2" stroke-width="2" marker-end="url(#m1e6fa2)"/>
+<text x="1048" y="300" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#3276a5" text-anchor="start">https</text>
+<path d="M1104 505 L1104 559" fill="none" stroke="#1e6fa2" stroke-width="2" marker-end="url(#m1e6fa2)"/>
+<path d="M900 505 L790 559" fill="none" stroke="#1e6fa2" stroke-width="2" marker-end="url(#m1e6fa2)"/>
+<path d="M140 565 L140 513" fill="none" stroke="#7d4b92" stroke-width="2" marker-end="url(#m7d4b92)"/>
+<text x="148" y="544" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#89609b" text-anchor="start">import</text>
+<path d="M240 457 L286 457" fill="none" stroke="#7d4b92" stroke-width="2" marker-end="url(#m7d4b92)"/>
+<path d="M425 505 L425 559" fill="none" stroke="#7d4b92" stroke-width="2" marker-end="url(#m7d4b92)"/>
+</svg>

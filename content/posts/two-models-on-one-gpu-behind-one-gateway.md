@@ -200,6 +200,10 @@ The values 20,000 and 5,000 are my lab choice. Gemma on half an A5000 produces a
 
 At the end of this build the platform runs, with two open points. A new model still needs someone with access to the Run:ai UI, and Gemma downloads 7 GB on every pod start. [Part 2](/review/model-endpoint-catalog-5c1b5bb51f/) changes both. It also adds the order: a user without rights on the platform orders a model endpoint from the catalog of VCF Automation.
 
+The picture shows the lab at the end of part 2.
+
+![Logical view of the lab. A platform user orders in VCF Automation, the catalog item creates an ArgoCD Application in the Supervisor namespace, and ArgoCD reads the Git repository and applies the chart to the VKS cluster. In the cluster, NVIDIA Run:ai places two models on one RTX A5000 in passthrough: the standing model on a 60 % share and the ordered endpoint on a 40 % share. An application calls agentgateway, which routes to both models. Model weights go from Hugging Face to Harbor and from Harbor to a shared volume. Below: vSphere Kubernetes Service 3.8.1 with its building blocks, on VMware Cloud Foundation 9.1.2.](/images/model-endpoint-from-the-catalog-on-run-ai-with-weights-from-harbor/environment.svg)
+
 After that, on my list:
 
 - **kagent with agentgateway as its model and tool entry.** An agent that reads the platform through the Model Context Protocol (MCP) server I built for the lab.

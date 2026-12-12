@@ -55,6 +55,10 @@ The gateway from part 1 is unchanged: one address, an API key per team, token co
 
 ## The path of one order
 
+The picture shows the parts and the three paths: the order, the model call and the model weights.
+
+![Logical view of the lab. A platform user orders in VCF Automation, the catalog item creates an ArgoCD Application in the Supervisor namespace, and ArgoCD reads the Git repository and applies the chart to the VKS cluster. In the cluster, NVIDIA Run:ai places two models on one RTX A5000 in passthrough: the standing model on a 60 % share and the ordered endpoint on a 40 % share. An application calls agentgateway, which routes to both models. Model weights go from Hugging Face to Harbor and from Harbor to a shared volume. Below: vSphere Kubernetes Service 3.8.1 with its building blocks, on VMware Cloud Foundation 9.1.2.](/images/model-endpoint-from-the-catalog-on-run-ai-with-weights-from-harbor/environment.svg)
+
 1. The user fills in the form in VCF Automation. The form has no field for a key.
 2. The catalog item creates an ArgoCD `Application` in the Supervisor namespace of the platform. Its parameters are the form values.
 3. ArgoCD renders the chart `model-endpoint` from Git and applies it to the VKS cluster.
