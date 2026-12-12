@@ -97,20 +97,22 @@
 <text x="880" y="610" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#3276a5" text-anchor="start">40 % share, from the catalog</text>
 <text x="880" y="632" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="start">Gemma 4 12B on llama.cpp</text>
 <rect x="40" y="722" width="1120" height="92" rx="10" fill="#1e6fa2"/>
-<text x="58" y="749" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">vSphere Kubernetes Service (VKS) 3.8.1</text>
-<text x="1142" y="749" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="end">CNCF Certified Kubernetes  ·  Kubernetes v1.36</text>
+<text x="58" y="749" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">vSphere Kubernetes Service (VKS) 3.8.1  ·  Kubernetes v1.36</text>
+<text x="1142" y="749" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="end">CNCF Kubernetes AI Conformance: VKS 3.7 (v1.36), VKS 3.8 (v1.37)</text>
 <rect x="58" y="766" width="191" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
 <text x="153.5" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Cluster API, ClusterClass</text>
-<rect x="259" y="766" width="184" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
-<text x="351.0" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Ubuntu 24.04, containerd</text>
-<rect x="453" y="766" width="91" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
-<text x="498.5" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Antrea CNI</text>
-<rect x="554" y="766" width="97" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
-<text x="602.5" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">vSphere CSI</text>
-<rect x="661" y="766" width="305" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
-<text x="813.5" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Add-ons: Istio (Gateway API), agentgateway</text>
-<rect x="976" y="766" width="117" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
-<text x="1034.5" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Pinniped login</text>
+<rect x="259" y="766" width="70" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
+<text x="294.0" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DRA API</text>
+<rect x="339" y="766" width="97" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
+<text x="387.5" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Gateway API</text>
+<rect x="446" y="766" width="91" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
+<text x="491.5" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Antrea CNI</text>
+<rect x="547" y="766" width="97" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
+<text x="595.5" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">vSphere CSI</text>
+<rect x="654" y="766" width="238" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
+<text x="773.0" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">VKS add-ons: Istio, agentgateway</text>
+<rect x="902" y="766" width="184" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45"/>
+<text x="994.0" y="786" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Ubuntu 24.04, containerd</text>
 <rect x="40" y="826" width="1120" height="42" rx="10" fill="#1b3a5c"/>
 <text x="600" y="852" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">VMware Cloud Foundation 9.1.2  ·  vSphere Supervisor  ·  NSX  ·  vSAN  ·  one ESX host</text>
 <path d="M240 152 L286 152" fill="none" stroke="#c87220" stroke-width="2" marker-end="url(#mc87220)"/>

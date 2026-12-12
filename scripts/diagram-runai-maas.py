@@ -109,11 +109,11 @@ def build(mode):
 
     # foundation: the VKS stack in front, VCF below
     out.append(f'<rect x="40" y="722" width="1120" height="92" rx="10" fill="{T.brand.blue}"/>')
-    text(58, 749, "vSphere Kubernetes Service (VKS) 3.8.1", 16, 700, "#ffffff")
-    text(1142, 749, "CNCF Certified Kubernetes  ·  Kubernetes v1.36", 14, 700, "#ffffff", "end")
+    text(58, 749, "vSphere Kubernetes Service (VKS) 3.8.1  ·  Kubernetes v1.36", 16, 700, "#ffffff")
+    text(1142, 749, "CNCF Kubernetes AI Conformance: VKS 3.7 (v1.36), VKS 3.8 (v1.37)", 13, 700, "#ffffff", "end")
     cx = 58
-    for chip in ("Cluster API, ClusterClass", "Ubuntu 24.04, containerd", "Antrea CNI", "vSphere CSI",
-                 "Add-ons: Istio (Gateway API), agentgateway", "Pinniped login"):
+    for chip in ("Cluster API, ClusterClass", "DRA API", "Gateway API", "Antrea CNI", "vSphere CSI",
+                 "VKS add-ons: Istio, agentgateway", "Ubuntu 24.04, containerd"):
         cw = int(len(chip) * 6.7) + 24
         out.append(f'<rect x="{cx}" y="766" width="{cw}" height="30" rx="15" fill="#ffffff" fill-opacity="0.16" '
                    f'stroke="#ffffff" stroke-opacity="0.45"/>')
