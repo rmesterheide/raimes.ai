@@ -10,7 +10,7 @@ cover:
 categories: ["vmware"]
 tags: ["homelab", "vcf", "vks", "private-ai", "run-ai", "kai-scheduler", "agentgateway", "gitops", "argo-cd", "gpu", "claude-code"]
 summary: "My lab no longer runs AI Services in VMware Cloud Foundation. Since 11 December 2026 it runs NVIDIA Run:ai 3.0, the open source release, on a vSphere Kubernetes Service cluster that ArgoCD builds from Git. One RTX A5000 in passthrough runs Gemma 4 12B on half the card and Whisper on a quarter. agentgateway, installed as an add-on of vSphere Kubernetes Service, is the one entry point, with an API key and a token budget per team. Part 1 of three posts on the same lab: part 2 turns the platform into a service with a catalog item, part 3 tests rules at the gateway."
-linkedin: ""
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7538111331820978176/"
 ---
 
 For two months my lab served models with AI Services in VMware Cloud Foundation (VCF). On 10 December I removed them. One day later the same RTX A5000 ran under NVIDIA Run:ai, on a vSphere Kubernetes Service (VKS) cluster, and agentgateway was the entry point.
