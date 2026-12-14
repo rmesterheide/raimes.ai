@@ -3,7 +3,7 @@ title: "NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service: GPU fracti
 date: 2026-12-14T05:26:30+01:00
 draft: false
 written_with_claude: true
-aliases: ["/review/runai-agentgateway-c9246c7237/"]
+aliases: ["/review/runai-agentgateway-c9246c7237/", "/posts/two-models-on-one-gpu-behind-one-gateway/"]
 cover:
   image: "/images/covers/two-models-on-one-gpu-behind-one-gateway.jpg"
   alt: "NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service: GPU fractions for the models, one gateway for the teams"

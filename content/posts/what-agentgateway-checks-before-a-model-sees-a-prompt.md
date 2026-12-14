@@ -14,7 +14,7 @@ linkedin: ""
 
 On 13 December at 00:42, my test script sent 20 chat calls in 42 seconds to one model address in my lab. team-b asked for a model name that team-b may not use and got 403. A prompt with a card number got 422. A prompt that started with "Confidential:" was answered by a second model server behind the same address. A salary question got 403 from a small policy service outside the gateway. Eight of the 20 calls were refused at the gateway, five with 403 and three with 422, and none of them used a token. The 12 answered calls used 304 tokens in and 374 out (0.81:1).
 
-This is part 3 of three posts on the same lab, published on the same day. [Part 1](/posts/two-models-on-one-gpu-behind-one-gateway/) builds the platform: NVIDIA Run:ai on a vSphere Kubernetes Service (VKS) cluster, with agentgateway as the entry point, an application programming interface (API) key per team and a token budget per team. [Part 2](/posts/model-endpoint-from-the-catalog-on-run-ai-with-weights-from-harbor/) adds a catalog item in VMware Cloud Foundation (VCF) Automation that orders a model endpoint. The lab is the same as in part 2.
+This is part 3 of three posts on the same lab, published on the same day. [Part 1](/posts/run-ai-and-agentgateway-on-vks-gpu-fractions-and-one-gateway/) builds the platform: NVIDIA Run:ai on a vSphere Kubernetes Service (VKS) cluster, with agentgateway as the entry point, an application programming interface (API) key per team and a token budget per team. [Part 2](/posts/model-endpoint-from-the-catalog-on-run-ai-with-weights-from-harbor/) adds a catalog item in VMware Cloud Foundation (VCF) Automation that orders a model endpoint. The lab is the same as in part 2.
 
 The use cases below are for a platform team that runs one model address for many teams. Each one gives the need, the rule, the lab result and the limit.
 
@@ -145,7 +145,7 @@ The route sends the model `team-a-chat` to llama.cpp, the zone "general" to vLLM
 ## What I have not built yet
 
 - **A team rule on the [catalog path from part 2](/posts/model-endpoint-from-the-catalog-on-run-ai-with-weights-from-harbor/#an-address-of-its-own),** the address of an ordered model endpoint, and a test of the token budget that the chart sets there.
-- **kagent with the lab MCP server behind the gateway,** as listed in [part 1](/posts/two-models-on-one-gpu-behind-one-gateway/#what-comes-next).
+- **kagent with the lab MCP server behind the gateway,** as listed in [part 1](/posts/run-ai-and-agentgateway-on-vks-gpu-fractions-and-one-gateway/#what-comes-next).
 - **The key check before routing,** to test whether routing by team then works.
 - **Logs and metrics in a store.** Today they stay in the proxy pod.
 - **Anything close to production use,** such as more than one pod for the policy service.
