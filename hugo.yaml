@@ -60,7 +60,8 @@ params:
 
 
       New here? Start with [my homelab in five layers](/posts/my-homelab-in-five-layers-november-2026/),
-      then follow [the route to Private AI Services 3.0](/posts/kubernetes-api-on-vsphere-in-one-evening/).
+      then read [NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service](/posts/run-ai-and-agentgateway-on-vks-gpu-fractions-and-one-gateway/),
+      the first of three posts on my current lab.
 
 
       Are you planning or designing a Private AI platform at enterprise scale and looking for a
