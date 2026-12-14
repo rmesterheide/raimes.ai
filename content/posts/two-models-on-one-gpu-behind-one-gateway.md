@@ -1,12 +1,12 @@
 ---
-title: "NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service: two models on one GPU behind one gateway"
+title: "NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service: GPU fractions for the models, one gateway for the teams"
 date: 2026-12-14T05:26:30+01:00
 draft: false
 written_with_claude: true
 aliases: ["/review/runai-agentgateway-c9246c7237/"]
 cover:
   image: "/images/covers/two-models-on-one-gpu-behind-one-gateway.jpg"
-  alt: "NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service: two models on one GPU behind one gateway"
+  alt: "NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service: GPU fractions for the models, one gateway for the teams"
 categories: ["vmware"]
 tags: ["homelab", "vcf", "vks", "private-ai", "run-ai", "kai-scheduler", "agentgateway", "gitops", "argo-cd", "gpu", "claude-code"]
 summary: "My lab no longer runs AI Services in VMware Cloud Foundation. Since 11 December 2026 it runs NVIDIA Run:ai 3.0, the open source release, on a vSphere Kubernetes Service cluster that ArgoCD builds from Git. One RTX A5000 in passthrough runs Gemma 4 12B on half the card and Whisper on a quarter. agentgateway, installed as an add-on of vSphere Kubernetes Service, is the one entry point, with an API key and a token budget per team. Part 1 of three posts on the same lab: part 2 turns the platform into a service with a catalog item, part 3 tests rules at the gateway."

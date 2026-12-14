@@ -28,7 +28,7 @@ Everything inside the cluster comes from Git through ArgoCD. That includes the o
 - **[One order is one ArgoCD application.](#the-catalog-item-one-application-per-order)** The catalog item creates it with four values from the form. ArgoCD renders a Helm chart from Git and applies it to the VKS cluster.
 - **[The model weights come from Harbor.](#the-model-store-one-list-in-git)** One list in Git says which models go from Hugging Face to Harbor and which go from Harbor to the volume. Two jobs work through the list on every sync.
 - **[The lab example: the card is split 60 to 40.](#the-lab-example-60-to-40-and-not-half-and-half)** By the log of the whole-card run, half an RTX A5000 leaves too little memory for Gemma 4 12B on vLLM with a useful context window. A Run:ai share shows a pod only its part of the GPU memory, and vLLM plans with that.
-- **[A restricted user ordered in the portal.](#the-order-as-an-organization-user)** Ready after 71 seconds, including the pull of 6.5 GB of weights from Harbor. First call: 25 tokens in, 47 out, 67 tokens per second.
+- **[A restricted user ordered in the portal.](#the-order-as-an-organization-user)** Ready after 71 seconds, including the pull of 6.5 GiB of weights from Harbor. First call: 25 tokens in, 47 out, 67 tokens per second.
 - **[Two engines run on one card.](#two-engines-on-one-card)** vLLM on the 60 % share and llama.cpp on the 40 % share, on one A5000 in passthrough.
 {{< /tldr >}}
 
@@ -69,7 +69,7 @@ The registry is the Harbor on the VCF Infrastructure Services (VIS) appliance. V
 
 The Harbor project `models` held eleven model repositories from the time when the lab ran AI Services in VCF. I had pushed them with `vcf pais models push`. Each artifact is a plain Open Container Initiative (OCI) image manifest with one layer per file. The file name is in the annotation `org.opencontainers.image.title`.
 
-This is the layout that [ORAS](https://oras.land/docs/) (OCI Registry As Storage) writes and reads. So `oras pull` restored the files of these artifacts unchanged. I tested it with Qwen3 4B: 2.3 GB on the volume after 13 seconds, and the checksum of the model file equals the layer digest in Harbor. The models I pushed back then serve the new catalog item without a second push.
+This is the layout that [ORAS](https://oras.land/docs/) (OCI Registry As Storage) writes and reads. So `oras pull` restored the files of these artifacts unchanged. I tested it with Qwen3 4B: 2.3 GiB on the volume after 13 seconds, and the checksum of the model file equals the layer digest in Harbor. The models I pushed back then serve the new catalog item without a second push.
 
 ### The list
 
@@ -110,12 +110,12 @@ Both jobs are ArgoCD hooks. A new model is a new line in the list and a commit.
 | Step | Result |
 |---|---|
 | Import of two models to Harbor | job ran 92 seconds; Gemma 4 12B for vLLM with 9 files and 10.3 GB, the Snowflake embedding model with 10 files and 0.33 GB |
-| Pull of Gemma 4 12B for vLLM | 9.6 GB on the volume after 40 seconds |
-| Pull of Qwen3 4B | 2.3 GB after 13 seconds |
-| Pull of the embedding model | 313 MB after 2 seconds |
+| Pull of Gemma 4 12B for vLLM | 9.6 GiB on the volume after 40 seconds |
+| Pull of Qwen3 4B | 2.3 GiB after 13 seconds |
+| Pull of the embedding model | 313 MiB after 2 seconds |
 | Switch of both serving pods to the Harbor folders | both Ready 140 seconds after ArgoCD applied the commit |
 
-The checksums on the volume equal the values from Hugging Face. After the switch, a chat call through the gateway answered in 1.6 seconds (22 tokens in, 2 out). An embedding call answered in 0.13 seconds with 768 dimensions. The Hugging Face cache folder of the embedding pod held 36 kB, so the pod had downloaded nothing.
+Harbor shows sizes in GB and the volume in GiB, so 10.3 GB and 9.6 GiB are the same files. The checksums on the volume equal the values from Hugging Face. After the switch, a chat call through the gateway answered in 1.6 seconds (22 tokens in, 2 out). An embedding call answered in 0.13 seconds with 768 dimensions. The Hugging Face cache folder of the embedding pod held 36 kB, so the pod had downloaded nothing.
 
 ### Three things about jobs under ArgoCD
 
@@ -134,7 +134,7 @@ In part 1, Gemma ran on half the card, as a GGUF file on llama.cpp. On vLLM, wit
 So I split the card 60 to 40. Two findings from that step:
 
 - **A Run:ai share shows the pod only its part of the GPU memory.** On the 60 % share, vLLM sees 13.49 GiB. The vLLM setting `--gpu-memory-utilization` is therefore a fraction of the share, not of the card. My chart had multiplied it by the share at first, which was wrong.
-- **The context window has to fit what is left.** My first try asked for 49,152 tokens. It left 1.88 GiB for the cache, vLLM needed 2.33 GiB for one request of that length, and the pod restarted in a loop. The chat endpoint was down for about 8 minutes. With 32,768 tokens the cache gets 4.22 GiB, which is room for 45,248 tokens.
+- **The context window has to fit what is left.** My first try asked for 49,152 tokens, with `--gpu-memory-utilization` at 0.90. It left 1.88 GiB for the cache, vLLM needed 2.33 GiB for one request of that length, and the pod restarted in a loop. The chat endpoint was down for about 8 minutes. The fix changed two values: 32,768 tokens and 0.95. Now the cache gets 4.22 GiB, which is room for 45,248 tokens. I did not try 49,152 tokens at 0.95.
 
 The standing model now runs on 60 % with a 32k context window. The other 40 % is for orders. On that share, the catalog offers Gemma 4 12B as a GGUF file on llama.cpp. Gemma on vLLM is in the form too, for the whole card only.
 
@@ -308,7 +308,7 @@ She ordered Gemma 4 12B on llama.cpp, on 40 % of the card, with 16,384 tokens of
 
 ![The list of instances in VCF Automation with the order TeamAChat from the catalog item Model Endpoint, requestor anna, status in progress, created a few seconds ago.](/images/model-endpoint-from-the-catalog-on-run-ai-with-weights-from-harbor/order-in-progress.png)
 
-**The order was successful after 71 seconds.** It was the first order of this model, so the 71 seconds include the pull of 6.5 GB of weights from Harbor to the volume.
+**The order was successful after 71 seconds.** It was the first order of this model, so the 71 seconds include the pull of 6.5 GiB of weights from Harbor to the volume.
 
 In ArgoCD the order is the application `model-team-a-chat`, next to the applications of the platform. Its tree shows what the chart created.
 
