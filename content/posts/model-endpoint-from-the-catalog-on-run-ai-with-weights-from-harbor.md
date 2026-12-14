@@ -10,7 +10,7 @@ cover:
 categories: ["vmware"]
 tags: ["homelab", "vcf", "vcf-automation", "vks", "private-ai", "run-ai", "harbor", "agentgateway", "gitops", "argo-cd", "gpu", "claude-code"]
 summary: "A catalog item in VMware Cloud Foundation Automation orders a model endpoint on NVIDIA Run:ai. The order is one ArgoCD application. A Helm chart from Git pulls the model weights from Harbor, starts the model on a share of one RTX A5000 and gives it its own address at the gateway. A restricted user ordered it in the portal, and it was ready after 71 seconds. Lab example: why the card is split 60 to 40 and not in half. Part 2 of three posts on the same lab: part 1 builds the platform, part 3 tests rules at the gateway."
-linkedin: ""
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7538111331820978176/"
 ---
 
 A restricted user opens the catalog of VMware Cloud Foundation (VCF) Automation. She selects the item Model Endpoint, picks a model, a share of the GPU (a GPU fraction, as in part 1), a context window and a name, and clicks Submit. After 71 seconds the order is done. The model answers at its own address, at 67 tokens per second.
