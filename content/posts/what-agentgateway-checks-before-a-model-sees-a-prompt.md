@@ -9,7 +9,7 @@ cover:
 categories: ["vmware"]
 tags: ["homelab", "vcf", "vks", "private-ai", "run-ai", "agentgateway", "mcp", "kubernetes", "claude-code"]
 summary: "I tested rules for one model address that many teams share, on agentgateway 1.3.1 in my lab, on a trial route next to the live route: one approved model for a team, a prompt guard, routing by content, tools per team and an outside policy service. Every call that a rule refused stopped at the gateway and used no tokens. Routing by team did not work as I built it. Lab example: one run of 20 calls, eight of them refused. Part 3 of three posts on the same lab: part 1 builds the platform, part 2 the catalog item."
-linkedin: ""
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7538111331820978176/"
 ---
 
 On 13 December at 00:42, my test script sent 20 chat calls in 42 seconds to one model address in my lab. team-b asked for a model name that team-b may not use and got 403. A prompt with a card number got 422. A prompt that started with "Confidential:" was answered by a second model server behind the same address. A salary question got 403 from a small policy service outside the gateway. Eight of the 20 calls were refused at the gateway, five with 403 and three with 422, and none of them used a token. The 12 answered calls used 304 tokens in and 374 out (0.81:1).
