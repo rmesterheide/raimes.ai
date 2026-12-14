@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1290" viewBox="0 0 1200 1290">
+<defs>
+<marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9b9c9d" stroke-width="1.8"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#d68541" stroke-width="1.8"/></marker>
+</defs>
+<rect width="1200" height="1290" fill="#1d1e20"/>
+<text x="40" y="50" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#dadadb" text-anchor="start">The path of one chat call through agentgateway</text>
+<text x="40" y="78" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start">Each check can end the call with its own status code and log reason. Order as in the agentgateway 1.3.x docs; my lab runs 1.3.1.</text>
+<text x="230" y="124" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#9b9c9d" text-anchor="end">PHASE</text>
+<text x="262" y="124" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#9b9c9d" text-anchor="start">STATION</text>
+<text x="872" y="124" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#9b9c9d" text-anchor="start">EXIT: STATUS AND LOG REASON</text>
+<rect x="262" y="138" width="560" height="82" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="262" y="138" width="560" height="4" rx="2" fill="#57914a"/>
+<text x="278" y="165" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#dadadb" text-anchor="start">Caller</text>
+<text x="278" y="186" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#dadadb" text-anchor="start">Authorization: Bearer &lt;API key of the team&gt;</text>
+<text x="278" y="205" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#dadadb" text-anchor="start">x-policy-lab: 1   (only this header picks the trial route)</text>
+<line x1="244" y1="142" x2="244" y2="216" stroke="#414244" stroke-width="2"/>
+<text x="230" y="183.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9b9c9d" text-anchor="end">CALLER</text>
+<line x1="542.0" y1="220" x2="542.0" y2="245" stroke="#9b9c9d" stroke-width="1.6" marker-end="url(#am)"/>
+<rect x="262" y="246" width="560" height="82" rx="10" fill="none" stroke="#414244" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="262" y="246" width="560" height="4" rx="2" fill="#55a0d6" fill-opacity="0.4"/>
+<text x="278" y="273" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#9b9c9d" text-anchor="start">PreRouting policy</text>
+<text x="806" y="273" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9b9c9d" text-anchor="end">optional</text>
+<text x="278" y="294" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">reads the body and sets the routing headers</text>
+<text x="278" y="313" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">x-route-model and x-route-zone; used only for the routing tests</text>
+<line x1="244" y1="250" x2="244" y2="324" stroke="#414244" stroke-width="2"/>
+<text x="230" y="291.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9b9c9d" text-anchor="end">PREROUTING</text>
+<line x1="542.0" y1="328" x2="542.0" y2="353" stroke="#9b9c9d" stroke-width="1.6" marker-end="url(#am)"/>
+<rect x="262" y="354" width="560" height="82" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="262" y="354" width="560" height="4" rx="2" fill="#55a0d6"/>
+<text x="278" y="381" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#dadadb" text-anchor="start">Route match</text>
+<text x="278" y="402" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">trial route lab-chat for marked calls,</text>
+<text x="278" y="421" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">live route for every other chat call</text>
+<line x1="244" y1="358" x2="244" y2="432" stroke="#414244" stroke-width="2"/>
+<text x="230" y="393.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9b9c9d" text-anchor="end">ROUTE</text>
+<text x="230" y="410.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9b9c9d" text-anchor="end">selection</text>
+<line x1="542.0" y1="436" x2="542.0" y2="461" stroke="#9b9c9d" stroke-width="1.6" marker-end="url(#am)"/>
+<rect x="262" y="462" width="560" height="82" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="262" y="462" width="560" height="4" rx="2" fill="#55a0d6"/>
+<text x="278" y="489" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#dadadb" text-anchor="start">API key check</text>
+<text x="278" y="510" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">one key per team, gives apiKey.team;</text>
+<text x="278" y="529" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">runs in the default phase, so after routing</text>
+<line x1="822" y1="503.0" x2="870" y2="503.0" stroke="#d68541" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ao)"/>
+<rect x="872" y="480.0" width="288" height="46" rx="10" fill="#d68541" fill-opacity="0.14" stroke="#d68541" stroke-width="1.4"/>
+<text x="888" y="510.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#dadadb" text-anchor="start">401</text>
+<text x="938" y="500.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#cd8e5e" text-anchor="start">APIKeyAuth</text>
+<text x="938" y="517.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9b9c9d" text-anchor="start">no valid key</text>
+<line x1="542.0" y1="544" x2="542.0" y2="569" stroke="#9b9c9d" stroke-width="1.6" marker-end="url(#am)"/>
+<rect x="262" y="570" width="560" height="108" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="262" y="570" width="560" height="4" rx="2" fill="#55a0d6"/>
+<text x="278" y="597" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#dadadb" text-anchor="start">Outside policy service (extAuth)</text>
+<text x="278" y="618" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">gets team, model and prompt, never the key;</text>
+<text x="278" y="637" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">its rules change without a gateway change</text>
+<text x="278" y="656" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#dadadb" text-anchor="start">failureMode: FailClosed</text>
+<line x1="822" y1="597" x2="870" y2="597.0" stroke="#d68541" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ao)"/>
+<rect x="872" y="574" width="288" height="46" rx="10" fill="#d68541" fill-opacity="0.14" stroke="#d68541" stroke-width="1.4"/>
+<text x="888" y="604" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#dadadb" text-anchor="start">403</text>
+<text x="938" y="594" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#cd8e5e" text-anchor="start">DirectResponse</text>
+<text x="938" y="611" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9b9c9d" text-anchor="start">the service says no</text>
+<line x1="822" y1="651" x2="870" y2="651.0" stroke="#d68541" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ao)"/>
+<rect x="872" y="628" width="288" height="46" rx="10" fill="#d68541" fill-opacity="0.14" stroke="#d68541" stroke-width="1.4"/>
+<text x="888" y="658" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#dadadb" text-anchor="start">403</text>
+<text x="938" y="648" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#cd8e5e" text-anchor="start">ExtAuth</text>
+<text x="938" y="665" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9b9c9d" text-anchor="start">the service is down</text>
+<line x1="542.0" y1="678" x2="542.0" y2="703" stroke="#9b9c9d" stroke-width="1.6" marker-end="url(#am)"/>
+<rect x="262" y="704" width="560" height="82" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="262" y="704" width="560" height="4" rx="2" fill="#55a0d6"/>
+<text x="278" y="731" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#dadadb" text-anchor="start">Route rule (authorization)</text>
+<text x="278" y="752" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#dadadb" text-anchor="start">apiKey.team  and  json(request.body).model</text>
+<text x="278" y="771" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">a second rule refuses streams on this route</text>
+<line x1="822" y1="745.0" x2="870" y2="745.0" stroke="#d68541" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ao)"/>
+<rect x="872" y="722.0" width="288" height="46" rx="10" fill="#d68541" fill-opacity="0.14" stroke="#d68541" stroke-width="1.4"/>
+<text x="888" y="752.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#dadadb" text-anchor="start">403</text>
+<text x="938" y="742.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#cd8e5e" text-anchor="start">Authorization</text>
+<text x="938" y="759.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9b9c9d" text-anchor="start">model not allowed, or a stream</text>
+<line x1="244" y1="466" x2="244" y2="782" stroke="#414244" stroke-width="2"/>
+<text x="230" y="622.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9b9c9d" text-anchor="end">POSTROUTING</text>
+<text x="230" y="639.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9b9c9d" text-anchor="end">default phase</text>
+<line x1="542.0" y1="786" x2="542.0" y2="811" stroke="#9b9c9d" stroke-width="1.6" marker-end="url(#am)"/>
+<rect x="262" y="812" width="560" height="82" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="262" y="812" width="560" height="4" rx="2" fill="#55a0d6"/>
+<text x="278" y="839" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#dadadb" text-anchor="start">Prompt guard (backend ai policy)</text>
+<text x="278" y="860" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">card number or marker word: blocked;</text>
+<text x="278" y="879" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">email address: masked before the model</text>
+<line x1="822" y1="853.0" x2="870" y2="853.0" stroke="#d68541" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ao)"/>
+<rect x="872" y="830.0" width="288" height="46" rx="10" fill="#d68541" fill-opacity="0.14" stroke="#d68541" stroke-width="1.4"/>
+<text x="888" y="860.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#dadadb" text-anchor="start">422</text>
+<text x="938" y="850.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#cd8e5e" text-anchor="start">DirectResponse</text>
+<text x="938" y="867.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9b9c9d" text-anchor="start">card number or marker word</text>
+<line x1="244" y1="816" x2="244" y2="890" stroke="#414244" stroke-width="2"/>
+<text x="230" y="857.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9b9c9d" text-anchor="end">BACKEND</text>
+<line x1="542.0" y1="894" x2="542.0" y2="919" stroke="#9b9c9d" stroke-width="1.6" marker-end="url(#am)"/>
+<text x="554.0" y="911.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9b9c9d" text-anchor="start">request</text>
+<rect x="262" y="920" width="560" height="96" rx="10" fill="#2e2e33" stroke="#b481cb" stroke-width="1.6"/>
+<rect x="262" y="920" width="560" height="4" rx="2" fill="#b481cb"/>
+<text x="278" y="947" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#dadadb" text-anchor="start">Model server</text>
+<text x="806" y="947" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#b68bc9" text-anchor="end">chosen by the model name or the content</text>
+<rect x="278" y="962" width="256" height="38" rx="19" fill="#b481cb" fill-opacity="0.18" stroke="#b481cb" stroke-width="1.4"/>
+<text x="406" y="986" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#dadadb" text-anchor="middle">vLLM</text>
+<rect x="546" y="962" width="256" height="38" rx="19" fill="#b481cb" fill-opacity="0.18" stroke="#b481cb" stroke-width="1.4"/>
+<text x="674" y="986" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#dadadb" text-anchor="middle">llama.cpp</text>
+<line x1="244" y1="924" x2="244" y2="1012" stroke="#414244" stroke-width="2"/>
+<text x="230" y="972.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9b9c9d" text-anchor="end">MODEL</text>
+<line x1="542.0" y1="1016" x2="542.0" y2="1041" stroke="#9b9c9d" stroke-width="1.6" marker-end="url(#am)"/>
+<text x="554.0" y="1033.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9b9c9d" text-anchor="start">answer</text>
+<rect x="262" y="1042" width="560" height="64" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="262" y="1042" width="560" height="4" rx="2" fill="#55a0d6"/>
+<text x="278" y="1069" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#dadadb" text-anchor="start">Answer mask</text>
+<text x="278" y="1090" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">email address and card number masked on the way back</text>
+<line x1="244" y1="1046" x2="244" y2="1102" stroke="#414244" stroke-width="2"/>
+<text x="230" y="1072.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9b9c9d" text-anchor="end">BACKEND</text>
+<text x="230" y="1089.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9b9c9d" text-anchor="end">way back</text>
+<line x1="542.0" y1="1106" x2="542.0" y2="1131" stroke="#9b9c9d" stroke-width="1.6" marker-end="url(#am)"/>
+<rect x="262" y="1132" width="560" height="82" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="262" y="1132" width="560" height="4" rx="2" fill="#55a0d6"/>
+<text x="278" y="1159" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#dadadb" text-anchor="start">Access log</text>
+<text x="278" y="1180" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">one line per call: team, request id and reason</text>
+<text x="278" y="1199" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#dadadb" text-anchor="start">reason=Authorization team=&quot;team-b&quot; request_id=&quot;…&quot;</text>
+<line x1="244" y1="1136" x2="244" y2="1210" stroke="#414244" stroke-width="2"/>
+<text x="230" y="1177.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#9b9c9d" text-anchor="end">LOG</text>
+<rect x="872" y="938" width="288" height="60" rx="10" fill="none" stroke="#414244" stroke-width="1.4"/>
+<text x="888" y="964" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#dadadb" text-anchor="start">Refused calls: 0 tokens</text>
+<text x="888" y="983" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9b9c9d" text-anchor="start">no token fields in their log line</text>
+<text x="40" y="1272" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#76777a" text-anchor="start">raimes.ai  ·  policy lab of 12 and 13 December 2026  ·  trial route, single calls, one key per team</text>
+</svg>

@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="692" viewBox="0 0 900 692" role="img" aria-label="The path of one order from the catalog of VCF Automation to a model endpoint on NVIDIA Run:ai, in seven steps, and the first call through agentgateway">
+<style>.a{animation-duration:19s;animation-iteration-count:infinite;animation-timing-function:linear;animation-fill-mode:both}
+.e{animation-timing-function:ease-in-out}
+@keyframes prog{0%{transform:scaleY(0);opacity:1}4.211%{transform:scaleY(0.0000);opacity:1}8.684%{transform:scaleY(0.0000);opacity:1}11.579%{transform:scaleY(0.1667);opacity:1}16.053%{transform:scaleY(0.1667);opacity:1}18.947%{transform:scaleY(0.3333);opacity:1}23.421%{transform:scaleY(0.3333);opacity:1}26.316%{transform:scaleY(0.5000);opacity:1}30.789%{transform:scaleY(0.5000);opacity:1}33.684%{transform:scaleY(0.6667);opacity:1}38.158%{transform:scaleY(0.6667);opacity:1}41.053%{transform:scaleY(0.8333);opacity:1}45.526%{transform:scaleY(0.8333);opacity:1}48.421%{transform:scaleY(1.0000);opacity:1}94.737%{transform:scaleY(1);opacity:1}97.895%{transform:scaleY(1);opacity:0}100%{transform:scaleY(1);opacity:0}}
+.prog{animation-name:prog;transform-box:fill-box;transform-origin:50% 0}
+@keyframes st1{0%{opacity:0}4.211%{opacity:0}6.053%{opacity:1}94.737%{opacity:1}97.895%{opacity:0}100%{opacity:0}}
+.st1{animation-name:st1;}
+@keyframes st2{0%{opacity:0}11.579%{opacity:0}13.421%{opacity:1}94.737%{opacity:1}97.895%{opacity:0}100%{opacity:0}}
+.st2{animation-name:st2;}
+@keyframes st3{0%{opacity:0}18.947%{opacity:0}20.789%{opacity:1}94.737%{opacity:1}97.895%{opacity:0}100%{opacity:0}}
+.st3{animation-name:st3;}
+@keyframes st4{0%{opacity:0}26.316%{opacity:0}28.158%{opacity:1}94.737%{opacity:1}97.895%{opacity:0}100%{opacity:0}}
+.st4{animation-name:st4;}
+@keyframes st5{0%{opacity:0}33.684%{opacity:0}35.526%{opacity:1}94.737%{opacity:1}97.895%{opacity:0}100%{opacity:0}}
+.st5{animation-name:st5;}
+@keyframes st6{0%{opacity:0}41.053%{opacity:0}42.895%{opacity:1}94.737%{opacity:1}97.895%{opacity:0}100%{opacity:0}}
+.st6{animation-name:st6;}
+@keyframes st7{0%{opacity:0}48.421%{opacity:0}50.263%{opacity:1}94.737%{opacity:1}97.895%{opacity:0}100%{opacity:0}}
+.st7{animation-name:st7;}
+@keyframes cur{0%{transform:translateY(0px);opacity:0}2.105%{transform:translateY(0px);opacity:0}4.211%{transform:translateY(0px);opacity:1}8.684%{transform:translateY(0px);opacity:1}11.579%{transform:translateY(52px);opacity:1}16.053%{transform:translateY(52px);opacity:1}18.947%{transform:translateY(104px);opacity:1}23.421%{transform:translateY(104px);opacity:1}26.316%{transform:translateY(156px);opacity:1}30.789%{transform:translateY(156px);opacity:1}33.684%{transform:translateY(208px);opacity:1}38.158%{transform:translateY(208px);opacity:1}41.053%{transform:translateY(260px);opacity:1}45.526%{transform:translateY(260px);opacity:1}48.421%{transform:translateY(312px);opacity:1}52.632%{transform:translateY(312px);opacity:1}54.737%{transform:translateY(312px);opacity:0}100%{transform:translateY(312px);opacity:0}}
+.cur{animation-name:cur;}
+@keyframes clk{0%{stroke-dashoffset:169.65;opacity:1}4.211%{stroke-dashoffset:169.65;opacity:1}52.632%{stroke-dashoffset:0;opacity:1}94.737%{stroke-dashoffset:0;opacity:1}97.895%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:0;opacity:0}}
+.clk{animation-name:clk;}
+@keyframes prg{0%{opacity:0}2.632%{opacity:0}4.211%{opacity:1}52.105%{opacity:1}53.684%{opacity:0}100%{opacity:0}}
+.prg{animation-name:prg;}
+@keyframes ok{0%{opacity:0}52.632%{opacity:0}54.737%{opacity:1}94.737%{opacity:1}97.895%{opacity:0}100%{opacity:0}}
+.ok{animation-name:ok;}
+@keyframes ph{0%{opacity:1}33.684%{opacity:1}35.263%{opacity:0}97.895%{opacity:0}100%{opacity:1}}
+.ph{animation-name:ph;}
+@keyframes f40{0%{transform:scaleX(0);opacity:1}33.684%{transform:scaleX(0);opacity:1}38.947%{transform:scaleX(1);opacity:1}94.737%{transform:scaleX(1);opacity:1}97.895%{transform:scaleX(1);opacity:0}100%{transform:scaleX(0);opacity:0}}
+.f40{animation-name:f40;transform-box:fill-box;transform-origin:0 50%}
+@keyframes l40{0%{opacity:0}37.895%{opacity:0}39.737%{opacity:1}94.737%{opacity:1}97.895%{opacity:0}100%{opacity:0}}
+.l40{animation-name:l40;}
+@keyframes dgit{0%{opacity:0.66}18.947%{opacity:0.66}21.053%{opacity:0}94.737%{opacity:0}97.895%{opacity:0.66}100%{opacity:0.66}}
+.dgit{animation-name:dgit;}
+@keyframes bar{0%{transform:scaleX(0);opacity:1}26.316%{transform:scaleX(0);opacity:1}32.632%{transform:scaleX(1);opacity:1}94.737%{transform:scaleX(1);opacity:1}97.895%{transform:scaleX(1);opacity:0}100%{transform:scaleX(0);opacity:0}}
+.bar{animation-name:bar;transform-box:fill-box;transform-origin:0 50%}
+@keyframes dhb{0%{opacity:0.66}26.316%{opacity:0.66}28.421%{opacity:0}94.737%{opacity:0}97.895%{opacity:0.66}100%{opacity:0.66}}
+.dhb{animation-name:dhb;}
+@keyframes rq{0%{transform:translateX(0px);opacity:0}55.263%{transform:translateX(0px);opacity:0}55.789%{transform:translateX(0px);opacity:1}56.579%{transform:translateX(24px);opacity:1}60.263%{transform:translateX(116px);opacity:1}63.421%{transform:translateX(352px);opacity:1}67.105%{transform:translateX(444px);opacity:1}67.895%{transform:translateX(468px);opacity:1}68.421%{transform:translateX(468px);opacity:0}100%{transform:translateX(468px);opacity:0}}
+.rq{animation-name:rq;}
+@keyframes an{0%{transform:translateX(468px);opacity:0}69.474%{transform:translateX(468px);opacity:0}70%{transform:translateX(468px);opacity:1}70.789%{transform:translateX(444px);opacity:1}74.474%{transform:translateX(352px);opacity:1}77.632%{transform:translateX(116px);opacity:1}81.316%{transform:translateX(24px);opacity:1}82.105%{transform:translateX(0px);opacity:1}82.632%{transform:translateX(0px);opacity:0}100%{transform:translateX(0px);opacity:0}}
+.an{animation-name:an;}
+@keyframes rt{0%{opacity:0}41.053%{opacity:0}42.895%{opacity:1}94.737%{opacity:1}97.895%{opacity:0}100%{opacity:0}}
+.rt{animation-name:rt;}
+@keyframes dep{0%{opacity:0.66}33.684%{opacity:0.66}35.789%{opacity:0}94.737%{opacity:0}97.895%{opacity:0.66}100%{opacity:0.66}}
+.dep{animation-name:dep;}
+@keyframes pg{0%{opacity:0}59.737%{opacity:0}60.789%{opacity:1}62.895%{opacity:1}63.947%{opacity:0}73.947%{opacity:0}75%{opacity:1}77.105%{opacity:1}78.158%{opacity:0}100%{opacity:0}}
+.pg{animation-name:pg;}
+@keyframes pe{0%{opacity:0}66.579%{opacity:0}67.632%{opacity:1}70.263%{opacity:1}71.316%{opacity:0}100%{opacity:0}}
+.pe{animation-name:pe;}
+@keyframes res{0%{opacity:0}81.579%{opacity:0}84.211%{opacity:1}94.737%{opacity:1}97.895%{opacity:0}100%{opacity:0}}
+.res{animation-name:res;}
+@media (prefers-reduced-motion:reduce){.a{animation:none!important}}</style>
+<defs>
+<marker id="m55a0d6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#55a0d6" stroke-width="1.8"/></marker>
+</defs>
+<rect width="900" height="692" fill="#1d1e20"/>
+<text x="32" y="44" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#dadadb" text-anchor="start">The path of one order</text>
+<text x="32" y="70" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9b9c9d" text-anchor="start">From the catalog of VMware Cloud Foundation (VCF) Automation to a model endpoint on NVIDIA Run:ai</text>
+<rect x="59" y="126" width="2" height="312" fill="#414244"/>
+<rect class="a prog e" x="58.5" y="126" width="3" height="312" fill="#d68541"/>
+<circle cx="60" cy="126" r="13" fill="#2e2e33" stroke="#414244" stroke-width="1.5"/>
+<text x="60" y="131" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#76777a" text-anchor="middle">1</text>
+<text x="88" y="122" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#76777a" text-anchor="start">A restricted user orders</text>
+<g class="a st1">
+<circle cx="60" cy="126" r="13" fill="#d68541"/>
+<text x="60" y="131" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1e20" text-anchor="middle">1</text>
+<text x="88" y="122" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">A restricted user orders</text>
+<text x="88" y="143" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start">Model Endpoint: Gemma 4 12B, 40 %, <tspan font-family="Menlo, Consolas, monospace" font-size="13">team-a-chat</tspan></text>
+</g>
+<circle cx="60" cy="178" r="13" fill="#2e2e33" stroke="#414244" stroke-width="1.5"/>
+<text x="60" y="183" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#76777a" text-anchor="middle">2</text>
+<text x="88" y="174" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#76777a" text-anchor="start">One ArgoCD Application</text>
+<g class="a st2">
+<circle cx="60" cy="178" r="13" fill="#d68541"/>
+<text x="60" y="183" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1e20" text-anchor="middle">2</text>
+<text x="88" y="174" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">One ArgoCD Application</text>
+<text x="88" y="195" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start"><tspan font-family="Menlo, Consolas, monospace" font-size="13">model-team-a-chat</tspan>, form values as parameters</text>
+</g>
+<circle cx="60" cy="230" r="13" fill="#2e2e33" stroke="#414244" stroke-width="1.5"/>
+<text x="60" y="235" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#76777a" text-anchor="middle">3</text>
+<text x="88" y="226" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#76777a" text-anchor="start">ArgoCD renders the chart</text>
+<g class="a st3">
+<circle cx="60" cy="230" r="13" fill="#d68541"/>
+<text x="60" y="235" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1e20" text-anchor="middle">3</text>
+<text x="88" y="226" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">ArgoCD renders the chart</text>
+<text x="88" y="247" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start"><tspan font-family="Menlo, Consolas, monospace" font-size="13">model-endpoint</tspan> from Git, applied to the cluster</text>
+</g>
+<circle cx="60" cy="282" r="13" fill="#2e2e33" stroke="#414244" stroke-width="1.5"/>
+<text x="60" y="287" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#76777a" text-anchor="middle">4</text>
+<text x="88" y="278" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#76777a" text-anchor="start">Weights from Harbor</text>
+<g class="a st4">
+<circle cx="60" cy="282" r="13" fill="#b481cb"/>
+<text x="60" y="287" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1e20" text-anchor="middle">4</text>
+<text x="88" y="278" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">Weights from Harbor</text>
+<text x="88" y="299" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start">a job pulls 6.5 GB to the shared volume</text>
+</g>
+<circle cx="60" cy="334" r="13" fill="#2e2e33" stroke="#414244" stroke-width="1.5"/>
+<text x="60" y="339" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#76777a" text-anchor="middle">5</text>
+<text x="88" y="330" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#76777a" text-anchor="start">Run:ai places the pod</text>
+<g class="a st5">
+<circle cx="60" cy="334" r="13" fill="#d68541"/>
+<text x="60" y="339" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1e20" text-anchor="middle">5</text>
+<text x="88" y="330" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">Run:ai places the pod</text>
+<text x="88" y="351" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start">llama.cpp on the 40 % share, vLLM keeps 60 %</text>
+</g>
+<circle cx="60" cy="386" r="13" fill="#2e2e33" stroke="#414244" stroke-width="1.5"/>
+<text x="60" y="391" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#76777a" text-anchor="middle">6</text>
+<text x="88" y="382" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#76777a" text-anchor="start">Own path at agentgateway</text>
+<g class="a st6">
+<circle cx="60" cy="386" r="13" fill="#55a0d6"/>
+<text x="60" y="391" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1e20" text-anchor="middle">6</text>
+<text x="88" y="382" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">Own path at agentgateway</text>
+<text x="88" y="403" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start"><tspan font-family="Menlo, Consolas, monospace" font-size="13">/team-a-chat/v1</tspan>, API key of the team</text>
+</g>
+<circle cx="60" cy="438" r="13" fill="#2e2e33" stroke="#414244" stroke-width="1.5"/>
+<text x="60" y="443" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#76777a" text-anchor="middle">7</text>
+<text x="88" y="434" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#76777a" text-anchor="start">Synced and Healthy</text>
+<g class="a st7">
+<circle cx="60" cy="438" r="13" fill="#d68541"/>
+<text x="60" y="443" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1e20" text-anchor="middle">7</text>
+<text x="88" y="434" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">Synced and Healthy</text>
+<text x="88" y="455" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start">VCF Automation reports success</text>
+</g>
+<circle class="a cur e" cx="60" cy="126" r="19" fill="none" stroke="#d68541" stroke-width="2.5" opacity="0"/>
+<rect x="476" y="96" width="392" height="94" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="476" y="96" width="392" height="4" rx="2" fill="#d68541"/>
+<circle cx="522" cy="144" r="27" fill="none" stroke="#414244" stroke-width="6"/>
+<circle class="a clk" cx="522" cy="144" r="27" fill="none" stroke="#d68541" stroke-width="6" stroke-dasharray="169.65" transform="rotate(-90 522 144)"/>
+<text x="574" y="126" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#cd8e5e" text-anchor="start">Order in VCF Automation</text>
+<text x="574" y="152" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#9b9c9d" text-anchor="start" class="a prg" opacity="0">In progress</text>
+<g class="a ok">
+<text x="522" y="150" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="middle">71 s</text>
+<text x="574" y="152" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#dadadb" text-anchor="start">Successful after 71 s</text>
+<text x="574" y="174" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">including the pull of 6.5 GB</text>
+</g>
+<rect x="476" y="206" width="392" height="134" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="476" y="206" width="392" height="4" rx="2" fill="#55a0d6"/>
+<text x="492" y="234" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">RTX A5000 in passthrough</text>
+<text x="492" y="254" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#63a6d7" text-anchor="start">Run:ai places the pods on shares of the GPU</text>
+<rect x="494" y="268" width="213.6" height="56" rx="6" fill="#55a0d6" fill-opacity="0.28" stroke="#55a0d6" stroke-width="1.5"/>
+<text x="506" y="292" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#dadadb" text-anchor="start">Gemma 4 12B · vLLM</text>
+<text x="506" y="312" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#dadadb" text-anchor="start">standing, 60 %</text>
+<rect x="710.6" y="268" width="139.4" height="56" rx="6" fill="none" stroke="#414244" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="780.3000000000001" y="301" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="middle" class="a ph" opacity="0">40 % for orders</text>
+<rect class="a f40 e" x="710.6" y="268" width="139.4" height="56" rx="6" fill="#d68541"/>
+<g class="a l40">
+<text x="722.6" y="292" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1e20" text-anchor="start">team-a-chat</text>
+<text x="722.6" y="312" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d1e20" text-anchor="start">llama.cpp, 40 %</text>
+</g>
+<rect x="476" y="356" width="188.0" height="100" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="476" y="356" width="188.0" height="4" rx="2" fill="#d68541"/>
+<text x="492" y="384" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">Git</text>
+<text x="492" y="406" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start">chart <tspan font-family="Menlo, Consolas, monospace" font-size="13">model-endpoint</tspan></text>
+<text x="492" y="446" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">read by ArgoCD</text>
+<rect class="a dgit" x="475" y="355" width="190.0" height="102" rx="10" fill="#1d1e20" opacity="0"/>
+<rect x="680.0" y="356" width="188.0" height="100" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="680.0" y="356" width="188.0" height="4" rx="2" fill="#b481cb"/>
+<text x="696.0" y="384" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">Harbor</text>
+<text x="696.0" y="406" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start">registry inside the lab</text>
+<rect x="696.0" y="420" width="156.0" height="8" rx="4" fill="#414244"/>
+<rect class="a bar" x="696.0" y="420" width="156.0" height="8" rx="4" fill="#b481cb"/>
+<text x="696.0" y="446" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">weights to the volume</text>
+<rect class="a dhb" x="679.0" y="355" width="190.0" height="102" rx="10" fill="#1d1e20" opacity="0"/>
+<rect x="32" y="482" width="836" height="170" rx="14" fill="#232427" stroke="#414244" stroke-dasharray="6 5"/>
+<text x="50" y="508" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#dadadb" text-anchor="start">First call through the gateway</text>
+<line x1="236" y1="553.0" x2="309" y2="553.0" stroke="#55a0d6" stroke-width="2" stroke-opacity="0.75" marker-end="url(#m55a0d6)"/>
+<line x1="576" y1="553.0" x2="649" y2="553.0" stroke="#55a0d6" stroke-width="2" stroke-opacity="0.75" marker-end="url(#m55a0d6)"/>
+<line x1="648" y1="577.0" x2="575" y2="577.0" stroke="#55a0d6" stroke-width="2" stroke-opacity="0.75" marker-end="url(#m55a0d6)"/>
+<line x1="308" y1="577.0" x2="235" y2="577.0" stroke="#55a0d6" stroke-width="2" stroke-opacity="0.75" marker-end="url(#m55a0d6)"/>
+<circle class="a rq" cx="208" cy="553.0" r="8" fill="#55a0d6" opacity="0"/>
+<circle class="a an" cx="208" cy="577.0" r="8" fill="#55a0d6" opacity="0"/>
+<rect x="50" y="522" width="182" height="86" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="50" y="522" width="182" height="4" rx="2" fill="#55a0d6"/>
+<text x="66" y="550" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">Application</text>
+<text x="66" y="572" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start">API key of the team</text>
+<rect x="312" y="522" width="260" height="86" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="312" y="522" width="260" height="4" rx="2" fill="#55a0d6"/>
+<text x="328" y="550" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">agentgateway</text>
+<text x="328" y="572" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start">checks the key, counts tokens</text>
+<g class="a rt">
+<text x="328" y="593" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#63a6d7" text-anchor="start"><tspan font-family="Menlo, Consolas, monospace" font-size="14">/team-a-chat/v1</tspan></text>
+</g>
+<rect x="652" y="522" width="198" height="86" rx="10" fill="#2e2e33" stroke="#414244"/>
+<rect x="652" y="522" width="198" height="4" rx="2" fill="#55a0d6"/>
+<text x="668" y="550" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">team-a-chat</text>
+<text x="668" y="572" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start">Gemma 4 12B, llama.cpp</text>
+<text x="668" y="593" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start">on the 40 % share</text>
+<rect class="a dep" x="651" y="521" width="200" height="88" rx="10" fill="#232427" opacity="0"/>
+<rect class="a pg" x="310" y="520" width="264" height="90" rx="11" fill="none" stroke="#55a0d6" stroke-width="3" opacity="0"/>
+<rect class="a pe" x="650" y="520" width="202" height="90" rx="11" fill="none" stroke="#55a0d6" stroke-width="3" opacity="0"/>
+<g class="a res">
+<text x="50" y="638" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#63a6d7" text-anchor="start">Answer in 0.84 s  ·  25 tokens in, 47 out  ·  67 tokens per second</text>
+</g>
+<text x="32" y="674" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#76777a" text-anchor="start">raimes.ai  ·  one order in the lab  ·  single run on one host with one card</text>
+</svg>
