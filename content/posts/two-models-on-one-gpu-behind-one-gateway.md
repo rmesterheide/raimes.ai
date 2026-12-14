@@ -1,48 +1,40 @@
 ---
-title: "Two models on one GPU behind one gateway: NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service"
-date: 2026-12-11T20:30:00+01:00
+title: "NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service: two models on one GPU behind one gateway"
+date: 2026-12-14T05:26:30+01:00
 draft: false
 written_with_claude: true
+aliases: ["/review/runai-agentgateway-c9246c7237/"]
 cover:
   image: "/images/covers/two-models-on-one-gpu-behind-one-gateway.jpg"
-  alt: "Two models on one GPU behind one gateway: NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service"
+  alt: "NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service: two models on one GPU behind one gateway"
 categories: ["vmware"]
-tags: ["homelab", "vcf", "vks", "run-ai", "kai-scheduler", "agentgateway", "gitops", "argocd", "gpu", "claude-code"]
-summary: "My lab no longer runs AI Services in VMware Cloud Foundation. Since 11 December 2026 it runs NVIDIA Run:ai 3.0, the open source release, on a vSphere Kubernetes Service cluster that ArgoCD builds from Git. One RTX A5000 in passthrough carries Gemma 4 12B on half the card and Whisper on a quarter. agentgateway, installed as an add-on of vSphere Kubernetes Service, is the one entry point, with an API key and a token budget per team. This post shows the build in six steps, with the numbers and the problems I met. Part 1 of two posts: part 2 turns the platform into a service with a catalog item."
+tags: ["homelab", "vcf", "vks", "private-ai", "run-ai", "kai-scheduler", "agentgateway", "gitops", "argo-cd", "gpu", "claude-code"]
+summary: "My lab no longer runs AI Services in VMware Cloud Foundation. Since 11 December 2026 it runs NVIDIA Run:ai 3.0, the open source release, on a vSphere Kubernetes Service cluster that ArgoCD builds from Git. One RTX A5000 in passthrough runs Gemma 4 12B on half the card and Whisper on a quarter. agentgateway, installed as an add-on of vSphere Kubernetes Service, is the one entry point, with an API key and a token budget per team. Part 1 of three posts on the same lab: part 2 turns the platform into a service with a catalog item, part 3 tests rules at the gateway."
 linkedin: ""
-url: /review/runai-agentgateway-c9246c7237/
-review_draft: true
-build:
-  list: never
-  render: always
-sitemap:
-  disable: true
 ---
 
-<div class="review-draft"><strong>Review draft, not published.</strong> This text is shared with a few readers for comments before it goes on the blog. Please do not forward the link. Comments by mail are welcome: use the "Found an error? Mail me" link at the end of the page.</div>
+For two months my lab served models with AI Services in VMware Cloud Foundation (VCF). On 10 December I removed them. One day later the same RTX A5000 ran under NVIDIA Run:ai, on a vSphere Kubernetes Service (VKS) cluster, and agentgateway was the entry point.
 
-For two months my lab served models with AI Services in VMware Cloud Foundation (VCF). On 10 December I removed them. One day later the same A5000 ran under NVIDIA Run:ai, on a vSphere Kubernetes Service (VKS) cluster, with agentgateway in front.
-
-This is part 1 of two posts. It builds the platform: the cluster, the GPU, Run:ai and the gateway. [Part 2](/review/model-endpoint-catalog-5c1b5bb51f/) turns the platform into a service: the models move to Git, the model weights come from Harbor, and a catalog item in VCF Automation orders a model endpoint.
+This is part 1 of three posts on the same lab, published on the same day. It builds the platform: the cluster, the GPU, Run:ai and the gateway. [Part 2](/posts/model-endpoint-from-the-catalog-on-run-ai-with-weights-from-harbor/) turns the platform into a service: the models move to Git, the model weights come from Harbor, and a catalog item in VCF Automation orders a model endpoint. [Part 3](/posts/what-agentgateway-checks-before-a-model-sees-a-prompt/) tests rules at the gateway: a rule per team, a prompt guard, routing by content and an outside policy service.
 
 Run:ai on VCF is not a new idea. The VCF blog published [Deploying NVIDIA Run:ai on VMware Cloud Foundation](https://blogs.vmware.com/cloud-foundation/2026/07/31/deploying-nvidia-runai-on-vmware-cloud-foundation/) on 31 July 2026. That post and the [technical paper](https://www.vmware.com/docs/vmw-private-ai-nvidia-run-ai-technical-paper) behind it describe the official way: GPU-ready VKS clusters from the VCF Automation catalog, Run:ai as part of NVIDIA AI Enterprise, tests for fractions, fair share, inference, notebooks and training. Both describe Run:ai on VCF in a real environment. The paper was tested on VCF 9.0 with Run:ai 2.24.
 
 My build is a lab variant of the same idea, with four differences:
 
-- **Run:ai 3.0, the open source release.** NVIDIA [opened the platform](https://developer.nvidia.com/blog/nvidia-runai-is-now-open-source-as-part-of-nvidia-dsx-ai-factory-platform/) in October. The charts and images are public, and no NGC key is needed for the install.
+- **Run:ai 3.0, the open source release.** NVIDIA [opened the platform](https://developer.nvidia.com/blog/nvidia-runai-is-now-open-source-as-part-of-nvidia-dsx-ai-factory-platform/) in October. The charts and images are public, and no key from NVIDIA GPU Cloud (NGC) is needed for the install.
 - **The whole stack comes from Git.** The cluster, the GPU Operator, the prerequisites and Run:ai itself are ArgoCD applications.
-- **Gateway API instead of an ingress controller.** The Istio add-on of VKS carries the Run:ai UI.
+- **Gateway API instead of an ingress controller.** The Istio add-on of VKS serves the Run:ai UI.
 - **agentgateway as the entry point for the models**, also a VKS add-on, with API keys and token budgets per team.
 
 VCF 9.1.2 also brought a faster official way. On 24 November 2026 Broadcom announced the general availability of the [AI infrastructure quickstart](https://blogs.vmware.com/cloud-foundation/2026/11/24/automate-day-0-ai-deployment-with-ai-infrastructure-quickstart-in-vcf-9-1-2/). It is a vCenter plug-in with a guided workflow in three steps: it creates a GPU cluster in a workload domain and sets the GPUs to passthrough, it activates a Supervisor with GPU VM classes and networking, and it builds a VKS cluster with the NVIDIA GPU Operator and Network Operator. NVIDIA Run:ai can be part of that cluster. Its purpose: a platform team gets a GPU-ready Kubernetes cluster from one place, instead of many manual steps across vCenter, NSX and Kubernetes.
 
-I did not use it, for one reason: my lab is a single host. The quickstart [requires](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/using-the-ai-infrastructure-quickstart/preparing-your-infrastructure-for-ai-factory/requirements-for-running-ai-factory.html) at least three GPU-enabled ESX hosts, a workload domain and a clean VCF deployment. My lab has one host, only the management domain, and it was upgraded from 9.1.1. So I built the same layers by hand, and from Git. In an environment that meets these requirements, the quickstart covers the cluster, Supervisor and GPU part of this build.
+I did not use it, for one reason: my lab is a single host. The quickstart [requires](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/using-the-ai-infrastructure-quickstart/preparing-your-infrastructure-for-ai-factory/requirements-for-running-ai-factory.html) at least three GPU-enabled ESX hosts and a workload domain. The [release notes](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/private-ai-release-notes/vmware-ai-infrastructure-quickstart-release-notes.html) add that it works only with clean VCF deployments, not with upgraded ones. My lab has one host, only the management domain, and it was upgraded from 9.1.1. So I built the same layers myself, from Git. In an environment that meets these requirements, the quickstart covers the cluster, Supervisor and GPU part of this build.
 
 {{< tldr >}}
-- **Two model types share one A5000.** Gemma 4 12B runs on 50 % of the card, Whisper large-v3 turbo on 25 %. Run:ai's scheduler, the KAI Scheduler, places both by GPU fraction.
-- **One entry point for both.** `https://ai.vcf.internal` sends chat calls to Gemma and audio uploads to Whisper. Every call needs an API key.
-- **Each team has its own token budget.** In the lab, team-b gets 5,000 tokens per minute. The call after the budget gets HTTP 429, while team-a keeps getting answers.
-- **The build took one day,** from the ArgoCD Supervisor Service at 06:22 to the token budgets in Git at 15:17.
+- **[Two model types share one A5000.](#step-5-fractions-two-models-and-a-video-encoder-on-one-card)** Gemma 4 12B runs on 50 % of the card, Whisper large-v3 turbo on 25 %. Run:ai's scheduler, the KAI Scheduler, places both by GPU fraction.
+- **[One entry point for both.](#step-6-one-entry-point-with-keys-and-budgets)** `https://ai.vcf.internal` sends chat calls to Gemma and audio uploads to Whisper. Every call needs an API key.
+- **[Each team has its own token budget.](#step-6-one-entry-point-with-keys-and-budgets)** In the lab, team-b gets 5,000 tokens per minute. The next call after the budget is used up gets HTTP 429, while team-a keeps getting answers.
+- **[The build took one day,](#what-runs-in-the-lab-now)** from the ArgoCD Supervisor Service at 06:22 to the token budgets in Git at 15:17.
 {{< /tldr >}}
 
 ## What runs in the lab now
@@ -58,7 +50,7 @@ The lab is the same single-host VCF 9.1.2 fleet as in the [upgrade post](/posts/
 | Scheduling | Run:ai 3.0.28 control plane and cluster, KAI Scheduler | Git, one step by hand |
 | Entry point | agentgateway 1.3.1 as VKS add-on, Gateway `ai-gateway` | Git |
 
-The two model workloads are not in Git. I created them in the Run:ai UI, the way an application team would. In [part 2](/review/model-endpoint-catalog-5c1b5bb51f/) the models move to Git as well.
+The two model workloads are not in Git. I created them in the Run:ai UI, the way an application team would. In [part 2](/posts/model-endpoint-from-the-catalog-on-run-ai-with-weights-from-harbor/) the models move to Git as well.
 
 ![The lab setup in four layers: two teams with one API key each call agentgateway at https://ai.vcf.internal, which checks the key and the token budget and routes chat to Gemma and audio to Whisper; inside the VKS cluster ai-platform run Run:ai 3.0 with the KAI Scheduler, Knative Serving and the GPU Operator; the GPU node holds one RTX A5000 in passthrough, split into Gemma 4 12B at 50 %, Whisper at 25 % and an NVENC test at 25 %; below is VCF 9.1.2 on one host, where ArgoCD builds the cluster from Git.](/images/two-models-on-one-gpu-behind-one-gateway/setup.svg)
 
@@ -76,7 +68,7 @@ In the vSphere Client the cluster shows up on the one host. Its six nodes are VM
 
 ## Step 2: the A5000 in passthrough on a VKS node
 
-The GPU pool has one node of a VM class with a Dynamic DirectPath I/O device for the A5000. The pool has a taint, so only GPU workloads land there. It rolls with `maxSurge: 0`, because there is only one card and a second node would never get it.
+Next comes the GPU. The GPU pool has one node of a VM class with a Dynamic DirectPath I/O device for the A5000. The pool has a taint, so only GPU workloads run there. It rolls with `maxSurge: 0`, because there is only one card and a second node would never get it.
 
 The VM powered on with the card 20 seconds after it was created. The node had `nvidia.com/gpu: 1` six minutes after the push.
 
@@ -119,7 +111,7 @@ In the Run:ai UI I created a project `team-a` with a quota of one GPU. Run:ai cr
 
 ![Step GPU quota of the new project team-a in the Run:ai UI, with a quota of one GPU in the node pool.](/images/two-models-on-one-gpu-behind-one-gateway/project-gpu-quota.png)
 
-The first test used two plain pods with the annotation `gpu-fraction: "0.5"`. Both were placed on the same GPU, and `nvidia-smi` in each pod showed 11,514 MiB, half the card. **One detail cost me a run: without `runtimeClassName: nvidia` the fraction is booked, but no GPU device reaches the container.** For workloads from the Run:ai UI this is not a concern: Run:ai sets the runtime class itself.
+The first test used two plain pods with the annotation `gpu-fraction: "0.5"`. Both were placed on the same GPU, and `nvidia-smi` in each pod showed 11,514 MiB, half the card. **One detail caused a failed run: without `runtimeClassName: nvidia` the fraction is booked, but no GPU device reaches the container.** For workloads from the Run:ai UI this is not a concern: Run:ai sets the runtime class itself.
 
 ![The Workload manager of Run:ai with the menu of NEW WORKLOAD: Workspace, Training, Inference and Via YAML, on the cluster ai-platform.](/images/two-models-on-one-gpu-behind-one-gateway/new-workload.png)
 
@@ -146,11 +138,11 @@ To see what the card does under mixed load, a third pod ran an ffmpeg encode wit
 
 Tokens in and out per Gemma request: 36 in, 400 out alone, 36 in, 500 out in the mixed runs. With all three loads the card used 11.9 of 23 GB at 197 W.
 
-Gemma alone with one request reached 63.9 tokens per second. On a vGPU slice of the same size under AI Services in VCF, the same model gave 61 to 67.
+Gemma alone with one request reached 63.9 tokens per second. On a virtual GPU (vGPU) slice of the same size under AI Services in VCF, the same model gave 61 to 67.
 
 ## Step 6: one entry point with keys and budgets
 
-So far, the models were only reachable inside the cluster. agentgateway is the way in from outside. It is an add-on in the VKS add-on repository, and I installed it from Git with one `AddonInstall` object. It brings its own GatewayClass and resource types for LLM backends and policies.
+So far, the models were only reachable inside the cluster. agentgateway is the way in from outside. It is an add-on in the VKS add-on repository, and I installed it from Git with one `AddonInstall` object. It brings its own GatewayClass and resource types for large language model (LLM) backends and policies.
 
 The gateway `ai-gateway` listens on `https://ai.vcf.internal`. One HTTPRoute sends `/v1/chat/completions` to Gemma and `/v1/audio` to Whisper. Run:ai's Knative Services route by host name, so each rule rewrites the host to the cluster-local name of the service.
 
@@ -194,15 +186,21 @@ rate limit exceeded
 
 A call as team-a right after it got its answer. **The gateway counts the tokens after each answer,** so a team can go over its budget by one round of calls. Audio calls carry no token counts and are not limited by this policy.
 
+The animation shows this test in one loop. The times in it are not to scale.
+
+![Animated diagram that loops every 19 seconds. Two team cards sit at the top: team-a has a token budget of 20,000 per minute and team-b 5,000 per minute, and each team has its own API key. Each call is a dot that enters agentgateway at https://ai.vcf.internal and passes the API key check. Chat calls go on to Gemma 4 12B on 50 % of one RTX A5000, and audio calls go to Whisper on 25 %. The last 25 % of the card is free. When a chat answer goes back through the gateway, the token budget check lights up and the team's bar grows. team-b's four parallel calls use 6,087 tokens in 38 seconds and pass its 5,000 mark. Its next call stops at the budget check and gets HTTP 429, rate limit exceeded. team-a's calls keep getting answers.](/images/two-models-on-one-gpu-behind-one-gateway/gateway-animated.svg)
+
 The values 20,000 and 5,000 are my lab choice. Gemma on half an A5000 produces about 10,000 output tokens per minute with four parallel calls, so team-b can use about half of that.
 
 ## What comes next
 
-At the end of this build the platform runs, with two open points. A new model still needs someone with access to the Run:ai UI, and Gemma downloads 7 GB on every pod start. [Part 2](/review/model-endpoint-catalog-5c1b5bb51f/) changes both. It also adds the order: a user without rights on the platform orders a model endpoint from the catalog of VCF Automation.
+At the end of this build the platform runs, with two open points. A new model still needs someone with access to the Run:ai UI, and Gemma downloads 7 GB on every pod start. [Part 2](/posts/model-endpoint-from-the-catalog-on-run-ai-with-weights-from-harbor/) changes both. It also adds the order: a user without rights on the platform orders a model endpoint from the catalog of VCF Automation.
 
 The picture shows the lab at the end of part 2.
 
 ![Logical view of the lab. A platform user orders in VCF Automation, the catalog item creates an ArgoCD Application in the Supervisor namespace, and ArgoCD reads the Git repository and applies the chart to the VKS cluster. In the cluster, NVIDIA Run:ai places two models on one RTX A5000 in passthrough: the standing model on a 60 % share and the ordered endpoint on a 40 % share. An application calls agentgateway, which routes to both models. Model weights go from Hugging Face to Harbor and from Harbor to a shared volume. Below: vSphere Kubernetes Service 3.8.1 with its building blocks, on VMware Cloud Foundation 9.1.2.](/images/model-endpoint-from-the-catalog-on-run-ai-with-weights-from-harbor/environment.svg)
+
+[Part 3](/posts/what-agentgateway-checks-before-a-model-sees-a-prompt/) stays at this gateway and tests rules on a trial route next to the live route.
 
 After that, on my list:
 
@@ -214,6 +212,8 @@ After that, on my list:
 
 - [Deploying NVIDIA Run:ai on VMware Cloud Foundation](https://blogs.vmware.com/cloud-foundation/2026/07/31/deploying-nvidia-runai-on-vmware-cloud-foundation/), VCF blog, 31 July 2026
 - [Automate Day-0 AI Deployment with AI infrastructure quickstart in VCF 9.1.2](https://blogs.vmware.com/cloud-foundation/2026/11/24/automate-day-0-ai-deployment-with-ai-infrastructure-quickstart-in-vcf-9-1-2/), VCF blog, 24 November 2026
+- [VMware AI Infrastructure Quickstart Release Notes](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/private-ai-release-notes/vmware-ai-infrastructure-quickstart-release-notes.html), Broadcom TechDocs
+- [Kubernetes AI Conformance](https://github.com/cncf/k8s-ai-conformance), CNCF on GitHub (folders v1.36/vks and v1.37/vks)
 - [Provisioning AI VKS Clusters by Using AI Infrastructure Quickstart](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-1/using-the-ai-infrastructure-quickstart.html), Broadcom TechDocs
 - [Deploying NVIDIA Run:ai on VMware Cloud Foundation, technical paper](https://www.vmware.com/docs/vmw-private-ai-nvidia-run-ai-technical-paper)
 - [NVIDIA Run:ai Is Now Open Source as Part of NVIDIA DSX AI Factory Platform](https://developer.nvidia.com/blog/nvidia-runai-is-now-open-source-as-part-of-nvidia-dsx-ai-factory-platform/), NVIDIA Technical Blog, 13 October 2026
@@ -221,9 +221,9 @@ After that, on my list:
 - NVIDIA Run:ai documentation 3.0: [System Requirements](https://docs.nvidia.com/run-ai/self-hosted/v3.0/documentation/installation-and-configuration/system-requirements), [Support Matrix](https://docs.nvidia.com/run-ai/self-hosted/v3.0/documentation/installation-and-configuration/support-matrix), [GPU Memory Fractions](https://docs.nvidia.com/run-ai/self-hosted/v3.0/documentation/platform-management/runai-scheduler/resource-optimization/gpu-fractions/memory-fractions)
 - [KAI Scheduler](https://github.com/kai-scheduler/KAI-Scheduler) on GitHub
 - [VKS Add-ons Release Notes](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/release-notes/vks-addons-release-notes.html), Broadcom TechDocs (agentgateway, GPU Operator, Istio)
-- [Using the Argo CD Supervisor Service](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-0/using-supervisor-services/using-argo-cd-service.html), Broadcom TechDocs
+- [Installing and Configuring the Argo CD Service in VCF and vSphere](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/using-argo-cd-service.html), Broadcom TechDocs
 - [Run GPU workloads on VMware VKS with GPU Operator Add-On](https://blogs.vmware.com/cloud-foundation/2026/12/10/run-ai-workloads-on-vmware-vsphere-kubernetes-service-with-the-gpu-operator-add-on/), VCF blog, 10 December 2026
 - [Migrating from Ingress NGINX to Gateway API with Istio](https://blogs.vmware.com/cloud-foundation/2026/03/28/ingress-nginx-to-gateway-api-istio-vks-migration/), VCF blog
 - [Running Solo.io Enterprise agentgateway and Kagent on VMware Cloud Foundation](https://blogs.vmware.com/cloud-foundation/2026/08/07/running-solo-io-enterprise-agentgateway-and-kagent-on-vmware-cloud-foundation/), VCF blog (the commercial edition)
-- agentgateway documentation: [API key authentication](https://agentgateway.dev/docs/kubernetes/latest/documentation/security/extauth/apikey/), [Rate limiting for LLMs](https://agentgateway.dev/docs/kubernetes/latest/documentation/llm/rate-limit/)
+- agentgateway documentation: [API key authentication](https://agentgateway.dev/docs/kubernetes/1.3.x/documentation/security/apikey/), [Rate limiting for LLMs](https://agentgateway.dev/docs/kubernetes/1.3.x/documentation/llm/rate-limit/) (pages for 1.3.x)
 - [Gateway API](https://gateway-api.sigs.k8s.io/) and [Knative Serving](https://knative.dev/docs/serving/)

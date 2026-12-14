@@ -1,31 +1,23 @@
 ---
 title: "A model endpoint from the catalog of VMware Cloud Foundation Automation, on NVIDIA Run:ai: model weights from Harbor, everything from Git"
-date: 2026-12-12T19:00:00+01:00
+date: 2026-12-14T05:25:30+01:00
 draft: false
 written_with_claude: true
+aliases: ["/review/model-endpoint-catalog-5c1b5bb51f/"]
 cover:
   image: "/images/covers/model-endpoint-from-the-catalog-on-run-ai-with-weights-from-harbor.jpg"
   alt: "A model endpoint from the catalog, on NVIDIA Run:ai: weights from Harbor, everything from Git"
 categories: ["vmware"]
-tags: ["homelab", "vcf", "vcf-automation", "vks", "run-ai", "harbor", "agentgateway", "gitops", "argocd", "gpu", "claude-code"]
-summary: "A catalog item in VMware Cloud Foundation Automation orders a model endpoint on NVIDIA Run:ai. The order is one ArgoCD application. A Helm chart from Git pulls the model weights from Harbor, starts the model on a share of one RTX A5000 and gives it its own address at the gateway. A restricted user ordered it in the portal, and it was ready after 71 seconds. Lab example: why the card is split 60 to 40 and not in half. Part 2 of two posts: part 1 builds the platform."
+tags: ["homelab", "vcf", "vcf-automation", "vks", "private-ai", "run-ai", "harbor", "agentgateway", "gitops", "argo-cd", "gpu", "claude-code"]
+summary: "A catalog item in VMware Cloud Foundation Automation orders a model endpoint on NVIDIA Run:ai. The order is one ArgoCD application. A Helm chart from Git pulls the model weights from Harbor, starts the model on a share of one RTX A5000 and gives it its own address at the gateway. A restricted user ordered it in the portal, and it was ready after 71 seconds. Lab example: why the card is split 60 to 40 and not in half. Part 2 of three posts on the same lab: part 1 builds the platform, part 3 tests rules at the gateway."
 linkedin: ""
-url: /review/model-endpoint-catalog-5c1b5bb51f/
-review_draft: true
-build:
-  list: never
-  render: always
-sitemap:
-  disable: true
 ---
-
-<div class="review-draft"><strong>Review draft, not published.</strong> This text is shared with a few readers for comments before it goes on the blog. Please do not forward the link. Comments by mail are welcome: use the "Found an error? Mail me" link at the end of the page.</div>
 
 A restricted user opens the catalog of VMware Cloud Foundation (VCF) Automation. She selects the item Model Endpoint, picks a model, a share of the GPU (a GPU fraction, as in part 1), a context window and a name, and clicks Submit. After 71 seconds the order is done. The model answers at its own address, at 67 tokens per second.
 
 ![The request form of the catalog item Model Endpoint, version 4, with the fields Project, Deployment Name, Model with Gemma 4 12B selected, GPU share with 40 % of the card, Context window with 16384 tokens and Endpoint name team-a-chat.](/images/model-endpoint-from-the-catalog-on-run-ai-with-weights-from-harbor/request-form.png)
 
-This is part 2 of two posts. [Part 1](/review/runai-agentgateway-c9246c7237/) builds the platform: NVIDIA Run:ai on a vSphere Kubernetes Service (VKS) cluster, one RTX A5000 in passthrough, and agentgateway as the entry point with an API key per team. This part turns the platform into a service. It has three steps: the models move to Git, the model weights come from Harbor, and a catalog item places the order.
+This is part 2 of three posts on the same lab, published on the same day. [Part 1](/posts/two-models-on-one-gpu-behind-one-gateway/) builds the platform: NVIDIA Run:ai on a vSphere Kubernetes Service (VKS) cluster, one RTX A5000 in passthrough, and agentgateway as the entry point with an API key per team. This part turns the platform into a service. It has three steps: the models move to Git, the model weights come from Harbor, and a catalog item places the order. [Part 3](/posts/what-agentgateway-checks-before-a-model-sees-a-prompt/) tests rules at the gateway in front of these models.
 
 In November I built [the same kind of order with AI Services in VCF](/posts/providing-model-endpoints-as-a-service-with-vcf-automation/). This is the same idea on the Run:ai stack.
 
@@ -35,7 +27,7 @@ Everything inside the cluster comes from Git through ArgoCD. That includes the o
 - **[The models are in Git now.](#since-part-1-the-models-moved-to-git)** In part 1 I created them in the Run:ai UI. Now they are plain Deployments in the platform repository, and Run:ai schedules them.
 - **[One order is one ArgoCD application.](#the-catalog-item-one-application-per-order)** The catalog item creates it with four values from the form. ArgoCD renders a Helm chart from Git and applies it to the VKS cluster.
 - **[The model weights come from Harbor.](#the-model-store-one-list-in-git)** One list in Git says which models go from Hugging Face to Harbor and which go from Harbor to the volume. Two jobs work through the list on every sync.
-- **[The lab example: the card is split 60 to 40.](#the-lab-example-60-to-40-and-not-half-and-half)** Half an RTX A5000 did not carry Gemma 4 12B on vLLM with a useful context window. A Run:ai share shows a pod only its part of the GPU memory, and vLLM plans with that.
+- **[The lab example: the card is split 60 to 40.](#the-lab-example-60-to-40-and-not-half-and-half)** By the log of the whole-card run, half an RTX A5000 leaves too little memory for Gemma 4 12B on vLLM with a useful context window. A Run:ai share shows a pod only its part of the GPU memory, and vLLM plans with that.
 - **[A restricted user ordered in the portal.](#the-order-as-an-organization-user)** Ready after 71 seconds, including the pull of 6.5 GB of weights from Harbor. First call: 25 tokens in, 47 out, 67 tokens per second.
 - **[Two engines run on one card.](#two-engines-on-one-card)** vLLM on the 60 % share and llama.cpp on the 40 % share, on one A5000 in passthrough.
 {{< /tldr >}}
@@ -46,10 +38,10 @@ At the end of part 1, two models ran on the card, and I had created both in the 
 
 So I deleted the workloads from the UI. Two models now come from the platform repository, as one ArgoCD application:
 
-- **Gemma 4 12B on vLLM** as the standing chat model. It held the whole A5000 at first, with a 128k context window.
+- **Gemma 4 12B on vLLM** as the standing chat model, the one that always runs. It held the whole A5000 at first, with a 128k context window.
 - **An embedding model** (Snowflake Arctic Embed) on Infinity. It runs on CPU and needs no GPU.
 
-Both are plain Kubernetes Deployments. Run:ai still schedules them in the project `team-a`; the fields that make this work are in the section on the chart below. Whisper from part 1 is not part of this setup.
+Both are plain Kubernetes Deployments. Run:ai still schedules them in the project `team-a`. The fields that make this work are in the section on the chart below. Whisper from part 1 is not part of this setup.
 
 The gateway from part 1 is unchanged: one address, an API key per team, token counts per call.
 
@@ -69,15 +61,15 @@ The picture shows the parts and the three paths: the order, the model call and t
 
 ## The model store: one list in Git
 
-Before this change, the model pods downloaded their weights from Hugging Face. I wanted the serving pods to read only from a registry inside the lab.
+Before the model store, the model pods downloaded their weights from Hugging Face. I wanted the serving pods to read only from a registry inside the lab.
 
-The registry is the Harbor on the VCF Infrastructure Services (VIS) appliance. VIS is a Fling for labs and proofs of concept, not a supported way to run Harbor in production; the supported way is the Harbor Supervisor Service. [William Lam describes the appliance](https://williamlam.com/2026/07/vcf-infrastructure-services-vis-appliance-for-vcf-9-1-lab-poc.html).
+The registry is the Harbor on the VCF Infrastructure Services (VIS) appliance. VIS is a Fling for labs and proofs of concept, not a supported way to run Harbor in production. The supported way is the Harbor Supervisor Service. [William Lam describes the appliance](https://williamlam.com/2026/07/vcf-infrastructure-services-vis-appliance-for-vcf-9-1-lab-poc.html).
 
 ### What Harbor already held
 
-The Harbor project `models` held eleven model repositories from the time when the lab ran AI Services in VCF. I had pushed them with `vcf pais models push`. Each artifact is a plain OCI image manifest with one layer per file. The file name is in the annotation `org.opencontainers.image.title`.
+The Harbor project `models` held eleven model repositories from the time when the lab ran AI Services in VCF. I had pushed them with `vcf pais models push`. Each artifact is a plain Open Container Initiative (OCI) image manifest with one layer per file. The file name is in the annotation `org.opencontainers.image.title`.
 
-This is the layout that [ORAS](https://oras.land/docs/) writes and reads. So `oras pull` restored the files of these artifacts as they are. I tested it with Qwen3 4B: 2.3 GB on the volume after 13 seconds, and the checksum of the model file equals the layer digest in Harbor. The models I pushed back then serve the new catalog item without a second push.
+This is the layout that [ORAS](https://oras.land/docs/) (OCI Registry As Storage) writes and reads. So `oras pull` restored the files of these artifacts unchanged. I tested it with Qwen3 4B: 2.3 GB on the volume after 13 seconds, and the checksum of the model file equals the layer digest in Harbor. The models I pushed back then serve the new catalog item without a second push.
 
 ### The list
 
@@ -135,20 +127,20 @@ These cost me about 20 minutes.
 
 ## The lab example: 60 to 40, and not half and half
 
-An order needs room on the card, and the standing Gemma model held all of it. My first plan was to give it half the card and keep the other half for orders.
+An order needs free room on the card. At first, the standing Gemma model held all of it. My first plan was to give it half the card and keep the other half for orders.
 
-In part 1, Gemma ran on half the card, as a GGUF file on llama.cpp. On vLLM, with its own weights for this model, half a card did not work. The log of the whole-card run shows why: weights and runtime take 8.37 GiB, and the peak for activations takes another 1.9 GiB. Together that is more than 10 GiB. A pod on half an A5000 sees 11,514 MiB, which is 11.2 GiB. So about 1 GiB is left for the cache that holds the context.
+In part 1, Gemma ran on half the card, as a GGUF file on llama.cpp. On vLLM, with the weights made for vLLM, half a card would not work. I did not try it. The log of the whole-card run with its 128k context window shows why: weights and runtime take 8.37 GiB, and the peak for activations takes another 1.9 GiB. Together that is more than 10 GiB. A pod on half an A5000 sees 11,514 MiB, which is 11.2 GiB. So about 1 GiB would be left for the cache that holds the context.
 
 So I split the card 60 to 40. Two findings from that step:
 
 - **A Run:ai share shows the pod only its part of the GPU memory.** On the 60 % share, vLLM sees 13.49 GiB. The vLLM setting `--gpu-memory-utilization` is therefore a fraction of the share, not of the card. My chart had multiplied it by the share at first, which was wrong.
 - **The context window has to fit what is left.** My first try asked for 49,152 tokens. It left 1.88 GiB for the cache, vLLM needed 2.33 GiB for one request of that length, and the pod restarted in a loop. The chat endpoint was down for about 8 minutes. With 32,768 tokens the cache gets 4.22 GiB, which is room for 45,248 tokens.
 
-The standing model now runs on 60 % with a 32k context window. The other 40 % are for orders. On that share, the catalog offers Gemma 4 12B as a GGUF file on llama.cpp. Gemma on vLLM is in the form too, for the whole card only.
+The standing model now runs on 60 % with a 32k context window. The other 40 % is for orders. On that share, the catalog offers Gemma 4 12B as a GGUF file on llama.cpp. Gemma on vLLM is in the form too, for the whole card only.
 
 ## The chart: what one order creates
 
-The chart `model-endpoint` is in the same repository as the platform. One order creates these objects in the namespace of the Run:ai project:
+The Helm chart `model-endpoint` is in the same repository as the platform. One order creates these objects in the namespace of the Run:ai project:
 
 | Object | Purpose |
 |---|---|
@@ -292,7 +284,7 @@ Three details:
 
 - **The `wait` block holds the order until the endpoint is ready.** VCF Automation reports success only when ArgoCD shows Synced and Healthy. The Deployment is healthy when the model server answers its health check.
 - **The finalizer makes the delete complete.** Deleting the order deletes the application, and ArgoCD removes the endpoint from the cluster.
-- **The outputs are the base URL, the model name and one line to try it.** The line reads the key from an environment variable. No key is in the form or in the outputs.
+- **The outputs are the base URL, the model name and one command to try the endpoint.** The command reads the key from an environment variable. No key is in the form or in the outputs.
 
 ### Two test orders
 
@@ -308,7 +300,7 @@ Through the gateway with the key of the team, a chat call answered in 0.26 secon
 
 ## The order as an organization user
 
-The real test is an order by a user who has no rights on the platform. In my lab that is `anna`. She comes from the LDAP directory of the lab, has the role Organization User and is a member of one project.
+The real test is an order by a user who has no rights on the platform. In my lab that is `anna`. She comes from the Lightweight Directory Access Protocol (LDAP) directory of the lab, has the role Organization User and is a member of one project.
 
 ![The catalog tile Model Endpoint in VCF Automation with the text: Model as a service on the shared GPU platform. Models: Gemma 4 12B, Qwen3 8B, Qwen3 4B. You get an OpenAI-compatible address of your own.](/images/model-endpoint-from-the-catalog-on-run-ai-with-weights-from-harbor/catalog-tile.png)
 
@@ -332,6 +324,10 @@ curl -sk -H "Authorization: Bearer $AI_KEY" -H "Content-Type: application/json" 
 ```
 
 The answer came in 0.84 seconds: 25 tokens in, 47 tokens out, a ratio of about 1 to 2, at 67 tokens per second. The same call without a key got 401.
+
+The animation follows this order through the seven steps of the path above, from the form to the first answer.
+
+![Animated diagram of one order from the catalog of VMware Cloud Foundation (VCF) Automation to a model endpoint on NVIDIA Run:ai. On the left, seven steps light up one after the other. First, a restricted user orders Model Endpoint with Gemma 4 12B, a 40 % share and the name team-a-chat. Next, one ArgoCD Application, model-team-a-chat, takes the form values as parameters. ArgoCD then renders the chart model-endpoint from Git and applies it to the cluster. A job pulls 6.5 GB of model weights from Harbor to the shared volume. Run:ai places llama.cpp on the 40 % share of the RTX A5000, and vLLM keeps 60 %. The model gets its own path, /team-a-chat/v1, at agentgateway with the API key of the team. Finally, the order is Synced and Healthy and VCF Automation reports success. On the right, a ring fills while the order is in progress and then shows "Successful after 71 s, including the pull of 6.5 GB". At the bottom, the first call goes from the application through agentgateway, which checks the key and counts tokens, to team-a-chat and back: answer in 0.84 s, 25 tokens in, 47 out, 67 tokens per second.](/images/model-endpoint-from-the-catalog-on-run-ai-with-weights-from-harbor/order-animated.svg)
 
 ## Two engines on one card
 
@@ -365,15 +361,20 @@ The structure view of the workload shows the address of the endpoint at the gate
 - **A key per order.** The user gets the key of her team outside the portal. The [Secret Store Service](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/using-secret-store-service-with-vsphere-supervisor.html) is my next candidate for that.
 - **A test of the token budget** and a second order at the same time.
 
+## What comes next
+
+[Part 3](/posts/what-agentgateway-checks-before-a-model-sees-a-prompt/) stays at the gateway in front of these models and tests its rules on a trial route. A rule per team on the address of an order is one of its next steps. I have not built it yet.
+
 ## Sources
 
 - [Managing Blueprints in VCF Automation](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/organization-management/managing-blueprints-in-vcf-automation.html), Broadcom TechDocs
 - [Installing and Configuring the Argo CD Service in VCF and vSphere](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/using-argo-cd-service.html), Broadcom TechDocs
+- [Kubernetes AI Conformance](https://github.com/cncf/k8s-ai-conformance), CNCF on GitHub (folders v1.36/vks and v1.37/vks)
 - [VKS Add-ons Release Notes](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/release-notes/vks-addons-release-notes.html), Broadcom TechDocs (agentgateway)
 - [Installing and Configuring the Secret Store Service](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-service-administration-and-development/9-1/using-secret-store-service-with-vsphere-supervisor.html), Broadcom TechDocs
 - [VCF Infrastructure Services (VIS) Appliance for VCF 9.1 Lab/PoC](https://williamlam.com/2026/07/vcf-infrastructure-services-vis-appliance-for-vcf-9-1-lab-poc.html), William Lam
 - NVIDIA Run:ai documentation 3.0: [GPU Memory Fractions](https://docs.nvidia.com/run-ai/self-hosted/v3.0/documentation/platform-management/runai-scheduler/resource-optimization/gpu-fractions/memory-fractions)
 - ORAS: [Introduction](https://oras.land/docs/) and [oras pull](https://oras.land/docs/commands/oras_pull/)
-- Argo CD: [Resource hooks](https://argo-cd.readthedocs.io/en/stable/user-guide/resource_hooks/), [Sync Phases and Waves](https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/), [Projects](https://argo-cd.readthedocs.io/en/stable/user-guide/projects/)
-- agentgateway: [Rate limiting for LLMs](https://agentgateway.dev/docs/kubernetes/latest/documentation/llm/rate-limit/)
+- ArgoCD: [Resource hooks](https://argo-cd.readthedocs.io/en/stable/user-guide/resource_hooks/), [Sync Phases and Waves](https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/), [Projects](https://argo-cd.readthedocs.io/en/stable/user-guide/projects/)
+- agentgateway: [Rate limiting for LLMs](https://agentgateway.dev/docs/kubernetes/1.3.x/documentation/llm/rate-limit/) (page for 1.3.x)
 - [vLLM](https://docs.vllm.ai/en/latest/) and [llama.cpp](https://github.com/ggml-org/llama.cpp)
