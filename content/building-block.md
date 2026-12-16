@@ -1,7 +1,7 @@
 ---
 title: "The Enterprise Private AI Building Block"
 date: 2026-11-26T09:16:57+01:00
-lastmod: 2026-11-26T23:46:38+01:00
+lastmod: 2026-12-17T00:00:00+01:00
 draft: false
 url: /building-block/
 written_with_claude: true
@@ -12,36 +12,72 @@ cover:
 ShowToc: true
 ShowReadingTime: false
 ShowBreadCrumbs: false
-summary: "This page describes hardware options for Private AI on VMware Cloud Foundation in building blocks. For two example sizes it shows what can run on the hardware, from a single model to agents, and which accelerators and servers are behind it. It covers technical aspects only. Documented values, assumptions and model values are marked separately. I check it about once a month."
+summary: "This page describes a hardware architecture for NVIDIA Run:ai on VMware Cloud Foundation in building blocks. The GPUs go to the nodes of a vSphere Kubernetes Service cluster in passthrough, and every workload gets one model and one pool of instances. For two example sizes and a growth path it shows what can run on the hardware. It covers technical aspects only. Documented values, assumptions and model values are marked separately. I check it about once a month."
 ---
 
 <style>.post-content table{font-size:.9em}.post-content table th,.post-content table td{padding:6px 9px}</style>
 
-**Last updated:** 26 November 2026. **Data from:** 25 and 26 November 2026. **Next check:** end of December 2026.
+**Last updated:** 17 December 2026. **Data from:** 25 and 26 November 2026 and 11 and 12 December 2026. **Next check:** end of January 2027.
 
 In most Private AI projects today, hardware is the first question. There are many ways to build such a platform, and discussions at work keep showing me new options.
 
-On this page I think in building blocks. I describe the technical options I see and what each of them means for the architecture. For the hardware on this page I ask the same question: what can run on it, and how much, from a single model to agents. The market changes fast: new accelerators and servers appear in the Broadcom Compatibility Guide, and new open-weight models are published. So I check the page about once a month, and the change log at the end says what changed.
+On this page I think in building blocks. I describe one hardware architecture and what each choice in it means: NVIDIA Run:ai on VMware Cloud Foundation (VCF). The GPUs go to the worker nodes of a vSphere Kubernetes Service (VKS) cluster in passthrough. I call such a node a VKS node on this page. Run:ai places the models on them, and every workload gets one model and one pool of instances. For this hardware I ask the same question as before: what can run on it, and how much, from a chatbot to coding agents. The market changes fast: new accelerators and servers appear in the Broadcom Compatibility Guide, and new open-weight models are published. So I check the page about once a month, and the change log at the end says what changed.
 
 I work as a Solutions Architect at Broadcom. This page is my personal view and not an official statement from Broadcom. It is not a sizing for your workload and not a recommendation to buy.
 
-In my lab I test on a single server with one small RTX A5000. That shows how the software works. It does not show what a large installation looks like. This page adds the larger view: the same stack in two sizes, based on VMware Cloud Foundation (VCF) 9. The starter block has three servers with two GPU cards each. The building block has eight servers with four GPU cards each. The sizes are examples to calculate with. With servers that can take eight cards, the first size can grow into the second, and beyond it.
+In my lab this stack runs on a single server with one small RTX A5000. That shows how the software works: the GPU in passthrough on a VKS node, Run:ai with GPU fractions, a gateway in front. It does not show what a large installation looks like. This page adds the larger view: the same stack in two sizes, based on VCF 9.1. The starter block has three servers with two GPU cards each. The building block has eight servers with four GPU cards each. The sizes are examples to calculate with. With servers that can take eight cards, the first size can grow into the second, and beyond it.
 
-This page covers technical aspects only: which open-weight models fit, what my model says the two sizes can handle, and which kinds of accelerators and servers there are. It has no prices and no cost calculation. The calculated values come from public data sheets and from my own assumptions.
+This page covers technical aspects only: which workloads and open-weight models fit, what my model says the sizes can handle, and what passthrough means for the virtual machine. It has no prices and no cost calculation. The calculated values come from public data sheets and from my own assumptions.
+
+## Why this page is calculated and not tested
+
+On this blog I usually build something in my lab first and then write about it. This page is the exception, and I want to say that openly. In my lab this stack runs on one card, and I cannot test a rack with 32 cards. I therefore decided to calculate the larger sizes instead of leaving them out.
+
+This is how the page is made. I chose the architecture, the workloads and the assumptions. I contribute what I know about architectures, use cases, implementation, operations and operating models in large companies. Claude and I did the research together, covering data sheets, the compatibility guide, model cards and public studies. Claude also built the calculation model with me. I checked the sources and the results.
+
+One measurement would replace most of the model values: one of the models on this page on one or two of these cards, with requests of the size the workloads use. Until I can make such a measurement, the values on this page stay labelled as model values.
 
 ## The official source
 
 Support for hardware on VMware Cloud Foundation is documented in the [Broadcom Compatibility Guide](https://compatibilityguide.broadcom.com/) and in the Broadcom documentation, not on this page. I do not copy the guide here, because a copy gets old. Where this page mentions the guide, it links to it, and the guide has the current state.
+
+For servers with GPUs the guide has the program ["AI Ready Node"](https://compatibilityguide.broadcom.com/search?program=aiserver&persona=live). It lists pairs of a server and a GPU. Each entry names the card, the highest number of cards, the releases of the ESX hypervisor and what it says about NVIDIA vGPU and DirectPath, which is the name for passthrough there. The guide writes "ESXi" for the hypervisor. For this page the DirectPath part of an entry is the one that counts. I would like to test each of these servers thoroughly and run it at its limits. I cannot do that, so the values on this page are modelled at most, not measured.
+
+As examples, and not as a full list: when I read the program on 26 November 2026, it had entries with up to eight PCIe cards for the Cisco UCS C845A M8, the Dell PowerEdge XE7740 and XE7745, the HPE ProLiant Compute DL380a Gen12 and the Lenovo ThinkSystem SR675 V3. The order is alphabetical. The guide has the current list.
+
+Three things about an entry in the guide:
+
+- An entry applies to the CPU series it names.
+- If a pair of server and card is not in the program, that says nothing about whether the pair works. The server vendor can say more.
+- Storage has its own program in the guide (vSAN ReadyNode). A configuration with vSAN involves both programs.
+
+Run:ai on VCF also has official sources. The VCF blog post [Deploying NVIDIA Run:ai on VMware Cloud Foundation](https://blogs.vmware.com/cloud-foundation/2026/07/31/deploying-nvidia-runai-on-vmware-cloud-foundation/) of 31 July 2026 and the [technical paper](https://www.vmware.com/docs/vmw-private-ai-nvidia-run-ai-technical-paper) behind it describe the setup and its tests. Since VCF 9.1.2 the [AI infrastructure quickstart](https://blogs.vmware.com/cloud-foundation/2026/11/24/automate-day-0-ai-deployment-with-ai-infrastructure-quickstart-in-vcf-9-1-2/) builds a GPU cluster with passthrough and a VKS cluster on it in a guided workflow.
 
 ## How to read this page
 
 Every number on this page has one of three labels.
 
 - **Documented:** I read it in a public source, and the source and the date are named. Examples are a value from a data sheet or a statement in the Broadcom documentation. The source stays the authority, and it can change after the date I name.
-- **Assumption:** I set the number myself. Examples are the power draw of a server without cards or the number of calls per user.
+- **Assumption:** I set the number myself. Examples are the power draw of a server without cards or the share of users with a running request.
 - **Model value:** I calculated it from documented numbers and assumptions. Nothing on this page is measured on this hardware. The measurements from my lab are in the posts, and they come from one RTX A5000 with 24 GB.
 
 The documented parts can be checked in the public sources named next to them. The model values show the order of magnitude and how it moves from month to month. The supported configuration of a server comes from the server vendor, and numbers for a specific workload come from a measurement with that workload.
+
+## The stack in one picture
+
+![The stack in five layers from top to bottom. Layer 1: a gateway with one address for all teams, an API key and a token budget per team, and one route per workload. Layer 2: NVIDIA Run:ai with five pools, one each for coding agents, agents, chatbot, RAG and long context, each with one model and one pool of instances. Layer 3: a vSphere Kubernetes Service cluster with one VKS node per server, and each VKS node gets all GPUs of its server. Layer 4: the ESX host with the GPUs in passthrough, so the VKS node owns the GPUs, its memory is fully reserved and there is no vMotion for it. Layer 5: two kinds of server, a server with 2, 4 or 8 PCIe cards and an HGX system with 8 GPUs on one board that all go to one VKS node.](/images/private-ai-building-block/stack.svg)
+
+The picture reads from the bottom to the top:
+
+- **Server and GPUs.** A server holds two, four or eight GPUs as PCIe cards. The other kind is an HGX system with eight GPUs on one board (NVIDIA HGX), which is the high-end variant.
+- **ESX host.** The ESX hypervisor gives the GPUs to a virtual machine in passthrough (DirectPath I/O). The virtual machine uses the cards directly.
+- **VKS cluster.** The virtual machine is a worker node of a VKS cluster, a VKS node. I chose one VKS node per GPU server, and this node gets all GPUs of the server. Then all cards of a server stay available for one model instance. The other option is several smaller VKS nodes per server, and an instance is then limited to the cards of its node.
+- **NVIDIA Run:ai.** Run:ai sees the GPUs of all VKS nodes and places the model instances on them. An instance uses one, two, four or eight whole GPUs. A small model can also get a share of one GPU, which Run:ai calls a [GPU fraction](https://docs.nvidia.com/run-ai/self-hosted/v3.0/documentation/platform-management/runai-scheduler/resource-optimization/gpu-fractions/memory-fractions).
+- **Gateway.** One address in front of all models. It checks an API key for each team, counts tokens against a budget and has one route per workload.
+
+I chose passthrough only for this architecture. Run:ai shares the GPUs in Kubernetes, so I keep the layer below it simple: the hypervisor passes whole cards, and only Run:ai decides who gets which part of a GPU. The other option is a virtual GPU from the hypervisor. It keeps vMotion for the VKS node, and it adds a second layer that shares the card. The section [Other ways to share a GPU](#other-ways-to-share-a-gpu) says where I describe it.
+
+I built these layers in my lab on one RTX A5000 and measured them there. The three posts start with [NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service](/posts/run-ai-and-agentgateway-on-vks-gpu-fractions-and-one-gateway/). Everything on this page that is larger than one card is calculated.
 
 ## Two sizes: the starter block and the building block
 
@@ -50,6 +86,7 @@ The documented parts can be checked in the public sources named next to them. Th
 | Servers | 3, in one cluster | 8, in one cluster |
 | GPU cards per server | 2, as PCIe cards | 4, as PCIe cards, in a server that can take 8 |
 | Cards in total | 6 | 32 |
+| VKS nodes with GPUs | 3, each with 2 cards | 8, each with 4 cards |
 | Reserve | one server (2 of 3 share the load) | one server (7 of 8 share the load) |
 | Power | about 2.7 kW per server, about 9 kW in total | about 3.9 kW per server, about 32 kW in total |
 
@@ -60,51 +97,89 @@ Both sizes use the same parts:
 | Card, variant 1 | NVIDIA RTX PRO 6000 Blackwell Server Edition, 96 GB |
 | Card, variant 2 | NVIDIA H200 NVL, 141 GB |
 | Platform | VCF 9.1 |
-| GPU sharing | flexible time-sliced virtual GPU (vGPU) or hardware-isolated Multi-Instance GPU (MIG) |
+| GPU access | passthrough (DirectPath I/O) to the VKS VKS nodes |
+| Scheduling and GPU sharing | NVIDIA Run:ai, with GPU fractions for small models |
 | Host network | 2 ports of 100 Gigabit Ethernet per server, two switches. It carries management, vMotion, storage and the requests to the models. |
 | Optional second network | a network with 200 or 400 Gbit/s per port for models that run across several servers, see below. |
 
-The power values are model values from the section on power and memory below. The next three sections show what each size can run. The sections after them describe the hardware.
+The power values are model values. The inputs are under "Method and sources".
 
 Below I call the two card variants RTX and H200. "RTX PRO 6000" always means the Blackwell Server Edition on this page.
 
-Both sizes use servers that take standard PCIe cards.
-
 The starter block is an example of a small, complete setup: three servers, so that one of them can be the reserve, and two cards in each. I see two options to build it:
 
-- **Option 1: small servers.** These are servers with room for two to four of these cards, often of the usual 2U size (two rack units high). The compatibility guide has the current entries. They need less space and power. They do not grow to eight cards, and a model that needs four cards for one copy may not fit into one server.
+- **Option 1: small servers.** These are servers with room for two to four of these cards, often of the usual 2U size (two rack units high). The compatibility guide has the current entries. They need less space and power. They do not grow to eight cards, and a model that needs four cards for one instance may not fit into one server.
 - **Option 2: servers that can take eight cards, with two cards each.** The server is larger at the start. The same servers then grow to the building block and to eight cards each, so no hardware is replaced on the way.
 
-The building block in my example has four cards per server. Eight cards per server is the other option. This is what each option means:
+For the building block I chose four cards per server, in a server that can take eight. Eight cards per server is the other option. This is what each option means:
 
 - **Power.** A server with four of these cards draws about 3.9 kW in my model, a server with eight about 6.3 kW. That is the power the rack supplies and cools.
 - **Failure of a server.** For the same 32 cards, eight servers with four cards each lose one eighth of the cards when one server fails. Four servers with eight cards each lose one quarter. With one server as reserve, the reserve is one eighth of the cards in the first case and one quarter in the second.
-- **Large models.** Most models in the next section need one or two cards for one copy. A model that needs eight cards fits into one server only with eight cards per server.
+- **Large models.** As long as there is no second network, an instance of a model stays inside one server. A model that needs eight cards then fits only into a server with eight cards.
 - **Growth.** With four cards per server, four slots stay free for more cards. With eight cards per server, all slots are in use.
 
-Systems with a fixed board of eight GPUs (NVIDIA HGX) are a different class and are not part of this page.
+## What should run: one model and one pool per workload
 
-How one card is shared between several workloads is a topic of its own. I wrote about it in [GPU sharing and partitioning techniques](/posts/gpu-sharing-and-partitioning-from-vgpu-to-dra/) and in [GPU architecture for model serving on VMware Cloud Foundation](/posts/gpu-architecture-for-model-serving-on-vcf/).
+*Assumption. The five profiles are my own round numbers. One of them leans on a public study, which is named below.*
+
+For me the hardware question starts with the workloads. I look at five of them. I chose to give each workload its own model and its own pool of instances behind its own route at the gateway, so each workload can be sized, measured and limited on its own. A pool does not share its instances with another pool. The other option is one large model for all workloads. That means fewer pools to run, and the heaviest workload then sets the size of every instance.
+
+| Workload | Context per request | Users with a running request | Target per user |
+|---|---:|---:|---:|
+| Coding agents | 65,536 tokens | 70 % | 40 tokens per second |
+| Agents and workflows | 32,768 tokens | 80 % | 25 tokens per second |
+| Chatbot and assistant | 4,096 tokens | 20 % | 20 tokens per second |
+| Retrieval-augmented generation (RAG) and search | 16,384 tokens | 25 % | 20 tokens per second |
+| Long-context analysis | 262,144 tokens | 50 % | 10 tokens per second |
+
+How to read the columns:
+
+- **Context per request** is the memory the model keeps for one running request: the prompt and the answer so far. It decides how many requests fit into the GPU memory next to the weights.
+- **Users with a running request** is the share of the concurrent users of a workload that have a request running at the same moment. A coding agent calls the model almost all the time. A person in a chat reads and types in between.
+- **Target per user** is the output speed that one running request still gets when the instance is full.
+
+The context of the coding agents leans on a public study of GitHub Copilot traces, which reports a median prompt of 61,000 tokens for one call. The study is named under "Method and sources". All other values in the table are my assumptions. Your own values will differ.
+
+Each workload gets a model. I use two sets of models, because the larger models do not fit into a server with two or four cards:
+
+| Workload | Model in the starter block and the building block | Model on HGX systems |
+|---|---|---|
+| Coding agents | Qwen3-Coder-30B-A3B | Qwen3-Coder-480B-A35B |
+| Agents and workflows | gpt-oss-120b | DeepSeek-V3.1 |
+| Chatbot and assistant | Qwen3-32B | gpt-oss-120b |
+| RAG and search | Qwen3-32B | Qwen3-32B |
+| Long-context analysis | Qwen3-Coder-30B-A3B | Qwen3-Coder-480B-A35B |
+
+The choice of models is an example to calculate with, and not an assessment of the models. HGX systems are described in the growth section below.
+
+Small models next to the language models are not in the pools: an embedding model and a reranker for RAG, or a speech model. They need a share of a card and not a whole card. This is where the GPU fractions of Run:ai come in. In my lab Gemma 4 12B ran on 50 % of one RTX A5000 and Whisper on 25 % of the same card, both placed by Run:ai. That is measured, and the numbers are in the [first Run:ai post](/posts/run-ai-and-agentgateway-on-vks-gpu-fractions-and-one-gateway/).
 
 ## Which open-weight models fit
 
 *Documented and model value. A number in bold is in the [list of supported models for NVIDIA NIM, the inference microservices of NVIDIA](https://docs.nvidia.com/nim/large-language-models/latest/supported-models.html) or on the model card, as read on 26 November 2026. All other numbers are calculated.*
 
-The rule for the calculated values: a model counts as fitting only if it fits completely into the memory of the cards. I take the size of the weights times 1.15, and that must fit into 92 % of the memory of the cards. The factor 1.15 and the 92 % are my assumptions. The table shows the smallest number of cards (1, 2, 4 or 8) for one copy of the model. It has one column for each of four PCIe cards: the AMD Instinct MI350P, the Intel Gaudi 3, and the two NVIDIA cards of both sizes, the H200 NVL and the RTX PRO 6000. The section on accelerators below describes these cards. One copy on the smallest number of cards serves only a few requests at the same time.
+The rule for the calculated values: a model counts as fitting only if it fits completely into the memory of the GPUs. I take the size of the weights times 1.15, and that must fit into 92 % of the memory of the GPUs. The factor 1.15 and the 92 % are my assumptions. The table shows the smallest number of GPUs (1, 2, 4 or 8) for one instance of the model. It has one column for each of four NVIDIA GPUs: the two PCIe cards of both sizes, and the B200 with 180 GB and the B300 with 270 GB, which come in HGX systems. One instance on the smallest number of GPUs serves only a few requests at the same time.
 
-| Model | Weights | AMD MI350P | Intel Gaudi 3 | NVIDIA H200 NVL | NVIDIA RTX PRO 6000 |
+| Model | Weights | RTX PRO 6000 | H200 NVL | B200 | B300 |
 |---|---|---:|---:|---:|---:|
-| gpt-oss-20b | as published | 1 | 1 | **1** | 1 |
-| Qwen3.8-27B | 8-bit, 31 GB | 1 | 1 | **1** | 1 |
-| Gemma 4 31B | 4-bit, 18 GB | 1 | 1 | 1 | **1** |
-| Llama 3.3 70B | 8-bit, 78 GB | 1 | 1 | **2** | 2 |
-| gpt-oss-120b | as published | 1 | 1 | **1** | 1 |
-| Qwen3.5-122B | 8-bit, 138 GB | 2 | 2 | **2** | 2 |
-| Mistral Medium 3.5 128B | 8-bit, 141 GB | 2 | 2 | 2 | 2 |
-| Qwen3.5-397B | 8-bit, 443 GB | 4 | 8 | **4** | 8 |
-| GLM-5.2 | 8-bit, 756 GB | 8 | 8 | **8** | more than 8 |
+| gpt-oss-20b | as published | 1 | **1** | 1 | 1 |
+| Qwen3.8-27B | 8-bit, 31 GB | 1 | **1** | 1 | 1 |
+| Qwen3-Coder-30B-A3B | 8-bit, 31 GB | 1 | 1 | 1 | 1 |
+| Gemma 4 31B | 4-bit, 18 GB | **1** | 1 | 1 | 1 |
+| Qwen3-32B | 8-bit, 33 GB | 1 | 1 | 1 | 1 |
+| Llama 3.3 70B | 8-bit, 78 GB | 2 | **2** | 1 | 1 |
+| gpt-oss-120b | as published | 1 | **1** | 1 | 1 |
+| Qwen3.5-122B | 8-bit, 138 GB | 2 | **2** | 1 | 1 |
+| Mistral Medium 3.5 128B | 8-bit, 141 GB | 2 | 2 | 1 | 1 |
+| Qwen3-235B-A22B | 8-bit, 235 GB | 4 | 4 | 2 | 2 |
+| GLM-4.5 | 8-bit, 355 GB | 8 | 4 | 4 | 2 |
+| Qwen3.5-397B | 8-bit, 443 GB | 8 | **4** | 4 | 4 |
+| Qwen3-Coder-480B-A35B | 8-bit, 480 GB | 8 | 8 | 4 | 4 |
+| DeepSeek-V3.1 | 8-bit, 671 GB | more than 8 | 8 | 8 | 4 |
+| GLM-5.2 | 8-bit, 756 GB | more than 8 | **8** | 8 | 4 |
+| Kimi K2 | 8-bit, 1,000 GB | more than 8 | more than 8 | 8 | 8 |
 
-The rule looks only at memory. Whether an inference server supports a model and a weight format on a card is a separate check with the documentation of the card vendor. For Llama 3.3 70B the NVIDIA list names two H200 NVL cards, and I show that number. By memory alone one card would be enough.
+The rule looks only at memory. Whether an inference server supports a model and a weight format on a GPU is a separate check with the documentation of the vendor. For Llama 3.3 70B the NVIDIA list names two H200 NVL cards, and I show that number. By memory alone one card would be enough.
 
 The models with their size and licence (B = billion parameters):
 
@@ -112,169 +187,133 @@ The models with their size and licence (B = billion parameters):
 |---|---:|---|
 | [gpt-oss-20b](https://huggingface.co/openai/gpt-oss-20b) | 21B | Apache 2.0 |
 | [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) | 27.8B | Apache 2.0 |
+| [Qwen3-Coder-30B-A3B](https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct) | 30.5B | Apache 2.0 |
 | [Gemma 4 31B](https://huggingface.co/google/gemma-4-31b-it) | 30.7B | Apache 2.0 |
+| [Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B) | 32.8B | Apache 2.0 |
 | [Llama 3.3 70B](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct) | 70.6B | Llama 3.3 Community |
 | [gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b) | 117B | Apache 2.0 |
 | [Qwen3.5-122B](https://huggingface.co/Qwen/Qwen3.5-122B-A10B) | 125B | Apache 2.0 |
 | [Mistral Medium 3.5 128B](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B) | 128B | Modified MIT |
+| [Qwen3-235B-A22B](https://huggingface.co/Qwen/Qwen3-235B-A22B) | 235B | Apache 2.0 |
+| [GLM-4.5](https://huggingface.co/zai-org/GLM-4.5) | 355B | MIT |
 | [Qwen3.5-397B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B) | 403B | Apache 2.0 |
+| [Qwen3-Coder-480B-A35B](https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct) | 480B | Apache 2.0 |
+| [DeepSeek-V3.1](https://huggingface.co/deepseek-ai/DeepSeek-V3.1) | 671B | MIT |
 | [GLM-5.2](https://huggingface.co/zai-org/GLM-5.2) | 753B | MIT |
+| [Kimi K2](https://huggingface.co/moonshotai/Kimi-K2-Instruct) | 1,000B | Modified MIT |
 
 I only name the licences. I do not assess them. Please read the licence of a model before you use it.
 
-Models up to about 130 billion parameters fit on one or two cards of each of the four types. A model that needs eight cards has two options. One option is a server with all eight slots in use, which is the stage called Expansion below. The other option is to spread the model over two servers of the building block. That uses the optional second network, which has its own section below. The starter block has only 6 cards, so a model that needs 8 cards does not fit into it. A model that needs more than eight cards has to run across servers and therefore uses that network.
+Models up to about 130 billion parameters fit on one or two PCIe cards. A model that needs eight cards has three options. The first is a server with all eight slots in use, which is the stage called Expansion below. The second is an HGX system. The third is to spread the model over two servers of the building block. That uses the optional second network, which has its own section below. The starter block has only 6 cards, so a model that needs 8 cards does not fit into it.
 
 ## What the two sizes can handle
 
-*Model value, not measured. I compared the model with published measurements for short prompts. There the model values differed by up to about one third, mostly lower than measured, and in one case with a long input they were more than twice as high. For calls with 60,000 tokens of input I found no public measurement on these cards. The agent values are not checked against a measurement.*
+*Model value, not measured. The values come from the calculation model of a small planning tool of mine. I have not compared this model with published measurements yet. The measurements in my lab stop at one RTX A5000.*
 
-The model answers one question: how many people can work on a block of each size at the same time, if the answers stay fast? Fast means about 25 to 30 output tokens per second for each user, and less than one second until the first token in a chat. For an agent call with 60,000 tokens of input the model gives two to three seconds until the first token.
+The model answers one question: how many people can use a block at the same time, if every workload has its own pool and every running request still gets its target speed?
 
-I look at two kinds of use:
+The model sizes a pool in three steps:
 
-| Use | Tokens in per call | Tokens out per call | In : out | Calls |
-|---|---:|---:|---:|---|
-| Chat with an assistant | 10,000, of which 70 % from the cache | 500 | 20 : 1 | one call per active user every 2 minutes |
-| Coding agents | 60,000, of which 85 % from the cache | 500 | 120 : 1 | open session: one call every one to two minutes. Working agent: one call every 30 seconds |
+1. An instance of the model gets one, two, four or eight GPUs inside one server.
+2. An instance takes as many running requests as fit into the GPU memory with their context, as long as each request still reaches the target speed of the workload.
+3. The pool gets as many instances as the running requests of the workload need. The model picks the number of GPUs per instance that needs the fewest GPUs in total.
 
-The values for coding agents are not my own measurements. They are rounded from a public study of GitHub Copilot traces and from its public dataset. Both are named under "Method and sources". The study reports a median prompt of 61,000 tokens for one call. In the dataset a call has 528 completion tokens on average (the study's median is 179), and 85.7 % of all prompt tokens come from the cache. The mean session in the study has 55.4 calls in 52.5 minutes, which is about one call per minute. The median session is much shorter and denser: it has 20 calls in 3.8 minutes, which is about five calls per minute.
+I plan one server as the reserve in every size. With passthrough a VKS node is not moved to another host, so the reserve is what carries a maintenance window or a failed server. "Healthy operation" means: the pools run on the other servers. The cards in those other servers are the cards that share the load.
 
-I count agents in two ways. An open session is one developer who has an agent session open. The calls are averaged over the time the agent works and the time the developer reads and thinks. For open sessions I show one call per minute and one call every two minutes. A working agent is an agent that is running a task right now and calls the model without waiting for a person. For working agents I assume one call every 30 seconds.
+**The starter block** has four cards that share the load. Five pools do not fit on four cards, so I calculate it with three workloads. The mix is my assumption: coding agents for 20 % of the users, the chatbot for 50 % and RAG for 30 %. In my model this mix fits for about 74 concurrent users with the RTX and for about 270 with the H200. The coding agents use two of the four cards in both cases.
 
-The chat values are my assumptions, and I chose round numbers on purpose. Your own values will differ.
+**The building block** has 28 cards that share the load. I calculate it with all five workloads. The mix is my assumption: coding agents for 10 % of the users, agents for 20 %, the chatbot for 40 %, RAG for 25 % and long-context analysis for 5 %. In my model this mix fits for about 860 concurrent users with the RTX and for about 2,700 with the H200. The table shows the pools.
 
-Both kinds of use run on a model of the 27B class. "Healthy operation" means: one server is a reserve, and the other servers run at 70 % of what the model says they can do. The cards in those other servers are the cards that share the load.
+| Workload | Model | Users, RTX | Pool, RTX | Users, H200 | Pool, H200 |
+|---|---|---:|---|---:|---|
+| Coding agents | Qwen3-Coder-30B-A3B | 86 | 12 instances of 1 card | 270 | 5 instances of 2 cards |
+| Agents | gpt-oss-120b | 170 | 3 instances of 2 cards | 540 | 2 instances of 2 cards |
+| Chatbot | Qwen3-32B | 340 | 2 instances of 1 card | 1,100 | 2 instances of 1 card |
+| RAG | Qwen3-32B | 220 | 2 instances of 2 cards | 680 | 2 instances of 2 cards |
+| Long context | Qwen3-Coder-30B-A3B | 43 | 1 instance of 4 cards | 140 | 2 instances of 4 cards |
+| All five | | 860 | 28 of 28 cards | 2,700 | 28 of 28 cards |
 
-| Healthy operation | Starter, RTX | Starter, H200 | Building block, RTX | Building block, H200 |
-|---|---:|---:|---:|---:|
-| Cards that share the load | 4 | 4 | 28 | 28 |
-| Chat: users active at the same time | 160 | 470 | 1,100 | 3,300 |
-| Chat: tokens in per second | 13,000 | 39,000 | 91,000 | 270,000 |
-| Chat: tokens out per second | 650 | 2,000 | 4,600 | 14,000 |
-| Agents: open sessions, one call every 2 minutes | 38 | 120 | 270 | 830 |
-| Agents: open sessions, one call per minute | 19 | 59 | 130 | 410 |
-| Agents: working agents, one call every 30 seconds | 10 | 30 | 67 | 210 |
-| Agents: tokens in per second | 19,000 | 59,000 | 130,000 | 410,000 |
-| Agents: tokens out per second | 160 | 490 | 1,100 | 3,500 |
-
-All numbers in this table are rounded. The three agent rows describe the same load of calls, so they give the same tokens per second.
+All numbers in this table are rounded.
 
 How to read these numbers:
 
-- Each row assumes that the whole block serves only this one use. The rows do not add up.
-- One RTX PRO 6000 card is enough to hold the 27B model. In my model one copy still runs across two of these cards, because that handles more calls per card.
-- The values for the H200 NVL are an upper limit of my model. I have not checked the speed my model assumes for reading a prompt of 60,000 tokens against a measurement on this card. A measurement of a similar model on an older card gave a lower speed than my model assumes.
-- My model needs a compute value for each card, in TFLOPS (trillions of floating-point operations per second) for dense 16-bit calculations, which means without sparsity. For the RTX PRO 6000 I took 500 TFLOPS as my own assumption, so the values for this card depend on that choice.
-- "Active at the same time" means people who are in a chat right now. The number of people with an account is several times higher.
-- The input tokens include the part that comes from the cache. Without a cache the block can handle much less input.
-- A chat with long documents needs more input per call. With 30,000 tokens per call instead of 10,000, the number of users falls to about one third in my model.
-- A larger model changes the numbers. The model table above shows how many cards one copy of a larger model needs.
-- The call rate changes the agent numbers by a factor of up to four, between one call every two minutes and one call every 30 seconds. The choice between the two cards changes them by about a factor of three. Agents that run in the background without a person count as working agents.
+- **The heavy workloads take most of the cards.** With the RTX the coding agents are 10 % of the users and use 12 of the 28 cards. In my model one RTX card takes 5 running requests of this workload, because each request keeps 65,536 tokens of context and gets 40 tokens per second. The chatbot is 40 % of the users and uses 2 cards.
+- **The mix decides.** A block that serves only a chatbot handles many more users than the table shows, and a block that serves only coding agents handles fewer. A number of users without a mix says little.
+- **"Concurrent users"** are the people who use a workload in the same period. The number of people with an account is several times higher.
+- **The time to read a prompt is not part of the sizing.** The model sizes by memory and by output speed. For a new prompt of 65,536 tokens that is not in a cache, the model gives about 5 seconds on one RTX card and about 2 seconds on two H200 cards until the first token. For 262,144 tokens it gives about 18 seconds on four RTX cards and about 11 seconds on four H200 cards. A cache for repeated parts of a prompt shortens this. The model does not include such a cache.
+- **The two cards differ by a factor of three to four.** The main reason in my model is the memory bandwidth. The NVIDIA product pages give 1,597 GB per second for the RTX PRO 6000 and 4.8 TB per second for the H200.
+- **One instance stays in one server.** All values are calculated without the second network.
+- **A larger model changes the numbers.** The model table above shows how many cards one instance of a larger model needs.
 
-## From the starter block to eight cards per server
+## From the starter block to an HGX system
 
 *Model value. Power is the highest value for the servers and the host network. The second network is not included.*
 
-The building block can be reached in stages. If the starter block uses servers that can take eight cards, they can be filled step by step and more servers can be added. The last stage fills all eight servers completely.
+The building block can be reached in stages. If the starter block uses servers that can take eight cards, they can be filled step by step and more servers can be added.
 
-| Stage | Servers x cards | Cards | Cards that share the load | Power |
-|---|---|---:|---:|---:|
-| Starter block | 3 x 2 | 6 | 4 | 9.1 kW |
-| Pilot | 3 x 4 | 12 | 8 | 12.7 kW |
-| Building block | 8 x 4 | 32 | 28 | 32.2 kW |
-| Expansion | 8 x 8 | 64 | 56 | 51.4 kW |
+| Stage | Servers x cards | Cards that share the load | Power | Users, RTX | Users, H200 |
+|---|---|---:|---:|---:|---:|
+| Starter block | 3 x 2 | 4 | 9.1 kW | 74 | 270 |
+| Pilot | 3 x 4 | 8 | 12.7 kW | 150 | 600 |
+| Building block | 8 x 4 | 28 | 32.2 kW | 860 | 2,700 |
+| Expansion | 8 x 8 | 56 | 51.4 kW | 1,700 | 5,600 |
 
-One server is the reserve in every stage. The next table shows what each stage can handle in healthy operation. Users and sessions grow in proportion to the cards that share the load. The numbers are rounded.
+One server is the reserve in every stage. The user columns show concurrent users in healthy operation and are rounded. The starter block is calculated with three workloads, the other stages with all five, as described above. So the first row cannot be compared directly with the rows below it.
 
-| Stage | Chat users, RTX | Chat users, H200 | Open agent sessions, RTX | Open agent sessions, H200 |
+### The high-end variant: HGX systems
+
+The stage after the expansion is a different kind of server: the HGX system. It is the high-end variant of this architecture, with the most memory per GPU and the fastest connection between the GPUs. Such a system from the NVIDIA HGX line has eight GPUs on one board, and they are connected by NVLink switches. On this page such a system goes to one VKS node as a whole: one virtual machine with all eight GPUs in passthrough. An HGX system is not filled step by step, and it does not hold other cards. The compatibility guide has the current entries for these systems in the program "AI Ready Node", and each entry says what it lists for DirectPath.
+
+I calculate with three kinds of HGX system, each time eight systems, of which seven share the load:
+
+| System | Memory per GPU | Power of 8 systems | Users, large models | Users, models of the building block |
 |---|---:|---:|---:|---:|
-| Starter block | 160 | 470 | 19 | 59 |
-| Pilot | 310 | 940 | 38 | 120 |
-| Building block | 1,100 | 3,300 | 130 | 410 |
-| Expansion | 2,200 | 6,600 | 270 | 830 |
+| HGX H200 | 141 GB | 65 kW | 580 | 5,600 |
+| HGX B200 | 180 GB | 115 kW | 940 | 8,400 |
+| HGX B300 | 270 GB | 113 kW | 1,700 | 11,000 |
 
-The agent columns count open sessions at one call per minute. At one call every two minutes the numbers are twice as high. Working agents, at one call every 30 seconds, are half of the numbers shown.
+The user columns use the same mix of five workloads as the building block and are rounded. "Large models" is the right column of the model sets above: Qwen3-Coder-480B-A35B for the coding agents and the long context, DeepSeek-V3.1 for the agents. In my model most instances of these models use all eight GPUs of a system, and on the B300 four are often enough. The last column shows the same systems with the smaller models of the building block.
 
-Four things that the stages depend on:
+Where the values for the HGX systems come from:
+
+- **Memory per GPU.** The [NVIDIA product page of the H200](https://www.nvidia.com/en-us/data-center/h200/) names 141 GB. The [page of the DGX B200](https://www.nvidia.com/en-us/data-center/dgx-b200/) names 1,440 GB for eight GPUs. The 270 GB of the B300 are part of the system name in the compatibility guide, as read on 11 December 2026.
+- **Power.** For the B200 and the B300 I use the values NVIDIA names for its own systems, the DGX B200 (14.3 kW) and the [DGX B300](https://www.nvidia.com/en-us/data-center/dgx-b300/) (about 14 kW). A system of another vendor can differ. For the HGX H200 I assume 8 kW per system.
+- **Memory bandwidth of the B300.** I assume 8 TB per second, the same as for the B200. I found no data sheet with this value that I could read.
+
+Five things that the stages depend on:
 
 - The tables count only the GPU servers. The Broadcom documentation states the minimum number of hosts for a cluster.
 - Whether a server is offered with two or four cards instead of eight is something the server vendor can confirm.
-- The power values come from the model in the section on power and memory further below.
-- The starter block is the first stage where real load can be measured: tokens in and out per call and the share that comes from the cache. Measured values can then replace my assumptions.
+- Larger models become possible with the HGX system. In my model this is the main difference to the PCIe stages, more than the number of users.
+- An HGX system that fails takes eight GPUs and every instance on them with it.
+- The starter block is the first stage where real load can be measured: context per request, running requests and output speed. Measured values can then replace my assumptions.
 
-## Accelerators from three partners
+## What passthrough means for the virtual machine
 
-*Pointers to official sources, read on 26 November 2026. The sources have the current state.*
+*From my lab and from my preparation for the session CLOB1084 at VMware Explore on Tour Frankfurt in October 2026. The linked posts name the sources.*
 
-The Broadcom documentation names accelerators for Private AI from three partners: AMD, Intel and NVIDIA. The table lists the accelerator families, how the linked sources describe their use on VCF, and where the compatibility guide has the current entries. It is sorted by name.
+In this architecture the VKS node of the VKS cluster is a virtual machine that owns its GPUs. These points shape it:
 
-| Partner | Accelerators | What the linked sources describe | Read more | Program in the guide |
-|---|---|---|---|---|
-| AMD | AMD Instinct MI350 series | Enhanced DirectPath. This is a passthrough mode with a driver of the card vendor on the host. PyTorch and vLLM are the frameworks. | [VCF 9.1 release notes](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/release-notes/vmware-cloud-foundation-9-1-0-0-release-notes/what-s-new/whats-new-vsphere.html), [AI with VCF 9.1 on AMD GPUs](https://blogs.vmware.com/cloud-foundation/2026/05/05/ai-with-vcf-9-1-on-amd-gpus-build-with-open-frameworks-and-simplify-management-at-a-lower-tco/) | ["DirectPath GPUs and Accelerators"](https://compatibilityguide.broadcom.com/search?program=sptg&persona=live) |
-| Intel | Intel Gaudi 3 | Enhanced DirectPath with a driver from Intel. Several cards can be combined into one device group. Telemetry is shown in vCenter. The post also describes an operator for Kubernetes, including vSphere Kubernetes Service (VKS). | [Accelerating AI Workloads with Intel Gaudi 3 on VMware Cloud Foundation 9.0](https://blogs.vmware.com/cloud-foundation/2025/08/07/accelerating-ai-workloads-with-intel-gaudi-3-on-vmware-cloud-foundation-9-0/) | ["DirectPath GPUs and Accelerators"](https://compatibilityguide.broadcom.com/search?program=sptg&persona=live) |
-| NVIDIA | Data center GPUs, among them the two cards of both sizes | Flexible time-sliced vGPU, hardware-isolated MIG or DirectPath. | [Configure NVIDIA vGPU or GPU passthrough on the ESX hosts](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-0/private-ai-foundation-9-x/deploying-private-ai-foundation-with-nvidia/configure-nvidia-vgpu-or-gpu-passthrough-on-the-esx-hosts.html) | ["AI Ready Node"](https://compatibilityguide.broadcom.com/search?program=aiserver&persona=live) |
+- **One VKS node per server, with all its cards.** That is my choice for this page, as described in the stack section. A VKS node with four cards can run one instance on four cards, two instances on two cards or four instances on one card. Run:ai decides this when it places the instances.
+- **Memory is fully reserved.** DirectPath I/O requires that. The memory of the VKS node is not available to other virtual machines on the host.
+- **Large cards use 64-bit memory-mapped I/O.** In my lab one card with 24 GB already needed two extra settings for it in the VM class. The value grows with the memory of all cards in the virtual machine.
+- **The GPU driver runs in the VKS node.** The NVIDIA GPU Operator installs it in the cluster. The ESX host needs no GPU driver for passthrough.
+- **The devices bind the VKS node to its server.** There is no vMotion for it.
 
-The guide also has the program "VM Direct Path IO for General GPU" for pairs of a server and a card with passthrough: [open the program](https://compatibilityguide.broadcom.com/search?program=vmdirect&persona=live).
+Passthrough changes the operating model more than it changes the hardware. These are the points I would go through with an operations team first:
 
-AI Services in VCF 9.1 can also run a model on CPUs, without an accelerator. The post [Streamline, Simplify and Protect all your AI workloads with VCF 9.1](https://blogs.vmware.com/cloud-foundation/2026/05/05/streamline-simplify-and-protect-all-your-ai-workloads-with-vcf-9-1/) describes this.
+- **Maintenance of a host.** The VKS node is switched off and not moved. Its instances start again on other VKS nodes if GPUs are free there. This is what the reserve server in both sizes is for.
+- **Updates of the VKS nodes.** A new node cannot start next to the old one, because the old one holds the cards. In my lab the GPU node pool therefore rolls with `maxSurge: 0`: the old node goes first, then the new one gets the card.
+- **Sharing happens in Kubernetes.** The hypervisor passes whole GPUs. Run:ai then gives a workload whole GPUs or a fraction of one. Quotas for teams and projects are also set in Run:ai.
+- **Only GPU workloads on the VKS nodes with GPUs.** In my lab the GPU node pool has a taint, so other pods run on the system nodes.
 
-Each partner has a card in the PCIe form factor, like the cards of both sizes. The MI350P is the PCIe card of the AMD Instinct MI350 series. The values come from the data sheets of the vendors.
-
-| Partner | PCIe card | Memory | Power | In the building block (32 cards) | Source |
-|---|---|---:|---:|---:|---|
-| AMD | AMD Instinct MI350P | 144 GB | 600 W | 4,608 GB | [AMD product page](https://www.amd.com/en/products/accelerators/instinct/mi350/mi350p.html) |
-| Intel | Intel Gaudi 3 HL-338 | 128 GB | 600 W | 4,096 GB | [Intel product brief](https://cdrdv2-public.intel.com/817488/Gaudi%203%20PCIe%20Product%20Brief_RB_1_V6.pdf) |
-| NVIDIA | H200 NVL | 141 GB | 600 W | 4,512 GB | [NVIDIA product page](https://www.nvidia.com/en-us/data-center/h200/) |
-| NVIDIA | RTX PRO 6000 Blackwell Server Edition | 96 GB | 600 W | 3,072 GB | [NVIDIA product page](https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/) |
-
-All four cards draw up to 600 W, so in my model the power per server is the same for each of them. More memory per card means that the same model fits on fewer cards. The table of open-weight models above shows that for all four cards.
-
-The capacity numbers on this page use the two NVIDIA cards, because I started the model with them. Capacity numbers for the AMD and the Intel card are not part of this page.
-
-## Servers: where the official list is
-
-*Pointer to the official source: [Broadcom Compatibility Guide, program "AI Ready Node"](https://compatibilityguide.broadcom.com/search?program=aiserver&persona=live).*
-
-The program "AI Ready Node" lists pairs of a server and a GPU. Each entry names the card, the highest number of cards, the releases of the ESX hypervisor and what it says about NVIDIA vGPU and DirectPath. The guide writes "ESXi" for the hypervisor. I would like to test each of these servers thoroughly and run it at its limits. I cannot do that, so the values on this page are modelled at most, not measured.
-
-I do not repeat the entries here. The two sizes on this page need servers with two to four cards (option 1) or with up to eight cards (option 2 and the building block). Which servers the guide lists for them today is in the guide. The number of cards in one server and the memory of each card set the largest model that fits into one server.
-
-As examples, and not as a full list: when I read the program on 26 November 2026, it had entries with up to eight of these cards for the Cisco UCS C845A M8, the Dell PowerEdge XE7740 and XE7745, the HPE ProLiant Compute DL380a Gen12 and the Lenovo ThinkSystem SR675 V3. The order is alphabetical. The guide has the current list.
-
-Three things about an entry in the guide:
-
-- An entry applies to the CPU series it names.
-- If a pair of server and card is not in the program, that says nothing about whether the pair works. The server vendor can say more.
-- Storage has its own program in the guide (vSAN ReadyNode). A configuration with vSAN involves both programs.
-
-## Power and memory of both sizes
-
-*Model value. The power per card is the highest value from the data sheets. The other inputs are assumptions.*
-
-| Input | Value | Label |
-|---|---|---|
-| Power per card | 600 W | documented, data sheets of the four cards |
-| Server without cards | 1.5 kW | assumption |
-| Two switches of the host network | 1.0 kW | assumption |
-
-| | Starter block, 3 x 2 | Building block, 8 x 4 | Expansion, 8 x 8 |
-|---|---:|---:|---:|
-| Power per server | 2.7 kW | 3.9 kW | 6.3 kW |
-| Power of all servers and the host network | 9.1 kW | 32.2 kW | 51.4 kW |
-| GPU memory with RTX PRO 6000 | 576 GB | 3,072 GB | 6,144 GB |
-| GPU memory with H200 NVL | 846 GB | 4,512 GB | 9,024 GB |
-
-The model uses the same 1.5 kW for every server without cards. A small server may draw less.
-
-These are the highest values, not an average over the day. Cooling and the optional second network are not included. The cooling you need depends on the data center.
-
-Power and GPU memory grow with the number of cards. The number of users and agent sessions a size can handle grows with the cards that share the load, as the stage tables above show.
+The details are in [the first Run:ai post](/posts/run-ai-and-agentgateway-on-vks-gpu-fractions-and-one-gateway/), in [GPU architecture for model serving on VMware Cloud Foundation](/posts/gpu-architecture-for-model-serving-on-vcf/) and in [part 3 of my earlier lab series](/posts/rtx-a5000-behind-the-same-service-name/).
 
 ## Optional: a second network for models across servers
 
 *Documented and assumption. The design is from public Broadcom sources. The numbers of adapters and switches for the building block are my assumptions.*
 
-The host network is all a block needs as long as every model runs inside one server. A model that needs more cards than one server holds can be spread over several servers. This is called distributed inference. The GPUs then exchange data directly from server to server, and a second, faster network carries this traffic. It uses Remote Direct Memory Access (RDMA) over Converged Ethernet (RoCE) in version 2, written RoCE v2 below.
+The host network is all a block needs as long as every instance runs inside one server. All values above are calculated that way. A model that needs more GPUs than one server holds can be spread over several servers. This is called distributed inference. In the building block that is every model that needs eight cards, for example Qwen3-Coder-480B-A35B. The GPUs then exchange data directly from server to server, and a second, faster network carries this traffic. It uses Remote Direct Memory Access (RDMA) over Converged Ethernet (RoCE) in version 2, written RoCE v2 below.
 
 The post [Deploy VMware Private AI on HGX servers with Broadcom Ethernet Networking](https://blogs.vmware.com/cloud-foundation/2025/09/09/deploy-vmware-private-ai-on-hgx-servers-with-broadcom-ethernet-networking/) and the [white paper](https://www.vmware.com/docs/paif-hgx-brcm-eth) behind it describe such a design with Broadcom Ethernet parts:
 
@@ -302,47 +341,56 @@ What this second network needs for the building block (8 x 4) and for the expans
 
 With 8 cards per server the 64 adapter ports use all ports of both switches. Links between the switches and to other networks need more ports.
 
-### What this means for the virtual machine
-
-*From my preparation for the session CLOB1084 at VMware Explore on Tour Frankfurt in October 2026, and from my lab. The linked posts name the sources.*
-
-A model across servers runs in one virtual machine per server. In the design above, this virtual machine gets the GPUs and the adapters with DirectPath I/O. These settings shape it:
+With this network the VKS node also gets the adapters in passthrough. Three more points then apply to the virtual machine:
 
 - **Card and adapter on the same side of the server.** Direct transfers between an adapter and a GPU work when both sit under the same PCIe root complex, on the same Non-Uniform Memory Access (NUMA) node. The virtual machine shows the same pairing to the guest operating system.
 - **At most 128 virtual CPUs in this design.** A larger virtual machine would need a virtual input-output memory management unit (IOMMU), and this design runs without one.
 - **Access Control Services stay on in the ESX hypervisor.** Direct traffic between two devices is allowed for the single virtual machine, in its advanced settings. It is not switched off for the whole host.
-- **Memory is fully reserved.** DirectPath I/O requires that.
-- **Large cards use 64-bit memory-mapped I/O.** In my lab one card with 24 GB already needed two extra settings for it. The value grows with the memory of all cards in the virtual machine.
-- **The devices bind the virtual machine to its server.** There is no vMotion for it. A model that runs across two servers stops when one of them fails.
-
-The details are in [GPU architecture for model serving on VMware Cloud Foundation](/posts/gpu-architecture-for-model-serving-on-vcf/) and in [part 3 of my lab series](/posts/rtx-a5000-behind-the-same-service-name/). The first post also shows other options that are not part of this design: vGPU instead of passthrough for the GPU, and a virtual function instead of passthrough for the adapter.
 
 Three consequences of this network:
 
-- The servers that use it give whole cards to one virtual machine, as described above. They form their own group of servers, next to the servers that share cards.
+- A model that runs across two servers stops when one of them fails.
 - The server needs free slots for the adapters next to the GPU cards: two adapters per server with 4 cards, four adapters with 8 cards. The server vendor can confirm that.
 - I have no numbers that compare one model on two servers with the same model on one server. A measurement would show the difference.
 
+## Other ways to share a GPU
+
+This page plans with passthrough and with Run:ai on top. There are other ways to share a GPU on VCF, from a virtual GPU (vGPU) in the hypervisor to Dynamic Resource Allocation (DRA) in Kubernetes. I describe them in [GPU sharing and partitioning techniques: from vGPU to DRA and everything in between](/posts/gpu-sharing-and-partitioning-from-vgpu-to-dra/). One measured value from my lab connects that post with this page: Gemma 4 12B with one request reached 63.9 tokens per second on a Run:ai fraction of half an RTX A5000 in passthrough, and 61 to 67 on a vGPU slice of the same size.
+
+The Broadcom documentation also names accelerators from AMD and Intel for Private AI on VCF. They are given to a virtual machine with Enhanced DirectPath, a passthrough mode with a driver of the card vendor on the host. The posts [AI with VCF 9.1 on AMD GPUs](https://blogs.vmware.com/cloud-foundation/2026/05/05/ai-with-vcf-9-1-on-amd-gpus-build-with-open-frameworks-and-simplify-management-at-a-lower-tco/) and [Accelerating AI Workloads with Intel Gaudi 3 on VMware Cloud Foundation 9.0](https://blogs.vmware.com/cloud-foundation/2025/08/07/accelerating-ai-workloads-with-intel-gaudi-3-on-vmware-cloud-foundation-9-0/) describe them, and the compatibility guide lists them in the program ["DirectPath GPUs and Accelerators"](https://compatibilityguide.broadcom.com/search?program=sptg&persona=live). The stack and the numbers on this page apply to NVIDIA GPUs, because Run:ai is an NVIDIA product and my lab and my model use NVIDIA cards.
+
 ## What this page leaves out
 
-This page has no prices and no cost calculation. I also do not compare adapters, switches or servers of different vendors.
+This page has no prices and no cost calculation. I also do not compare adapters, switches or servers of different vendors. The control plane of the platform, storage and the management hosts are not part of the sizes.
 
 ## Method and sources
 
-- I read the Broadcom Compatibility Guide on 26 November 2026 to see which programs apply. I do not copy entries from it, and the guide has the current state.
-- The values of the cards come from the data sheets and product pages of AMD, Intel and NVIDIA.
-- The capacity model describes a GPU by three values (memory, memory bandwidth, compute) and a model by the size of its weights and the memory its cache needs per token. The card values come from the data sheets. The exception is the compute value of the RTX PRO 6000, which is my own assumption, as described under the capacity table. The chat profile is my own assumption.
-- The profile for coding agents is rounded from Liu et al., [Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale](https://arxiv.org/abs/2608.00101), arXiv 2608.00101, version 2 of 20 November 2026, and from the public dataset [GitHub Copilot Coding Agent Traces 2026](https://github.com/Azure/AzurePublicDataset/blob/master/GitHubCopilotCodingAgentDataset2026.md) with traces from 1 to 7 June 2026. I read both on 26 November 2026. The prompt size in the table is rounded from a median of the study. The output size is rounded from a mean of the dataset. The traces come from the coding agents of one cloud service and, in the dataset, from its non-enterprise users. Other agents and other users have other values.
-- NVIDIA sources: [vGPU support matrix for vSphere](https://docs.nvidia.com/vgpu/latest/product-support-matrix/vmware-vsphere.html), [cards that support MIG](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/supported-gpus.html), [supported models for NIM](https://docs.nvidia.com/nim/large-language-models/latest/supported-models.html).
-- Broadcom source for the GPU modes on the hosts: [Configure NVIDIA vGPU or GPU passthrough on the ESX hosts](https://techdocs.broadcom.com/us/en/vmware-cis/private-ai/foundation-with-nvidia/9-0/private-ai-foundation-9-x/deploying-private-ai-foundation-with-nvidia/configure-nvidia-vgpu-or-gpu-passthrough-on-the-esx-hosts.html).
+- I read the Broadcom Compatibility Guide on 26 November and on 11 December 2026 to see which programs apply. I do not copy entries from it, and the guide has the current state.
+- The values of the cards come from the NVIDIA product pages of the [RTX PRO 6000 Blackwell Server Edition](https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/) (96 GB, 1,597 GB per second), the [H200](https://www.nvidia.com/en-us/data-center/h200/) (141 GB, 4.8 TB per second), [HGX](https://www.nvidia.com/en-us/data-center/hgx/) and the [DGX B200](https://www.nvidia.com/en-us/data-center/dgx-b200/) (1,440 GB and 64 TB per second for eight GPUs, 14.3 kW).
+- The calculation model describes a GPU by three values (memory, memory bandwidth, compute) and a model by its layers, its attention heads and the size of its weights. I read these values in the configuration files and model cards on Hugging Face on 11 and 12 December 2026. The weights are 8-bit. The exception is gpt-oss-120b, which is calculated in the format it is published in. The cache of a request is 8-bit as well.
+- My assumptions in this model: 70 % of the memory bandwidth and 50 % of the compute value of a card are usable. Each output step has a fixed extra time of 1.5 milliseconds. Each GPU keeps 10 % of its memory plus 4 GB free. Reading a prompt uses 40 % of the compute value.
+- The compute value is the one for dense 8-bit calculations, which means without sparsity. The NVIDIA page of the RTX PRO 6000 names 2 PFLOPS (quadrillions of floating-point operations per second) for 8-bit and does not say whether that is with sparsity. I read it as with sparsity and use half of it, 1,000 TFLOPS (trillions of floating-point operations per second). For the H200 NVL I use half of the 3,341 TFLOPS that NVIDIA names with sparsity. The values for the RTX PRO 6000 depend on this reading. For the B200 and the B300 the HGX page names 72 PFLOPS with sparsity for eight GPUs, and I use 4,500 TFLOPS per GPU.
+- Several GPUs for one instance exchange data in every layer. For PCIe cards the model assumes direct transfers between the cards. For the H200 NVL it assumes NVLink bridges over groups of four cards, and for HGX systems the NVLink switches on the board.
+- Not in the model: a cache for repeated prompts, speculative decoding, separate pools for reading and writing, and the embedding and reranker models for RAG.
+- The context of the coding agents leans on Liu et al., [Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale](https://arxiv.org/abs/2608.00101), arXiv 2608.00101, version 2 of 20 November 2026, read on 26 November 2026. The traces come from the coding agents of one cloud service. Other agents and other users have other values.
+- Power: 600 W per PCIe card is the highest value from the data sheets. A server without cards with 1.5 kW and the two switches of the host network with 1.0 kW are my assumptions. The values for HGX systems are described in the growth section. These are the highest values, not an average over the day. Cooling and the optional second network are not included.
+- Run:ai on VCF: [Deploying NVIDIA Run:ai on VMware Cloud Foundation](https://blogs.vmware.com/cloud-foundation/2026/07/31/deploying-nvidia-runai-on-vmware-cloud-foundation/) with its [technical paper](https://www.vmware.com/docs/vmw-private-ai-nvidia-run-ai-technical-paper), and the NVIDIA post [NVIDIA Run:ai Is Now Open Source as Part of NVIDIA DSX AI Factory Platform](https://developer.nvidia.com/blog/nvidia-runai-is-now-open-source-as-part-of-nvidia-dsx-ai-factory-platform/).
+- NVIDIA source for the models in bold: [supported models for NIM](https://docs.nvidia.com/nim/large-language-models/latest/supported-models.html).
 
 If you find an error, please [mail me](/imprint/).
 
 ## Change log
 
-**December 2026**
+**December 2026, second edition**
 
-- Naming: the page now uses the name AI Services in VCF instead of Private AI Services, as the [Broadcom product page](https://www.vmware.com/products/cloud-infrastructure/vcf-private-ai-services) does.
+- The page now says in the first person which choices are mine. A new section explains why the page is calculated and not tested, and how I worked with Claude on it.
+- The page now describes one architecture: NVIDIA Run:ai on VCF, with the GPUs in passthrough on the nodes of a VKS cluster. A picture shows the stack.
+- New: five workloads, each with one model and one pool of instances. The capacity values are calculated for a mix of workloads.
+- The capacity values of the first edition are replaced. They came from an earlier model that calculated one use at a time with one model of the 27B class, for example about 1,100 chat users on the building block with the RTX PRO 6000. The new values come from a different model with different assumptions, so the two sets of numbers cannot be compared.
+- New: HGX systems with HGX H200, B200 and B300 as the stage after the expansion, and seven more models in the model table.
+- The section on the virtual machine moved up and now covers passthrough for the VKS nodes in general.
+- Virtual GPUs and the accelerators from AMD and Intel are now a short section near the end. The table with a PCIe card of each partner and the AMD and Intel columns of the model table are gone.
+- Naming: the page uses the name AI Services in VCF instead of Private AI Services, as the [Broadcom product page](https://www.vmware.com/products/cloud-infrastructure/vcf-private-ai-services) does.
 
 **November 2026, first edition**
 
