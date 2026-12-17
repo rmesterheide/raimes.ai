@@ -15,7 +15,7 @@ ShowBreadCrumbs: false
 summary: "This page describes a hardware architecture for NVIDIA Run:ai on VMware Cloud Foundation in building blocks. The GPUs go to the nodes of a vSphere Kubernetes Service cluster in passthrough, and every workload gets one model and one pool of instances. For two example sizes and a growth path it shows what can run on the hardware. It covers technical aspects only. Documented values, assumptions and model values are marked separately. I check it about once a month."
 ---
 
-<style>.post-content table{font-size:.9em}.post-content table th,.post-content table td{padding:6px 9px}</style>
+<style>.post-content table{font-size:.9em}.post-content table th,.post-content table td{padding:6px 9px}@media (max-width:500px){.post-content table{font-size:.76em}.post-content table th,.post-content table td{padding:4px 5px!important;min-width:0!important}}</style>
 
 **Last updated:** 17 December 2026. **Data from:** 25 and 26 November 2026 and 11 and 12 December 2026. **Next check:** end of January 2027.
 
@@ -65,7 +65,7 @@ The documented parts can be checked in the public sources named next to them. Th
 
 ## The stack in one picture
 
-![The stack in five layers from top to bottom. Layer 1: a gateway with one address for all teams, an API key and a token budget per team, and one route per workload. Layer 2: NVIDIA Run:ai with five pools, one each for coding agents, agents, chatbot, RAG and long context, each with one model and one pool of instances. Layer 3: a vSphere Kubernetes Service cluster with one VKS node per server, and each VKS node gets all GPUs of its server. Layer 4: the ESX host with the GPUs in passthrough, so the VKS node owns the GPUs, its memory is fully reserved and there is no vMotion for it. Layer 5: two kinds of server, a server with 2, 4 or 8 PCIe cards and an HGX system with 8 GPUs on one board that all go to one VKS node.](/images/private-ai-building-block/stack.svg)
+<picture><source media="(max-width: 700px)" srcset="/images/private-ai-building-block/stack-portrait.svg"><img src="/images/private-ai-building-block/stack.svg" alt="The stack in five layers from top to bottom. Layer 1: a gateway with one address for all teams, an API key and a token budget per team, and one route per workload. Layer 2: NVIDIA Run:ai with five pools, one each for coding agents, agents, chatbot, RAG and long context, each with one model and one pool of instances. Layer 3: a vSphere Kubernetes Service cluster with one VKS node per server, and each VKS node gets all GPUs of its server. Layer 4: the ESX host with the GPUs in passthrough, so the VKS node owns the GPUs, its memory is fully reserved and there is no vMotion for it. Layer 5: two kinds of server, a server with 2, 4 or 8 PCIe cards and an HGX system with 8 GPUs on one board that all go to one VKS node." loading="lazy"></picture>
 
 The picture reads from the bottom to the top:
 
@@ -124,21 +124,23 @@ For the building block I chose four cards per server, in a server that can take 
 
 For me the hardware question starts with the workloads. I look at five of them. I chose to give each workload its own model and its own pool of instances behind its own route at the gateway, so each workload can be sized, measured and limited on its own. A pool does not share its instances with another pool. The other option is one large model for all workloads. That means fewer pools to run, and the heaviest workload then sets the size of every instance.
 
-| Workload | Context per request | Users with a running request | Target per user |
-|---|---:|---:|---:|
-| Coding agents | 65,536 tokens | 70 % | 40 tokens per second |
-| Agents and workflows | 32,768 tokens | 80 % | 25 tokens per second |
-| Chatbot and assistant | 4,096 tokens | 20 % | 20 tokens per second |
-| Retrieval-augmented generation (RAG) and search | 16,384 tokens | 25 % | 20 tokens per second |
-| Long-context analysis | 262,144 tokens | 50 % | 10 tokens per second |
+| Workload | Context (tokens) | Output (tokens) | Input from cache | Users with a running request | Target (tokens per second) |
+|---|---:|---:|---:|---:|---:|
+| Coding agents | 65,536 | 600 | 80 % | 70 % | 40 |
+| Agents and workflows | 32,768 | 300 | 70 % | 80 % | 25 |
+| Chatbot and assistant | 4,096 | 300 | 50 % | 20 % | 20 |
+| Retrieval-augmented generation (RAG) and search | 16,384 | 400 | 30 % | 25 % | 20 |
+| Long-context analysis | 262,144 | 1,000 | 50 % | 50 % | 10 |
 
 How to read the columns:
 
-- **Context per request** is the memory the model keeps for one running request: the prompt and the answer so far. It decides how many requests fit into the GPU memory next to the weights.
+- **Context** is the memory the model keeps for one running request: the prompt and the answer so far. It decides how many requests fit into the GPU memory next to the weights. In my model the input of a request is as long as its context.
+- **Output** is the number of tokens the model writes for one request. A short answer means many requests per hour, and every request has to read its input first.
+- **Input from cache** is the share of the input that the inference server has already read for an earlier request of the same session and keeps in a prefix cache. This is the front part of the context, which the server does not read again. It reads only the rest.
 - **Users with a running request** is the share of the concurrent users of a workload that have a request running at the same moment. A coding agent calls the model almost all the time. A person in a chat reads and types in between.
-- **Target per user** is the output speed that one running request still gets when the instance is full.
+- **Target** is the output speed that one running request still gets when the instance is full.
 
-The context of the coding agents leans on a public study of GitHub Copilot traces, which reports a median prompt of 61,000 tokens for one call. The study is named under "Method and sources". All other values in the table are my assumptions. Your own values will differ.
+The context of the coding agents leans on a public study of GitHub Copilot traces, which reports a median prompt of 61,000 tokens for one call. The study is named under "Method and sources". All other values in the table are my assumptions. Your own values will differ. The share of the input that comes from a cache is the least certain of them. It depends on how an application builds its prompts, how long the server keeps the cache of a session, and whether the next request of a session reaches the same instance.
 
 Each workload gets a model. I use two sets of models, because the larger models do not fit into a server with two or four cards:
 
@@ -212,36 +214,39 @@ Models up to about 130 billion parameters fit on one or two PCIe cards. A model 
 
 The model answers one question: how many people can use a block at the same time, if every workload has its own pool and every running request still gets its target speed?
 
-The model sizes a pool in three steps:
+The model sizes a pool in four steps:
 
 1. An instance of the model gets one, two, four or eight GPUs inside one server.
-2. An instance takes as many running requests as fit into the GPU memory with their context, as long as each request still reaches the target speed of the workload.
-3. The pool gets as many instances as the running requests of the workload need. The model picks the number of GPUs per instance that needs the fewest GPUs in total.
+2. An instance divides its time between reading the input of new requests and writing the answers of the running requests. The more input a workload reads per token of output, the less time is left for writing.
+3. An instance takes as many running requests as fit into the GPU memory with their context, as long as each request still reaches the target speed of the workload.
+4. The pool gets as many instances as the running requests of the workload need. The model picks the number of GPUs per instance that needs the fewest GPUs in total.
 
 I plan one server as the reserve in every size. With passthrough a VKS node is not moved to another host, so the reserve is what carries a maintenance window or a failed server. "Healthy operation" means: the pools run on the other servers. The cards in those other servers are the cards that share the load.
 
-**The starter block** has four cards that share the load. Five pools do not fit on four cards, so I calculate it with three workloads. The mix is my assumption: coding agents for 20 % of the users, the chatbot for 50 % and RAG for 30 %. In my model this mix fits for about 74 concurrent users with the RTX and for about 270 with the H200. The coding agents use two of the four cards in both cases.
+**The starter block** has four cards that share the load. Five pools do not fit on four cards, so I calculate it with three workloads. The mix is my assumption: coding agents for 20 % of the users, the chatbot for 50 % and RAG for 30 %. In my model this mix fits for about 33 concurrent users with the RTX and for about 110 with the H200. The coding agents use two of the four cards in both cases.
 
-**The building block** has 28 cards that share the load. I calculate it with all five workloads. The mix is my assumption: coding agents for 10 % of the users, agents for 20 %, the chatbot for 40 %, RAG for 25 % and long-context analysis for 5 %. In my model this mix fits for about 860 concurrent users with the RTX and for about 2,700 with the H200. The table shows the pools.
+**The building block** has 28 cards that share the load. I calculate it with all five workloads. The mix is my assumption: coding agents for 10 % of the users, agents for 20 %, the chatbot for 40 %, RAG for 25 % and long-context analysis for 5 %. In my model this mix fits for about 350 concurrent users with the RTX and for about 820 with the H200. The table shows the pools.
 
 | Workload | Model | Users, RTX | Pool, RTX | Users, H200 | Pool, H200 |
 |---|---|---:|---|---:|---|
-| Coding agents | Qwen3-Coder-30B-A3B | 86 | 12 instances of 1 card | 270 | 5 instances of 2 cards |
-| Agents | gpt-oss-120b | 170 | 3 instances of 2 cards | 540 | 2 instances of 2 cards |
-| Chatbot | Qwen3-32B | 340 | 2 instances of 1 card | 1,100 | 2 instances of 1 card |
-| RAG | Qwen3-32B | 220 | 2 instances of 2 cards | 680 | 2 instances of 2 cards |
-| Long context | Qwen3-Coder-30B-A3B | 43 | 1 instance of 4 cards | 140 | 2 instances of 4 cards |
-| All five | | 860 | 28 of 28 cards | 2,700 | 28 of 28 cards |
+| Coding agents | Qwen3-Coder-30B-A3B | 35 | 8 instances of 1 card | 82 | 4 instances of 2 cards |
+| Agents | gpt-oss-120b | 69 | 5 instances of 1 card | 160 | 5 instances of 1 card |
+| Chatbot | Qwen3-32B | 140 | 1 instance of 2 cards | 330 | 2 instances of 1 card |
+| RAG | Qwen3-32B | 86 | 4 instances of 2 cards | 200 | 6 instances of 1 card |
+| Long context | Qwen3-Coder-30B-A3B | 17 | 5 instances of 1 card | 41 | 7 instances of 1 card |
+| All five | | 350 | 28 of 28 cards | 820 | 28 of 28 cards |
 
 All numbers in this table are rounded.
 
 How to read these numbers:
 
-- **The heavy workloads take most of the cards.** With the RTX the coding agents are 10 % of the users and use 12 of the 28 cards. In my model one RTX card takes 5 running requests of this workload, because each request keeps 65,536 tokens of context and gets 40 tokens per second. The chatbot is 40 % of the users and uses 2 cards.
+- **The heavy workloads take most of the cards.** With the RTX the coding agents are 10 % of the users and use 8 of the 28 cards. In my model one RTX card takes 3 running requests of this workload, because the card also spends part of its time on reading the large inputs, and each request still gets 40 tokens per second. The long-context analysis is 5 % of the users and uses 5 cards. The chatbot is 40 % of the users and uses 2 cards.
+- **Reading the input takes a large part of the GPU time.** In the building block with the RTX, the pools for coding agents, agents, chatbot and RAG spend 35 to 40 % of their GPU time on reading input. The pool for long context spends 78 %. With the H200 the shares are 51 to 65 % and 86 %. The shares are higher there because in my model the H200 writes about three times as fast as the RTX and reads about 1.7 times as fast, so reading takes a larger part of its time.
+- **The cache share moves the result.** With no cache at all, the same mix fits for about 260 users on the building block with the RTX and for about 520 with the H200. If reading the input cost no time, it would fit for about 860 users with the RTX and 2,700 with the H200. The values in the table lie between these two cases.
 - **The mix decides.** A block that serves only a chatbot handles many more users than the table shows, and a block that serves only coding agents handles fewer. A number of users without a mix says little.
 - **"Concurrent users"** are the people who use a workload in the same period. The number of people with an account is several times higher.
-- **The time to read a prompt is not part of the sizing.** The model sizes by memory and by output speed. For a new prompt of 65,536 tokens that is not in a cache, the model gives about 5 seconds on one RTX card and about 2 seconds on two H200 cards until the first token. For 262,144 tokens it gives about 18 seconds on four RTX cards and about 11 seconds on four H200 cards. A cache for repeated parts of a prompt shortens this. The model does not include such a cache.
-- **The two cards differ by a factor of three to four.** The main reason in my model is the memory bandwidth. The NVIDIA product pages give 1,597 GB per second for the RTX PRO 6000 and 4.8 TB per second for the H200.
+- **The time until the first token depends on the cache.** A request of the coding agents with 65,536 tokens waits about 5 seconds on one RTX card if nothing is in the cache, and about 2 seconds with 80 % from the cache. On two H200 cards it is about 1.6 and 0.5 seconds. A request of the long-context analysis with 262,144 tokens waits about 72 seconds on one RTX card with nothing in the cache and about 53 seconds with half of it from the cache. On one H200 card it is about 43 and 32 seconds.
+- **With the H200 a stage handles about two to three times the users.** Writing depends mostly on the memory bandwidth in my model, and reading on the compute value. The NVIDIA product pages give 1,597 GB per second for the RTX PRO 6000 and 4.8 TB per second for the H200. The compute values I use are 1,000 and 1,671 TFLOPS (trillions of floating-point operations per second). They are described under "Method and sources".
 - **One instance stays in one server.** All values are calculated without the second network.
 - **A larger model changes the numbers.** The model table above shows how many cards one instance of a larger model needs.
 
@@ -253,10 +258,10 @@ The building block can be reached in stages. If the starter block uses servers t
 
 | Stage | Servers x cards | Cards that share the load | Power | Users, RTX | Users, H200 |
 |---|---|---:|---:|---:|---:|
-| Starter block | 3 x 2 | 4 | 9.1 kW | 74 | 270 |
-| Pilot | 3 x 4 | 8 | 12.7 kW | 150 | 600 |
-| Building block | 8 x 4 | 28 | 32.2 kW | 860 | 2,700 |
-| Expansion | 8 x 8 | 56 | 51.4 kW | 1,700 | 5,600 |
+| Starter block | 3 x 2 | 4 | 9.1 kW | 33 | 110 |
+| Pilot | 3 x 4 | 8 | 12.7 kW | 92 | 170 |
+| Building block | 8 x 4 | 28 | 32.2 kW | 350 | 820 |
+| Expansion | 8 x 8 | 56 | 51.4 kW | 740 | 1,700 |
 
 One server is the reserve in every stage. The user columns show concurrent users in healthy operation and are rounded. The starter block is calculated with three workloads, the other stages with all five, as described above. So the first row cannot be compared directly with the rows below it.
 
@@ -268,11 +273,11 @@ I calculate with three kinds of HGX system, each time eight systems, of which se
 
 | System | Memory per GPU | Power of 8 systems | Users, large models | Users, models of the building block |
 |---|---:|---:|---:|---:|
-| HGX H200 | 141 GB | 65 kW | 580 | 5,600 |
-| HGX B200 | 180 GB | 115 kW | 940 | 8,400 |
-| HGX B300 | 270 GB | 113 kW | 1,700 | 11,000 |
+| HGX H200 | 141 GB | 65 kW | 260 | 1,900 |
+| HGX B200 | 180 GB | 115 kW | 580 | 4,000 |
+| HGX B300 | 270 GB | 113 kW | 680 | 4,000 |
 
-The user columns use the same mix of five workloads as the building block and are rounded. "Large models" is the right column of the model sets above: Qwen3-Coder-480B-A35B for the coding agents and the long context, DeepSeek-V3.1 for the agents. In my model most instances of these models use all eight GPUs of a system, and on the B300 four are often enough. The last column shows the same systems with the smaller models of the building block.
+The user columns use the same mix of five workloads as the building block and are rounded. "Large models" is the right column of the model sets above: Qwen3-Coder-480B-A35B for the coding agents and the long context, DeepSeek-V3.1 for the agents. In my model the instances of these models use four or all eight GPUs of a system. The last column shows the same systems with the smaller models of the building block. The B200 and the B300 get the same value there, because I use the same memory bandwidth and the same compute value for both, and the smaller models do not need the larger memory.
 
 Where the values for the HGX systems come from:
 
@@ -369,9 +374,10 @@ This page has no prices and no cost calculation. I also do not compare adapters,
 - The values of the cards come from the NVIDIA product pages of the [RTX PRO 6000 Blackwell Server Edition](https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/) (96 GB, 1,597 GB per second), the [H200](https://www.nvidia.com/en-us/data-center/h200/) (141 GB, 4.8 TB per second), [HGX](https://www.nvidia.com/en-us/data-center/hgx/) and the [DGX B200](https://www.nvidia.com/en-us/data-center/dgx-b200/) (1,440 GB and 64 TB per second for eight GPUs, 14.3 kW).
 - The calculation model describes a GPU by three values (memory, memory bandwidth, compute) and a model by its layers, its attention heads and the size of its weights. I read these values in the configuration files and model cards on Hugging Face on 11 and 12 December 2026. The weights are 8-bit. The exception is gpt-oss-120b, which is calculated in the format it is published in. The cache of a request is 8-bit as well.
 - My assumptions in this model: 70 % of the memory bandwidth and 50 % of the compute value of a card are usable. Each output step has a fixed extra time of 1.5 milliseconds. Each GPU keeps 10 % of its memory plus 4 GB free. Reading a prompt uses 40 % of the compute value.
+- Reading and writing share an instance. In my model a request reads the part of its context that is not in the cache, and during that time the instance does not write. The output tokens per request and the share of the input from the cache are my assumptions for each workload. The cached part is the front of the context, so reading the rest still has to look at the cached part.
 - The compute value is the one for dense 8-bit calculations, which means without sparsity. The NVIDIA page of the RTX PRO 6000 names 2 PFLOPS (quadrillions of floating-point operations per second) for 8-bit and does not say whether that is with sparsity. I read it as with sparsity and use half of it, 1,000 TFLOPS (trillions of floating-point operations per second). For the H200 NVL I use half of the 3,341 TFLOPS that NVIDIA names with sparsity. The values for the RTX PRO 6000 depend on this reading. For the B200 and the B300 the HGX page names 72 PFLOPS with sparsity for eight GPUs, and I use 4,500 TFLOPS per GPU.
 - Several GPUs for one instance exchange data in every layer. For PCIe cards the model assumes direct transfers between the cards. For the H200 NVL it assumes NVLink bridges over groups of four cards, and for HGX systems the NVLink switches on the board.
-- Not in the model: a cache for repeated prompts, speculative decoding, separate pools for reading and writing, and the embedding and reranker models for RAG.
+- Not in the model: the memory a prefix cache needs and the share it really reaches, speculative decoding, separate pools for reading and writing, and the embedding and reranker models for RAG. The cache share is a plain input.
 - The context of the coding agents leans on Liu et al., [Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale](https://arxiv.org/abs/2608.00101), arXiv 2608.00101, version 2 of 20 November 2026, read on 26 November 2026. The traces come from the coding agents of one cloud service. Other agents and other users have other values.
 - Power: 600 W per PCIe card is the highest value from the data sheets. A server without cards with 1.5 kW and the two switches of the host network with 1.0 kW are my assumptions. The values for HGX systems are described in the growth section. These are the highest values, not an average over the day. Cooling and the optional second network are not included.
 - Run:ai on VCF: [Deploying NVIDIA Run:ai on VMware Cloud Foundation](https://blogs.vmware.com/cloud-foundation/2026/07/31/deploying-nvidia-runai-on-vmware-cloud-foundation/) with its [technical paper](https://www.vmware.com/docs/vmw-private-ai-nvidia-run-ai-technical-paper), and the NVIDIA post [NVIDIA Run:ai Is Now Open Source as Part of NVIDIA DSX AI Factory Platform](https://developer.nvidia.com/blog/nvidia-runai-is-now-open-source-as-part-of-nvidia-dsx-ai-factory-platform/).
@@ -387,6 +393,7 @@ If you find an error, please [mail me](/imprint/).
 - The page now describes one architecture: NVIDIA Run:ai on VCF, with the GPUs in passthrough on the nodes of a VKS cluster. A picture shows the stack.
 - New: five workloads, each with one model and one pool of instances. The capacity values are calculated for a mix of workloads.
 - The capacity values of the first edition are replaced. They came from an earlier model that calculated one use at a time with one model of the 27B class, for example about 1,100 chat users on the building block with the RTX PRO 6000. The new values come from a different model with different assumptions, so the two sets of numbers cannot be compared.
+- Correction of 17 December 2026: the capacity values are lower than in the version I published earlier that day. The model now counts the time an instance needs to read the input of each request, with an assumed share of the input from a prefix cache. Before, it sized by memory and output speed only. Example: the building block with the RTX PRO 6000 now fits for about 350 concurrent users instead of 860, and with the H200 NVL for about 820 instead of 2,700. The workload table has two new columns for this.
 - New: HGX systems with HGX H200, B200 and B300 as the stage after the expansion, and seven more models in the model table.
 - The section on the virtual machine moved up and now covers passthrough for the VKS nodes in general.
 - Virtual GPUs and the accelerators from AMD and Intel are now a short section near the end. The table with a PCIe card of each partner and the AMD and Intel columns of the model table are gone.

@@ -6,6 +6,8 @@ and the gateway in front. Palette B.
 Usage: scripts/diagram-building-block-stack.py
 Writes into static/images/private-ai-building-block/:
   stack.svg                          dark, for the page
+  stack-portrait.svg                 dark, one column, for phones (the page shows it below 700 px)
+  stack-portrait-light.svg           light, one column
   stack-light.svg, stack-light@2x.png  light, for other uses
 """
 import html
@@ -127,6 +129,129 @@ def build(mode):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img">' + "".join(out) + "</svg>"
 
 
+PW = 420  # portrait version for phones: the layers stacked in one column, larger type
+
+
+def build_portrait(mode):
+    T = theme(mode)
+    cats = [T.cat(i) for i in range(5)]
+    blue, orange = T.cat("blue"), T.cat("orange")
+    out = []
+    add = out.append
+    M = 12            # outer margin
+    BX = M + 14       # content inset inside a band
+    BW = PW - 2 * BX
+
+    def text(x, y, s, size=15, weight=400, fill=None, anchor="start"):
+        add(f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}" font-weight="{weight}" '
+            f'fill="{fill or T.muted}" text-anchor="{anchor}">{html.escape(s)}</text>')
+
+    def band(y, h, n, title, sub):
+        add(f'<rect x="{M}" y="{y}" width="{PW - 2 * M}" height="{h}" rx="12" fill="{T.band}" stroke="{T.border}"/>')
+        add(f'<circle cx="{BX + 13}" cy="{y + 28}" r="13" fill="{blue.mark}"/>')
+        text(BX + 13, y + 33, str(n), 14, 700, T.badge_text, "middle")
+        text(BX + 36, y + 34, title, 18, 700, T.ink)
+        for i, line in enumerate(sub):
+            text(BX, y + 62 + i * 20, line, 14.5)
+        return y + 62 + len(sub) * 20 - 6
+
+    def box(x, y, w, h, accent=None, dashed=False):
+        dash = ' stroke-dasharray="6 5"' if dashed else ""
+        add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="{T.box}" stroke="{T.line}"{dash}/>')
+        if accent:
+            add(f'<rect x="{x}" y="{y}" width="4" height="{h}" rx="2" fill="{accent}"/>')
+
+    def arrow(y1, y2):
+        x = PW / 2
+        add(f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2 - 7}" stroke="{T.dim}" stroke-width="1.8"/>')
+        add(f'<path d="M{x - 6} {y2 - 8} L{x + 6} {y2 - 8} L{x} {y2} Z" fill="{T.dim}"/>')
+
+    text(M, 34, "One model and one pool per workload,", 19, 700, T.ink)
+    text(M, 58, "on GPUs in passthrough", 19, 700, T.ink)
+    text(M, 82, "NVIDIA Run:ai on vSphere Kubernetes Service (VKS),", 14.5)
+    text(M, 101, "on VMware Cloud Foundation (VCF)", 14.5)
+
+    # 1 gateway
+    y = 118
+    c = band(y, 0, 1, "Gateway", ["one address for all teams"])
+    box(BX, c, BW, 92, orange.mark)
+    text(BX + 16, c + 28, "API key and token budget per team", 15, 700, T.ink)
+    text(BX + 16, c + 52, "one route per workload,", 14.5)
+    text(BX + 16, c + 72, "each route leads to one pool", 14.5)
+    h1 = c + 92 + 14 - y
+    out[out.index(next(o for o in out if f'y="{y}" width="{PW - 2 * M}" height="0"' in o))] = \
+        f'<rect x="{M}" y="{y}" width="{PW - 2 * M}" height="{h1}" rx="12" fill="{T.band}" stroke="{T.border}"/>'
+    arrow(y + h1, y + h1 + 22)
+
+    # 2 Run:ai pools
+    y = y + h1 + 22
+    c = band(y, 0, 2, "NVIDIA Run:ai", ["places the model instances on the GPUs", "of the VKS nodes, whole GPUs or fractions"])
+    for i, (name, sub) in enumerate(WORKLOADS):
+        by = c + i * 62
+        box(BX, by, BW, 54, cats[i].mark)
+        text(BX + 16, by + 23, name, 15.5, 700, cats[i].text)
+        text(BX + 16, by + 43, "one model, one pool of instances", 14.5, 400, T.ink)
+    h2 = c + 5 * 62 - 8 + 14 - y
+    out[out.index(next(o for o in out if f'y="{y}" width="{PW - 2 * M}" height="0"' in o))] = \
+        f'<rect x="{M}" y="{y}" width="{PW - 2 * M}" height="{h2}" rx="12" fill="{T.band}" stroke="{T.border}"/>'
+    arrow(y + h2, y + h2 + 22)
+
+    # 3 VKS nodes
+    y = y + h2 + 22
+    c = band(y, 0, 3, "VKS cluster", ["one VKS node (a VM) per server,", "it gets all GPUs of the server"])
+    gap = 10
+    ww = (BW - gap) / 2
+    for i, lab in enumerate(["VKS node 1", "VKS node 2", "VKS node 3", "VKS node n"]):
+        x = BX + (i % 2) * (ww + gap)
+        by = c + (i // 2) * 96
+        box(x, by, ww, 86, dashed=(i == 3))
+        text(x + 12, by + 26, lab, 15, 700, T.ink)
+        gw = (ww - 24 - 3 * 5) / 4
+        for g in range(4):
+            gx = x + 12 + g * (gw + 5)
+            add(f'<rect x="{gx}" y="{by + 40}" width="{gw}" height="34" rx="5" fill="{T.band}" stroke="{blue.mark}"/>')
+            text(gx + gw / 2, by + 62, "GPU", 12.5, 400, blue.text, "middle")
+    h3 = c + 2 * 96 - 10 + 14 - y
+    out[out.index(next(o for o in out if f'y="{y}" width="{PW - 2 * M}" height="0"' in o))] = \
+        f'<rect x="{M}" y="{y}" width="{PW - 2 * M}" height="{h3}" rx="12" fill="{T.band}" stroke="{T.border}"/>'
+    arrow(y + h3, y + h3 + 22)
+
+    # 4 ESX host
+    y = y + h3 + 22
+    c = band(y, 0, 4, "ESX host", ["GPUs in passthrough (DirectPath I/O)"])
+    box(BX, c, BW, 112, blue.mark)
+    text(BX + 16, c + 28, "The VKS node owns the GPUs", 15, 700, T.ink)
+    text(BX + 16, c + 52, "memory fully reserved,", 14.5)
+    text(BX + 16, c + 72, "no vMotion for this VM,", 14.5)
+    text(BX + 16, c + 92, "the driver runs in the node", 14.5)
+    h4 = c + 112 + 14 - y
+    out[out.index(next(o for o in out if f'y="{y}" width="{PW - 2 * M}" height="0"' in o))] = \
+        f'<rect x="{M}" y="{y}" width="{PW - 2 * M}" height="{h4}" rx="12" fill="{T.band}" stroke="{T.border}"/>'
+    arrow(y + h4, y + h4 + 22)
+
+    # 5 servers
+    y = y + h4 + 22
+    c = band(y, 0, 5, "Server and GPUs", ["two kinds of server"])
+    for i, (name, l1, l2) in enumerate([("Server with PCIe cards", "2, 4 or 8 cards per server", "starter block, building block, expansion"),
+                                        ("NVIDIA HGX system", "8 GPUs on one board", "all 8 go to one VKS node")]):
+        by = c + i * 100
+        box(BX, by, BW, 90)
+        text(BX + 16, by + 28, name, 15, 700, T.ink)
+        text(BX + 16, by + 52, l1, 14.5)
+        text(BX + 16, by + 72, l2, 14.5)
+    h5 = c + 2 * 100 - 10 + 14 - y
+    out[out.index(next(o for o in out if f'y="{y}" width="{PW - 2 * M}" height="0"' in o))] = \
+        f'<rect x="{M}" y="{y}" width="{PW - 2 * M}" height="{h5}" rx="12" fill="{T.band}" stroke="{T.border}"/>'
+
+    fy = y + h5 + 28
+    text(M, fy, "Sizes above one GPU are model values, not measured.", 14)
+    text(M, fy + 20, "In my lab this stack runs on one RTX A5000.", 14)
+    text(M, fy + 44, "raimes.ai/building-block", 14, 400, T.dim)
+    PH = int(fy + 60)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {PW} {PH}" width="{PW}" height="{PH}" role="img">'
+            f'<rect width="{PW}" height="{PH}" fill="{T.bg}"/>' + "".join(out) + "</svg>")
+
+
 def png(svg_path, png_path):
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:
         f.write(f'<html><body style="margin:0"><img src="file://{svg_path}" width="{W}" height="{H}"></body></html>')
@@ -141,6 +266,10 @@ if __name__ == "__main__":
     for mode, name in (("dark", "stack.svg"), ("light", "stack-light.svg")):
         p = os.path.join(OUT, name)
         open(p, "w").write(build(mode))
+        print("wrote", p)
+    for mode, name in (("dark", "stack-portrait.svg"), ("light", "stack-portrait-light.svg")):
+        p = os.path.join(OUT, name)
+        open(p, "w").write(build_portrait(mode))
         print("wrote", p)
     png(os.path.join(OUT, "stack-light.svg"), os.path.join(OUT, "stack-light@2x.png"))
     png(os.path.join(OUT, "stack.svg"), os.path.join(tempfile.gettempdir(), "bb-stack-dark.png")) if "--dark-png" in sys.argv else None
