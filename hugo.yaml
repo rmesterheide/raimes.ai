@@ -101,6 +101,10 @@ menu:
       name: Building Block
       url: /building-block/
       weight: 17
+    - identifier: lab
+      name: Lab
+      url: /lab/
+      weight: 18
     - identifier: about
       name: About
       url: /about/
