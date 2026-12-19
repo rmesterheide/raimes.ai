@@ -12,7 +12,7 @@ cover:
 ShowToc: true
 ShowReadingTime: false
 ShowBreadCrumbs: false
-summary: "This page describes a hardware architecture for NVIDIA Run:ai on VMware Cloud Foundation in building blocks. The GPUs go to the nodes of a vSphere Kubernetes Service cluster in passthrough, and every workload gets one model and one pool of instances. For two example sizes and a growth path it shows which models and how many requests fit into the GPU memory. It covers technical aspects only. Documented values, assumptions and model values are marked separately. I check it about once a month."
+summary: "This page describes a hardware architecture for NVIDIA Run:ai on VMware Cloud Foundation in building blocks. The GPUs go to the nodes of a vSphere Kubernetes Service cluster in passthrough, and every workload gets one model and one pool of instances. For two example sizes and a growth path it shows which models and how many requests fit into the GPU memory. It covers technical aspects only. Documented values, assumptions and model values are marked separately."
 ---
 
 <style>.post-content table{font-size:.9em}.post-content table th,.post-content table td{padding:6px 9px}@media (max-width:500px){.post-content table{font-size:.76em}.post-content table th,.post-content table td{padding:4px 5px!important;min-width:0!important}}</style>
@@ -23,7 +23,7 @@ summary: "This page describes a hardware architecture for NVIDIA Run:ai on VMwar
 
 In most Private AI projects today, hardware is the first question. There are many ways to build such a platform, and discussions at work keep showing me new options.
 
-On this page I think in building blocks. I describe one hardware architecture and what each choice in it means: NVIDIA Run:ai on VMware Cloud Foundation (VCF). The GPUs go to the worker nodes of a vSphere Kubernetes Service (VKS) cluster in passthrough. I call such a node a VKS node on this page. Run:ai places the models on them, and every workload gets one model and one pool of instances. For this hardware I ask the same question as before: what can run on it, from a chatbot to coding agents. The market changes fast: new accelerators and servers appear in the Broadcom Compatibility Guide, and new open-weight models are published. So I check the page about once a month, and the change log at the end says what changed.
+On this page I think in building blocks. I describe one hardware architecture and what each choice in it means: NVIDIA Run:ai on VMware Cloud Foundation (VCF). The GPUs go to the worker nodes of a vSphere Kubernetes Service (VKS) cluster in passthrough. I call such a node a VKS node on this page. Run:ai places the models on them, and every workload gets one model and one pool of instances. For this hardware I ask the same question as before: what can run on it, from a chatbot to coding agents. The market changes fast: new accelerators and servers appear in the Broadcom Compatibility Guide, and new open-weight models are published. So I update the page in numbered editions, and the change log at the end says what changed.
 
 I work as a Solutions Architect at Broadcom. This page is my personal view and not an official statement from Broadcom. It is not a sizing for your workload and not a recommendation to buy.
 
@@ -414,6 +414,7 @@ If you find an error, please [mail me](/imprint/).
 
 - New: a section on where the agents run. It describes the agent loop, how long different agents run, what the runtime around the models needs and which building blocks VCF has for it, with one measured example from my lab.
 - From this edition on, changes are collected into editions. A correction is made at once and gets its own line here.
+- 19 December 2026: the promise of a monthly check is off the page. The page changes in editions when the market or my lab gives a reason.
 
 **Edition 2, December 2026**
 
