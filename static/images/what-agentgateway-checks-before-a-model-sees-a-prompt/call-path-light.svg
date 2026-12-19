@@ -91,13 +91,13 @@
 <text x="230" y="857.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#6c6c6c" text-anchor="end">BACKEND</text>
 <line x1="542.0" y1="894" x2="542.0" y2="919" stroke="#6c6c6c" stroke-width="1.6" marker-end="url(#am)"/>
 <text x="554.0" y="911.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6c6c6c" text-anchor="start">request</text>
-<rect x="262" y="920" width="560" height="96" rx="10" fill="#ffffff" stroke="#7d4b92" stroke-width="1.6"/>
-<rect x="262" y="920" width="560" height="4" rx="2" fill="#7d4b92"/>
+<rect x="262" y="920" width="560" height="96" rx="10" fill="#ffffff" stroke="#009c9c" stroke-width="1.6"/>
+<rect x="262" y="920" width="560" height="4" rx="2" fill="#009c9c"/>
 <text x="278" y="947" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e" text-anchor="start">Model server</text>
-<text x="806" y="947" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#89609b" text-anchor="end">chosen by the model name or the content</text>
-<rect x="278" y="962" width="256" height="38" rx="19" fill="#7d4b92" fill-opacity="0.18" stroke="#7d4b92" stroke-width="1.4"/>
+<text x="806" y="947" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#007d7d" text-anchor="end">chosen by the model name or the content</text>
+<rect x="278" y="962" width="256" height="38" rx="19" fill="#009c9c" fill-opacity="0.18" stroke="#009c9c" stroke-width="1.4"/>
 <text x="406" y="986" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e1e1e" text-anchor="middle">vLLM</text>
-<rect x="546" y="962" width="256" height="38" rx="19" fill="#7d4b92" fill-opacity="0.18" stroke="#7d4b92" stroke-width="1.4"/>
+<rect x="546" y="962" width="256" height="38" rx="19" fill="#009c9c" fill-opacity="0.18" stroke="#009c9c" stroke-width="1.4"/>
 <text x="674" y="986" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e1e1e" text-anchor="middle">llama.cpp</text>
 <line x1="244" y1="924" x2="244" y2="1012" stroke="#d6d6d6" stroke-width="2"/>
 <text x="230" y="972.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#6c6c6c" text-anchor="end">MODEL</text>

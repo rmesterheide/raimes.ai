@@ -33,29 +33,29 @@
 <line x1="600" y1="402" x2="600" y2="436" stroke="#6c6c6c" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="610" y="423.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a8a8a" text-anchor="start">host rewrite to the Knative services inside the cluster</text>
 <rect x="40" y="436" width="1120" height="368" rx="14" fill="#f5f5f5" stroke="#eeeeee"/>
-<text x="56" y="460" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#89609b" text-anchor="start">VKS CLUSTER ai-platform, Kubernetes v1.36.6: one control plane, four system nodes, one GPU node</text>
+<text x="56" y="460" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#007d7d" text-anchor="start">VKS CLUSTER ai-platform, Kubernetes v1.36.6: one control plane, four system nodes, one GPU node</text>
 <rect x="56" y="476" width="264" height="124" rx="12" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.2"/>
-<rect x="56" y="476" width="264" height="4" rx="2" fill="#7d4b92"/>
+<rect x="56" y="476" width="264" height="4" rx="2" fill="#009c9c"/>
 <text x="72" y="506" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1e1e1e" text-anchor="start">NVIDIA Run:ai 3.0</text>
-<text x="72" y="525" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#89609b" text-anchor="start">open source charts</text>
+<text x="72" y="525" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#007d7d" text-anchor="start">open source charts</text>
 <text x="72" y="547" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6c6c6c" text-anchor="start">control plane and cluster part,</text>
 <text x="72" y="566" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6c6c6c" text-anchor="start">projects, quotas, GPU fractions</text>
 <rect x="328" y="476" width="264" height="124" rx="12" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.2"/>
-<rect x="328" y="476" width="264" height="4" rx="2" fill="#7d4b92"/>
+<rect x="328" y="476" width="264" height="4" rx="2" fill="#009c9c"/>
 <text x="344" y="506" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1e1e1e" text-anchor="start">KAI Scheduler</text>
-<text x="344" y="525" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#89609b" text-anchor="start">inside Run:ai</text>
+<text x="344" y="525" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#007d7d" text-anchor="start">inside Run:ai</text>
 <text x="344" y="547" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6c6c6c" text-anchor="start">places the fractions on the card,</text>
 <text x="344" y="566" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6c6c6c" text-anchor="start">queue per project</text>
 <rect x="600" y="476" width="264" height="124" rx="12" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.2"/>
-<rect x="600" y="476" width="264" height="4" rx="2" fill="#7d4b92"/>
+<rect x="600" y="476" width="264" height="4" rx="2" fill="#009c9c"/>
 <text x="616" y="506" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1e1e1e" text-anchor="start">Knative Serving 1.21</text>
-<text x="616" y="525" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#89609b" text-anchor="start">Kourier, cluster-local</text>
+<text x="616" y="525" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#007d7d" text-anchor="start">Kourier, cluster-local</text>
 <text x="616" y="547" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6c6c6c" text-anchor="start">runs the inference workloads</text>
 <text x="616" y="566" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6c6c6c" text-anchor="start">that Run:ai creates</text>
 <rect x="872" y="476" width="264" height="124" rx="12" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.2"/>
-<rect x="872" y="476" width="264" height="4" rx="2" fill="#7d4b92"/>
+<rect x="872" y="476" width="264" height="4" rx="2" fill="#009c9c"/>
 <text x="888" y="506" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1e1e1e" text-anchor="start">NVIDIA GPU Operator</text>
-<text x="888" y="525" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#89609b" text-anchor="start">chart 26.7.1</text>
+<text x="888" y="525" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#007d7d" text-anchor="start">chart 26.7.1</text>
 <text x="888" y="547" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6c6c6c" text-anchor="start">driver 620.70.10 on the GPU node,</text>
 <text x="888" y="566" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6c6c6c" text-anchor="start">plus Istio and Prometheus</text>
 <rect x="56" y="622" width="1088" height="166" rx="12" fill="#ffffff" stroke="#5d9850" stroke-width="2"/>

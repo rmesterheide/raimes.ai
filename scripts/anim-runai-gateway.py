@@ -15,7 +15,7 @@ CSS keyframes only (no script, no external file), so it runs inside <img>. One l
 times not to scale. prefers-reduced-motion shows the end state: both bars filled, 6,087 tokens,
 the 429 at team-b, the static caption.
 
-Colours follow setup.svg of the same post: team-a blue, gateway orange, team-b aubergine,
+Colours follow setup.svg of the same post: team-a blue, gateway orange, team-b teal,
 GPU green (palette B categories 0 to 3).
 
 Storyboard (seconds of the loop, exact times with --timeline):
@@ -58,7 +58,7 @@ FONT = "Helvetica, Arial, sans-serif"
 MONO = "Menlo, Consolas, monospace"
 
 T = theme("dark")
-TA, GW, TB, GPU = (T.cat(i) for i in range(4))   # blue, orange, aubergine, green as in setup.svg
+TA, GW, TB, GPU = (T.cat(n) for n in ("blue", "orange", "teal", "green"))   # as in setup.svg
 
 # geometry
 TEAM_Y, TEAM_H = 100, 110

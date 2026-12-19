@@ -91,7 +91,7 @@
 <text x="60" y="287" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#76777a" text-anchor="middle">4</text>
 <text x="88" y="278" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#76777a" text-anchor="start">Weights from Harbor</text>
 <g class="a st4">
-<circle cx="60" cy="282" r="13" fill="#b481cb"/>
+<circle cx="60" cy="282" r="13" fill="#00afaf"/>
 <text x="60" y="287" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d1e20" text-anchor="middle">4</text>
 <text x="88" y="278" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">Weights from Harbor</text>
 <text x="88" y="299" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start">a job pulls 6.5 GB to the shared volume</text>
@@ -156,11 +156,11 @@
 <text x="492" y="446" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">read by ArgoCD</text>
 <rect class="a dgit" x="475" y="355" width="190.0" height="102" rx="10" fill="#1d1e20" opacity="0"/>
 <rect x="680.0" y="356" width="188.0" height="100" rx="10" fill="#2e2e33" stroke="#414244"/>
-<rect x="680.0" y="356" width="188.0" height="4" rx="2" fill="#b481cb"/>
+<rect x="680.0" y="356" width="188.0" height="4" rx="2" fill="#00afaf"/>
 <text x="696.0" y="384" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#dadadb" text-anchor="start">Harbor</text>
 <text x="696.0" y="406" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9b9c9d" text-anchor="start">registry inside the lab</text>
 <rect x="696.0" y="420" width="156.0" height="8" rx="4" fill="#414244"/>
-<rect class="a bar" x="696.0" y="420" width="156.0" height="8" rx="4" fill="#b481cb"/>
+<rect class="a bar" x="696.0" y="420" width="156.0" height="8" rx="4" fill="#00afaf"/>
 <text x="696.0" y="446" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9b9c9d" text-anchor="start">weights to the volume</text>
 <rect class="a dhb" x="679.0" y="355" width="190.0" height="102" rx="10" fill="#1d1e20" opacity="0"/>
 <rect x="32" y="482" width="836" height="170" rx="14" fill="#232427" stroke="#414244" stroke-dasharray="6 5"/>

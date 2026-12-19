@@ -13,7 +13,8 @@ the processes and the operating model that keep it running. That means cloud
 native in the Cloud Native Computing Foundation (CNCF) sense, Kubernetes on
 vSphere Kubernetes Service (VKS), and lately private AI on top. The homelab is
 where I check what I recommend before I recommend it: one GPU, local models, a
-Mac mini that runs Claude Code around the clock. Opinions here are mine, not my
+Mac mini that runs Claude Code around the clock. The [lab page](/lab/) shows what
+runs there today. Opinions here are mine, not my
 employer's.
 
 This site is where I document what I learn about:
@@ -37,3 +38,7 @@ I decide, the agent builds, I check. I pick the topics, run the measurements, gi
 Numbers come from my own measurements or from a named public source. Where a number depends on the setup, the post says so, including the hardware it was measured on. When I find an error after publishing, I correct it in the post with a date, not silently.
 
 Posts written this way carry a short note at the end that links here. I keep the note because this site is about working with Claude Code, and the site itself is part of the evidence. If you want to see how the posts are made: the drafting rules, the editorial plan and the project notes are in the [repository](https://github.com/rmesterheide/raimes.ai).
+
+## How this site runs
+
+The site is built with Hugo from a Git repository. Every push to the main branch builds and deploys it. I read each post first on a private preview, and Claude checks the language in a separate pass. The page-view counter sets no cookie and stores no IP address.

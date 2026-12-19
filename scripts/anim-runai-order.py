@@ -63,7 +63,7 @@ def pct(t):
 
 def build(freeze=None):
     T = theme("dark")
-    blue, orange, purple = T.cat("blue"), T.cat("orange"), T.cat("aubergine")
+    blue, orange, purple = T.cat("blue"), T.cat("orange"), T.cat("teal")
     out, css = [], []
     add = out.append
 

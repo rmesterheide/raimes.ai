@@ -25,7 +25,7 @@ FONT = "Helvetica, Arial, sans-serif"
 
 def build(mode):
     T = theme(mode)
-    blue, orange, purple = T.cat("blue"), T.cat("orange"), T.cat("aubergine")
+    blue, orange, purple = T.cat("blue"), T.cat("orange"), T.cat("teal")
     out = []
 
     def text(x, y, s, size=13, weight=400, fill=None, anchor="start"):

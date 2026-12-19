@@ -39,7 +39,7 @@ EX, EW = 872, 288  # exit pills
 
 def build(mode, footer):
     T = theme(mode)
-    blue, orange, purple = T.cat("blue"), T.cat("orange"), T.cat("aubergine")
+    blue, orange, purple = T.cat("blue"), T.cat("orange"), T.cat("teal")
     H = H_BODY + (FOOT if footer else 0)
     out = []
     add = out.append
