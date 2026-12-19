@@ -1,7 +1,7 @@
 ---
 title: "The Enterprise Private AI Building Block"
 date: 2026-11-26T09:16:57+01:00
-lastmod: 2026-12-17T00:00:00+01:00
+lastmod: 2026-12-19T00:00:00+01:00
 draft: false
 url: /building-block/
 written_with_claude: true
@@ -17,7 +17,9 @@ summary: "This page describes a hardware architecture for NVIDIA Run:ai on VMwar
 
 <style>.post-content table{font-size:.9em}.post-content table th,.post-content table td{padding:6px 9px}@media (max-width:500px){.post-content table{font-size:.76em}.post-content table th,.post-content table td{padding:4px 5px!important;min-width:0!important}}</style>
 
-**Last updated:** 17 December 2026. **Data from:** 25 and 26 November 2026 and 11 and 12 December 2026. **Next check:** end of January 2027.
+**Edition 3, 19 December 2026.** **Data from:** 25 and 26 November 2026, 11 and 12 December 2026 and 18 December 2026. **Next check:** end of January 2027.
+
+> **New in this edition:** a section on [where the agents run](#where-do-the-agents-run), the part of the platform next to the GPUs. The [change log](#change-log) lists all editions.
 
 In most Private AI projects today, hardware is the first question. There are many ways to build such a platform, and discussions at work keep showing me new options.
 
@@ -28,6 +30,44 @@ I work as a Solutions Architect at Broadcom. This page is my personal view and n
 In my lab this stack runs on a single server with one small RTX A5000. That shows how the software works: the GPU in passthrough on a VKS node, Run:ai with GPU fractions, a gateway in front. It does not show what a large installation looks like. This page adds the larger view: the same stack in two sizes, based on VCF 9.1. The starter block has three servers with two GPU cards each. The building block has eight servers with four GPU cards each. The sizes are examples to calculate with. With servers that can take eight cards, the first size can grow into the second, and beyond it.
 
 This page covers technical aspects only: which workloads and open-weight models fit, how many requests fit into the GPU memory, and what passthrough means for the virtual machine. It has no prices and no cost calculation. The calculated values come from public data sheets and from my own assumptions.
+
+## Where do the agents run?
+
+When people talk about AI infrastructure, they mostly talk about the GPU servers. They are the most expensive part, and most of this page is about them as well. But an agent does not run on a GPU. The GPU answers a model call. The agent itself runs in another place, and that place has to be secure, fast and ready for many agents at once.
+
+A chatbot works in one pass: a prompt goes to the model, the model answers once, and a person reads the answer. An agent works in a loop. It calls the model, the model asks for a tool, the agent runs the tool, sends the result back and calls the model again. Between the calls the agent keeps its state, and it often waits for a tool, a build or a person. The VCF blog post [VCF Delivers Native Kubernetes and Agentic AI on the Infrastructure You Already Own](https://blogs.vmware.com/cloud-foundation/2026/12/11/vcf-delivers-native-kubernetes-and-agentic-ai-on-the-infrastructure-you-already-own/) of 11 December 2026 links a talk from Tech Field Day at KubeCon North America 2026. Its first slide shows the same comparison under the title "The past: one prompt, one pass, one answer".
+
+<picture><source media="(max-width: 700px)" srcset="/images/private-ai-building-block/agents-portrait-light.svg"><img src="/images/private-ai-building-block/agents-light.svg" alt="Where the agents run and where the models run, on one vSphere Kubernetes Service cluster on VMware Cloud Foundation. On top a gateway with identity and a token budget per team, one route per workload and egress through one path. On the left the agents on VKS nodes without GPUs: short sessions that run for seconds, coding agents that run for minutes with one workspace per issue, long-running agents that run for hours with CI runners and test environments, and tools and MCP servers. Below them many dots for 1,000 or 10,000 sessions, each with its own sandbox, a network rule that denies by default and its own secrets. On the right the models on VKS nodes with GPUs in passthrough: NVIDIA Run:ai with one pool each for coding agents, agents, chatbot, RAG and long context. Between both columns the agent loop through the gateway: model call, answer, tool call, result, then the next call. Below a VKS cluster with a cluster or namespace per team, and ESX hosts on VCF with CPU servers for the agents and GPU servers for the models." loading="lazy"></picture>
+
+Agents differ in how long they run:
+
+| Kind of agent | Runs for | What it needs next to the model |
+|---|---|---|
+| Short session, for example a chat with tools | seconds | a small process that keeps its state |
+| Coding agent on one issue | minutes | a workspace with the code and a runner for the tests |
+| Long-running agents in the software development lifecycle | hours, around the clock | development environments, continuous integration (CI) runners, test environments |
+
+In my lab a coding agent takes an issue from a Git server and opens a pull request. From the label on the issue to the pull request it took 139 to 190 seconds in ten runs, with 10 to 33 model calls per run. In each run the agent sent 83 to 131 times more tokens to the models than it got back. A run is a loop around the model: reading code, running tools and waiting for results. *Measured on 18 December 2026 on one host with one RTX A5000, in ten runs. In each run three of the calls went to a small model on CPU and the others to the model on the GPU.*
+
+With 1,000 or 10,000 such agents, each one a session of its own, the runtime around the models becomes a part of the platform of its own. It needs:
+
+- **A boundary per agent:** its own sandbox, a network rule that denies everything by default, and its own secrets.
+- **Controlled egress:** tools and the internet only through a defined path.
+- **Identity and a budget per team** at the gateway.
+- **Room for many waiting sessions.** A waiting agent holds memory and uses little CPU, so memory is the main limit for these sessions.
+- **A way to start, pause and resume** sessions.
+- **Visibility:** tokens per team and model calls per agent.
+
+On VCF the agents and the models can run on the same platform. The agents run on VKS nodes without GPUs, the models on the VKS nodes with GPUs, and the gateway connects both. These are the building blocks that VCF offers for this runtime:
+
+- **A VKS cluster or a namespace per team**, each with its own quota.
+- **vSphere Pods** for code that an agent wrote. A vSphere Pod runs as a small virtual machine with its own kernel.
+- **Network isolation** per virtual private cloud (VPC) with VMware NSX, and network rules inside the VKS cluster.
+- **Self-service from VCF Automation**, so a team orders its workspace from a catalog.
+
+The VCF blog post above describes an open-source reference architecture for agents on VKS. It uses three rings of isolation: gVisor sandboxes, which run in user space, VKS nodes as virtual machines and network policies that deny traffic by default. The post [Running Agent Substrate on VMware vSphere Kubernetes Service](https://blogs.vmware.com/cloud-foundation/2026/11/10/running-agent-substrate-on-vmware-vsphere-kubernetes-service/) of 10 November 2026 shows how waiting agents are paused and resumed on VKS. The post states that the artifacts are not officially supported and are meant for demonstration only.
+
+The sizes on this page cover the GPU side. The CPU side for the agents is not part of them yet. I plan to add it when I have measured values for it.
 
 ## Why this page is calculated and not tested
 
@@ -65,7 +105,7 @@ The documented parts can be checked in the public sources named next to them. Th
 
 ## The stack in one picture
 
-<picture><source media="(max-width: 700px)" srcset="/images/private-ai-building-block/stack-portrait.svg"><img src="/images/private-ai-building-block/stack.svg" alt="The stack in five layers from top to bottom. Layer 1: a gateway with one address for all teams, an API key and a token budget per team, and one route per workload. Layer 2: NVIDIA Run:ai with five pools, one each for coding agents, agents, chatbot, RAG and long context, each with one model and one pool of instances. Layer 3: a vSphere Kubernetes Service cluster with one VKS node per server, and each VKS node gets all GPUs of its server. Layer 4: the ESX host with the GPUs in passthrough, so the VKS node owns the GPUs, its memory is fully reserved and there is no vMotion for it. Layer 5: two kinds of server, a server with 2, 4 or 8 PCIe cards and an HGX system with 8 GPUs on one board that all go to one VKS node." loading="lazy"></picture>
+<picture><source media="(max-width: 700px)" srcset="/images/private-ai-building-block/stack-portrait-light.svg"><img src="/images/private-ai-building-block/stack-light.svg" alt="The stack in five layers from top to bottom. Layer 1: a gateway with one address for all teams, an API key and a token budget per team, and one route per workload. Layer 2: NVIDIA Run:ai with five pools, one each for coding agents, agents, chatbot, RAG and long context, each with one model and one pool of instances. Layer 3: a vSphere Kubernetes Service cluster with one VKS node per server, and each VKS node gets all GPUs of its server. Layer 4: the ESX host with the GPUs in passthrough, so the VKS node owns the GPUs, its memory is fully reserved and there is no vMotion for it. Layer 5: two kinds of server, a server with 2, 4 or 8 PCIe cards and an HGX system with 8 GPUs on one board that all go to one VKS node." loading="lazy"></picture>
 
 The picture reads from the bottom to the top:
 
@@ -370,7 +410,12 @@ If you find an error, please [mail me](/imprint/).
 
 ## Change log
 
-**December 2026, second edition**
+**Edition 3, December 2026**
+
+- New: a section on where the agents run. It describes the agent loop, how long different agents run, what the runtime around the models needs and which building blocks VCF has for it, with one measured example from my lab.
+- From this edition on, changes are collected into editions. A correction is made at once and gets its own line here.
+
+**Edition 2, December 2026**
 
 - The page now says in the first person which choices are mine. A new section explains why the page is calculated and not tested, and how I worked with Claude on it.
 - The page now describes one architecture: NVIDIA Run:ai on VCF, with the GPUs in passthrough on the nodes of a VKS cluster. A picture shows the stack.
@@ -383,7 +428,7 @@ If you find an error, please [mail me](/imprint/).
 - Virtual GPUs and the accelerators from AMD and Intel are now a short section near the end. The table with a PCIe card of each partner and the AMD and Intel columns of the model table are gone.
 - Naming: the page uses the name AI Services in VCF instead of Private AI Services, as the [Broadcom product page](https://www.vmware.com/products/cloud-infrastructure/vcf-private-ai-services) does.
 
-**November 2026, first edition**
+**Edition 1, November 2026**
 
 - First edition with two card variants, two sizes (starter block and building block), open-weight models, a capacity model, four stages and power values.
 - Accelerators from AMD, Intel and NVIDIA, with a PCIe card of each partner in the model table.

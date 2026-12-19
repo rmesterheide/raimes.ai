@@ -66,8 +66,8 @@ params:
 
       Are you planning or designing a Private AI platform at enterprise scale and looking for a
       starting point? [The Enterprise Private AI Building Block](/building-block/) describes hardware
-      options for such a platform: accelerators, servers and the open-weight models that fit. I check
-      it about once a month.
+      options for such a platform: accelerators, servers and the open-weight models that fit.
+      Edition 3 also covers where the agents run. I check it about once a month.
 
   socialIcons:
     - name: github
