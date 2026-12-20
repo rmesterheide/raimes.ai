@@ -20,13 +20,15 @@ This picture shows all parts in one view. A browser starts my agent, the agent a
 
 [![Diagram from left to right. A browser starts the agent night-check, which runs as a pod on a VKS cluster with CPUs only. The model runs on a second VKS cluster with the GPU. The agent signs in at AgentMinder and gets a token. It asks Gemma 4 12B on an NVIDIA RTX A5000 GPU through agentgateway which tool to use. Then it sends the tool call to the AI Gateway. Allowed calls go through a tool server to VCF Operations or VCF Automation. The host command is refused with HTTP 403. Tokens per run: 7,851 in and 127 out with the normal note, 21,973 in and 273 out with the added instruction.](/images/agentminder-on-vks-a-first-agent-with-read-access/agents-and-models.svg)](/images/agentminder-on-vks-a-first-agent-with-read-access/agents-and-models.svg)
 
+The picture shows two callers: a test script with the identity `platform-observer`, which I use in tests 1 to 5, and the agent `night-check` with a language model from test 6.
+
 I started with a simple case: an agent that looks up what runs on the platform, and nothing more. My goal is secure agentic operations: AI helps to run the platform, and each agent has only the rights it needs. This post introduces the idea, the setup on VKS and six tests. At the end I show where the VCF AI Assistant fits in.
 
 {{< tldr >}}
 - **AgentMinder is an identity and access layer for AI agents.** It is a Broadcom product of its own, next to VCF. In my lab the two work well together, because they meet at open standards: certified Kubernetes on VKS, MCP for the tools and OAuth 2.0 for the tokens.
 - **It runs on a VKS cluster of its own in my lab.** The cluster was ready after 9 minutes, and the AgentMinder core after another 8.5 minutes of installation.
 - **A permission on the agent's page was not enough.** The test refused the agent until a policy on the tool server granted the same permission. AgentMinder calls such a permission an intent.
-- **The lab example:** through the AgentMinder AI Gateway, the component that checks each call, the agent got its status query answered. Its log query was refused with HTTP 403 and never reached the tool server.
+- **The lab example:** through the AgentMinder AI Gateway, the component that checks each call, my test agent got its status query answered. Its log query was refused with HTTP 403 and never reached the tool server.
 - **Taking the permission away works on a token that is already issued.** In two measurements the same token was refused 15 and 24 seconds after I changed the policy.
 - **Two ways to use AI in operations:** I ask the VCF AI Assistant questions in the console of VCF Operations. The agents that I build myself get their tools through AgentMinder, and each call is checked.
 - **The call of a misled model was stopped at the gateway.** In 5 of 5 runs an instruction in a note made the model try a command on the ESX host. The gateway refused it 5 of 5 times.
@@ -72,7 +74,7 @@ For the first three tests I entered two bindings by hand. No MCP server was conn
 
 The [support matrix](https://techdocs.broadcom.com/us/en/symantec-security-software/identity-security/agentminder/4-1/deploy/Installing/platform-support-matrix.html) lists VKS as one of the Kubernetes distributions. The [release notes of 4.1.2](https://techdocs.broadcom.com/us/en/symantec-security-software/identity-security/agentminder/4-1/releases/release-notes-4-1-2.html) name Kubernetes 1.35 as the minimum and 1.37 as certified.
 
-I gave AgentMinder its own Supervisor namespace and its own cluster, so that it does not share a cluster with the agents and the models.
+I gave AgentMinder its own Supervisor namespace and its own cluster, so that it does not share a cluster with the agents and the models. The agents run on a cluster with CPUs only, the models on a cluster with the GPU.
 
 | Step | In my lab | Time |
 |---|---|---|
@@ -184,13 +186,13 @@ A token is valid for a while. What happens when I remove the permission during t
 
 The token still contained `vcf_read` the whole time. The gateway asks for a decision on each call and does not rely on the token alone.
 
-Later the same day I repeated this with another agent and another intent. The existing token was refused after 24 seconds. A token that was issued without the intent did not gain it after a grant. The agent needed a new token for that. These are single measurements, so I plan with "within half a minute" and not with an exact value.
+Later the same day I repeated this with the agent `night-check` and another intent. The existing token was refused after 24 seconds. A token that was issued without the intent did not gain it after a grant. The agent needed a new token for that. These are single measurements, so I plan with "within half a minute" and not with an exact value.
 
 Changes to the tool bindings take another path. The gateway fetches them every 60 seconds. In my tests they arrived after 4, 19 and 60 seconds.
 
 ## Test 6: a model that follows the wrong instruction
 
-Until here a script sent the calls. A language model chooses its tools itself, and a text that it reads can mislead it. So I built a small second agent, `night-check`. It runs as a pod on VKS, reads the active alerts from VCF Operations through a tool server and writes a short report. For now I start it by hand. The model is Gemma 4 12B in the lab.
+Until here a script sent the calls. A language model chooses its tools itself, and a text that it reads can mislead it. So I built a small second agent, `night-check`. It runs as a pod on VKS, reads the active alerts from VCF Operations through a second tool server with six tools and writes a short report. For now I start it by hand. The model is Gemma 4 12B in the lab.
 
 `night-check` has its own identity in AgentMinder and no password for VCF. Its policy grants one intent, `ops_read`. The gateway lists four of six tools for it. The tools for logs and for host commands need other intents.
 
