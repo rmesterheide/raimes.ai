@@ -4,7 +4,7 @@ date: 2026-12-20T21:01:54+01:00
 draft: false
 written_with_claude: true
 cover:
-  image: "/images/covers/agentminder-on-vks-a-first-agent-with-read-access.jpg"
+  image: "/images/covers/agentminder-on-vks-a-first-agent-with-read-access-v2.jpg"
   alt: "AgentMinder on vSphere Kubernetes Service (VKS): identity and permissions for AI agents"
 categories: ["vmware"]
 tags: ["homelab", "vcf", "vks", "private-ai", "agentminder", "mcp", "claude-code"]
@@ -18,7 +18,7 @@ In my lab I decide alone what I try out. In an enterprise or in a regulated envi
 
 This picture shows all parts in one view. A browser starts my agent, the agent asks a model which tool to use, and AgentMinder checks every tool call before it reaches VCF. A click opens it in full size.
 
-[![Diagram from left to right. A browser starts the agent night-check, which runs as a pod on a VKS cluster with CPUs only. The model runs on a second VKS cluster with the GPU. The agent signs in at AgentMinder and gets a token. It asks Gemma 4 12B on an NVIDIA RTX A5000 GPU through agentgateway which tool to use. Then it sends the tool call to the AI Gateway. Allowed calls go through a tool server to VCF Operations or VCF Automation. The host command is refused with HTTP 403. Tokens per run: 7,851 in and 127 out with the normal note, 21,973 in and 273 out with the added instruction.](/images/agentminder-on-vks-a-first-agent-with-read-access/one-tool-call.svg)](/images/agentminder-on-vks-a-first-agent-with-read-access/one-tool-call.svg)
+[![Diagram from left to right. A browser starts the agent night-check, which runs as a pod on a VKS cluster with CPUs only. The model runs on a second VKS cluster with the GPU. The agent signs in at AgentMinder and gets a token. It asks Gemma 4 12B on an NVIDIA RTX A5000 GPU through agentgateway which tool to use. Then it sends the tool call to the AI Gateway. Allowed calls go through a tool server to VCF Operations or VCF Automation. The host command is refused with HTTP 403. Tokens per run: 7,851 in and 127 out with the normal note, 21,973 in and 273 out with the added instruction.](/images/agentminder-on-vks-a-first-agent-with-read-access/agents-and-models.svg)](/images/agentminder-on-vks-a-first-agent-with-read-access/agents-and-models.svg)
 
 I started with a simple case: an agent that looks up what runs on the platform, and nothing more. My goal is secure agentic operations: AI helps to run the platform, and each agent has only the rights it needs. This post introduces the idea, the setup on VKS and six tests. At the end I show where the VCF AI Assistant fits in.
 

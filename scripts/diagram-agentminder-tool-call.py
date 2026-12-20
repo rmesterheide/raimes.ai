@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from raimes_palette import theme
 T = theme("light"); B, O, G, R = (T.cat(c) for c in ("blue", "orange", "green", "red")); NAVY = T.brand.navy if hasattr(T.brand, "navy") else "#1b3a5c"
-OUT = os.path.join(ROOT, "static/images/agentminder-on-vks-a-first-agent-with-read-access/one-tool-call")
+OUT = os.path.join(ROOT, "static/images/agentminder-on-vks-a-first-agent-with-read-access/agents-and-models")
 W, H, BH, U, L = 1500, 860, 100, 190, 360   # U and L: top of the upper and lower row
 s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="-apple-system, Helvetica, Arial, sans-serif">',
      '<title>One tool call, from the client to the target</title>', '<defs>']
