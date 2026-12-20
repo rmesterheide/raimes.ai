@@ -40,7 +40,7 @@ According to the [overview in the documentation](https://techdocs.broadcom.com/u
 
 ## AgentMinder 101: how the parts fit together
 
-The names of the objects were new to me. This is how I explain them now:
+The names of the objects were new to me, and I needed some time to understand how they work together. This is how I explain them now, and I hope it helps you to understand them faster:
 
 | Object | In simple words | In my lab |
 |---|---|---|
