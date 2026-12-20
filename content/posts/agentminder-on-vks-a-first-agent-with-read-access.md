@@ -101,6 +101,8 @@ The answer was "0 allowed, 1 not allowed". The agent page describes what the age
 
 So the team that builds an agent can describe what it needs, and the team that owns the tool server has to agree.
 
+Niran Evenchen describes the same split in his post [Tanzu, AgentMinder, and the Difference Between a Bind and a Grant](https://www.niran.ai/blog/bind-is-not-a-grant). His agents run on Tanzu Platform, mine run on VKS.
+
 ## Test 2: read is granted, write is not
 
 Next I added the agent to the policy with **Grant**. `vcf_read` was now allowed. As a negative test I also selected `vcf_write` on the agent page and left the policy as it was.
@@ -258,6 +260,7 @@ The assistant does not run through AgentMinder in my lab. AgentMinder decides wh
 - [AI Resource Server Applications](https://techdocs.broadcom.com/us/en/symantec-security-software/identity-security/agentminder/4-1/configure/configuringagentminder/ai-resource-server-apps.html)
 - [Authorization policies for agents](https://techdocs.broadcom.com/us/en/symantec-security-software/identity-security/agentminder/4-1/configure/configuringagentminder/authorization-policies.html)
 - William Lam: [enabling the AI Assistant for VCF in VCF Operations](https://williamlam.com/2026/09/vcf-9-1-1-enabling-the-the-new-ai-assistant-for-vcf-in-vcf-operations.html)
+- Niran Evenchen: [Tanzu, AgentMinder, and the Difference Between a Bind and a Grant](https://www.niran.ai/blog/bind-is-not-a-grant) and [his lab](https://www.niran.ai/lab)
 - VMware blog: [a hands-on guide to secure private AI, part 4](https://blogs.vmware.com/cloud-foundation/2026/10/28/from-infrastructure-to-agents-a-hands-on-guide-to-secure-private-ai-with-broadcom-part-4/), with an agent on Tanzu Platform and AgentMinder on a VKS cluster
 
 How the models in this lab are served is in [NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service](/posts/run-ai-and-agentgateway-on-vks-gpu-fractions-and-one-gateway/).
