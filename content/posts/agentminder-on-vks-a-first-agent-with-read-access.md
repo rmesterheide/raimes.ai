@@ -23,7 +23,7 @@ This picture shows all parts in one view. A browser starts my agent, the agent a
 I started with a simple case: an agent that looks up what runs on the platform, and nothing more. My goal is secure agentic operations: AI helps to run the platform, and each agent has only the rights it needs. This post introduces the idea, the setup on VKS and six tests. At the end I show where the VCF AI Assistant fits in.
 
 {{< tldr >}}
-- **AgentMinder is an identity and access layer for AI agents.** It is a separate product with its own documentation, not a part of VCF.
+- **AgentMinder is an identity and access layer for AI agents.** It is a Broadcom product of its own, next to VCF. In my lab the two work well together, because they meet at open standards: certified Kubernetes on VKS, MCP for the tools and OAuth 2.0 for the tokens.
 - **It runs on a VKS cluster of its own in my lab.** The cluster was ready after 9 minutes, and the AgentMinder core after another 8.5 minutes of installation.
 - **A permission on the agent's page was not enough.** The test refused the agent until a policy on the tool server granted the same permission. AgentMinder calls such a permission an intent.
 - **The lab example:** through the AgentMinder AI Gateway, the component that checks each call, the agent got its status query answered. Its log query was refused with HTTP 403 and never reached the tool server.
