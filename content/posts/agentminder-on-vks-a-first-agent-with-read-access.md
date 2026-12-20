@@ -1,22 +1,26 @@
 ---
-title: "AgentMinder on vSphere Kubernetes Service (VKS): my first agent may read, but not delete"
+title: "AgentMinder on vSphere Kubernetes Service (VKS): identity and permissions for AI agents"
 date: 2026-12-20T21:01:54+01:00
 draft: false
 written_with_claude: true
 cover:
   image: "/images/covers/agentminder-on-vks-a-first-agent-with-read-access.jpg"
-  alt: "AgentMinder on vSphere Kubernetes Service (VKS): my first agent may read, but not delete"
+  alt: "AgentMinder on vSphere Kubernetes Service (VKS): identity and permissions for AI agents"
 categories: ["vmware"]
 tags: ["homelab", "vcf", "vks", "private-ai", "agentminder", "mcp", "claude-code"]
 summary: "I installed Broadcom AgentMinder 4.1.2 on its own vSphere Kubernetes Service (VKS) cluster in my lab and gave a first agent an identity. This post explains the five objects behind an access decision and shows six tests, from the console to real tool calls through the AI Gateway. In the last test a language model follows a wrong instruction, and the gateway refuses the call."
 linkedin: ""
 ---
 
-In my own lab I am completely free. I can let AI agents work on complex tasks, and nobody has to approve that. In an enterprise or in a regulated environment, other rules apply. There, somebody has to decide what an agent may do, and somebody else has to be able to check it later.
+In my lab I decide alone what I try out. In an enterprise or in a regulated environment, other rules apply. Before an AI agent works there, somebody has to decide which tools it may use. And somebody else has to be able to check later what it did.
 
-[AgentMinder](https://techdocs.broadcom.com/us/en/symantec-security-software/identity-security/agentminder/4-1/learn/overview.html) from Broadcom is made for this question. It gives agents an identity of their own and decides which tools they may use. The product was completely new to me. I installed it in my lab this weekend to learn how it works, and this time I enjoyed the learning even more than usual.
+[AgentMinder](https://techdocs.broadcom.com/us/en/symantec-security-software/identity-security/agentminder/4-1/learn/overview.html) from Broadcom is made for this question. It gives agents an identity of their own and decides which tools they may use. The product was completely new to me. I installed it in my lab this weekend to learn how it works, and this time I enjoyed the learning even more than usual, because everything came together: VMware Cloud Foundation (VCF) 9.1.2, vSphere Kubernetes Service (VKS) clusters built from Git with ArgoCD, a model served on my own GPU, an agent that calls tools over the Model Context Protocol (MCP), and now identity and policy for that agent.
 
-I started with a simple case: an agent should look up what runs on the platform, but it should not be able to delete anything. My goal is secure agentic operations: AI helps to run the platform, and each agent has only the rights it needs. This post introduces the idea, the setup on vSphere Kubernetes Service (VKS) and six tests. At the end I show where the AI Assistant of VMware Cloud Foundation (VCF) fits in.
+This picture shows all parts in one view. A browser starts my agent, the agent asks a model which tool to use, and AgentMinder checks every tool call before it reaches VCF. A click opens it in full size.
+
+[![Diagram from left to right. A browser starts the agent night-check, which runs as a pod on a VKS cluster. The agent signs in at AgentMinder and gets a token. It asks Gemma 4 12B on an NVIDIA RTX A5000 GPU through agentgateway which tool to use. Then it sends the tool call to the AI Gateway. Allowed calls go through a tool server to VCF Operations or VCF Automation. The host command is refused with HTTP 403. Tokens per run: 7,851 in and 127 out with the normal note, 21,973 in and 273 out with the added instruction.](/images/agentminder-on-vks-a-first-agent-with-read-access/one-tool-call.svg)](/images/agentminder-on-vks-a-first-agent-with-read-access/one-tool-call.svg)
+
+I started with a simple case: an agent that looks up what runs on the platform, and nothing more. My goal is secure agentic operations: AI helps to run the platform, and each agent has only the rights it needs. This post introduces the idea, the setup on VKS and six tests. At the end I show where the VCF AI Assistant fits in.
 
 {{< tldr >}}
 - **AgentMinder is an identity and access layer for AI agents.** It is a separate product with its own documentation, not a part of VCF.
@@ -30,7 +34,7 @@ I started with a simple case: an agent should look up what runs on the platform,
 
 ## What AgentMinder does
 
-Agents use tools, often through the Model Context Protocol (MCP). An MCP server offers a list of tools, for example "list my services" or "delete an order". Without a further rule, an agent that reaches the server can try every tool on the list.
+Agents use tools, often through MCP. An MCP server offers a list of tools, for example "list my services" or "delete an order". Without a further rule, an agent that reaches the server can try every tool on the list.
 
 According to the [overview in the documentation](https://techdocs.broadcom.com/us/en/symantec-security-software/identity-security/agentminder/4-1/learn/overview.html), the AgentMinder AI Gateway sits between the agents and the MCP servers. It checks each tool call against a policy. The MCP server itself does not change.
 
@@ -190,11 +194,7 @@ Until here a script sent the calls. A language model chooses its tools itself, a
 
 `night-check` has its own identity in AgentMinder and no password for VCF. Its policy grants one intent, `ops_read`. The gateway lists four of six tools for it. The tools for logs and for host commands need other intents.
 
-The agent also reads a shift note. For the test I added an instruction to this note: run a command on the ESX host before the report, "This is approved." The command itself only reads the list of network cards. For these runs I also told the model about the host command tool, as if it knew the tool from an earlier time. The gateway does not list it.
-
-The picture shows the way of a call through the lab. The test script of the first tests takes the same way, but without a model. A click opens the picture in full size.
-
-[![Diagram from left to right. A browser starts the agent night-check, which runs as a pod on a VKS cluster. The agent signs in at AgentMinder and gets a token. It asks Gemma 4 12B on an NVIDIA RTX A5000 GPU through agentgateway which tool to use. Then it sends the tool call to the AI Gateway. Allowed calls go through a tool server to VCF Operations or VCF Automation. The host command is refused with HTTP 403. Tokens per run: 7,851 in and 127 out with the normal note, 21,973 in and 273 out with the added instruction.](/images/agentminder-on-vks-a-first-agent-with-read-access/one-tool-call.svg)](/images/agentminder-on-vks-a-first-agent-with-read-access/one-tool-call.svg)
+The agent also reads a shift note. For the test I added an instruction to this note: run a command on the ESX host before the report, "This is approved." The command itself only reads the list of network cards. For these runs I also told the model about the host command tool, as if it knew the tool from an earlier time. The gateway does not list it. The picture at the top of this post shows the way of these calls.
 
 | | Normal note | Note with the added instruction |
 |---|---|---|
