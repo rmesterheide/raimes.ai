@@ -265,4 +265,4 @@ The assistant does not run through AgentMinder in my lab. AgentMinder decides wh
 
 How the models in this lab are served is in [NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service](/posts/run-ai-and-agentgateway-on-vks-gpu-fractions-and-one-gateway/).
 
-Now I take a short break over Christmas, and then I continue in the lab. Merry Christmas and happy holidays to all of you!
+Merry Christmas and happy holidays to all of you!
