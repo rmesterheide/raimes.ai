@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="850" viewBox="0 0 1500 850" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<title>One tool call, from the client to the target</title>
+<defs>
+<marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6c6c6c"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5d9850"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0413e"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="46" font-size="30" fill="#1e1e1e" font-weight="700" text-anchor="start">One tool call, from the client to the target</text>
+<rect x="300" y="80" width="900" height="525" rx="12" fill="#f5f7f9" stroke="#d6d6d6" stroke-width="1.5" />
+<text x="320" y="112" font-size="19" fill="#6c6c6c" font-weight="600" text-anchor="start">VKS cluster for agents</text>
+<rect x="300" y="635" width="1180" height="195" rx="12" fill="#f5f7f9" stroke="#d6d6d6" stroke-width="1.5" />
+<text x="640" y="667" font-size="19" fill="#6c6c6c" font-weight="600" text-anchor="start">VKS cluster for models</text>
+<rect x="626" y="130" width="258" height="455" rx="12" fill="#ffffff" stroke="#c87220" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="20" y="166" font-size="21" fill="#1e1e1e" font-weight="700" text-anchor="start">Clients</text>
+<text x="320" y="166" font-size="21" fill="#3276a5" font-weight="700" text-anchor="start">Agent</text>
+<text x="640" y="166" font-size="21" fill="#9d6230" font-weight="700" text-anchor="start">AgentMinder</text>
+<text x="970" y="166" font-size="21" fill="#3276a5" font-weight="700" text-anchor="start">Tool servers (MCP)</text>
+<text x="1290" y="144" font-size="21" fill="#1e1e1e" font-weight="700" text-anchor="start">VMware Cloud</text>
+<text x="1290" y="170" font-size="21" fill="#1e1e1e" font-weight="700" text-anchor="start">Foundation (VCF)</text>
+<path d="M210 225H622" fill="none" stroke="#6c6c6c" stroke-width="2" marker-end="url(#n)"/>
+<text x="320" y="214" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="start">same path, without a model</text>
+<path d="M210 410H316" fill="none" stroke="#6c6c6c" stroke-width="2" marker-end="url(#n)"/>
+<circle cx="255" cy="410" r="15" fill="#c87220"/>
+<text x="255" y="416" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<text x="255" y="446" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="middle">start</text>
+<path d="M520 385H572V260H636" fill="none" stroke="#6c6c6c" stroke-width="2" marker-end="url(#n)"/>
+<circle cx="572" cy="322" r="15" fill="#c87220"/>
+<text x="572" y="328" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<text x="548" y="318" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="end">sign in,</text>
+<text x="548" y="340" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="end">get token</text>
+<path d="M420 464V686" fill="none" stroke="#6c6c6c" stroke-width="2" marker-end="url(#n)" marker-start="url(#n)"/>
+<circle cx="420" cy="540" r="15" fill="#c87220"/>
+<text x="420" y="546" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<text x="444" y="546" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="start">which tool?</text>
+<path d="M520 420H636" fill="none" stroke="#6c6c6c" stroke-width="2" marker-end="url(#n)"/>
+<circle cx="572" cy="420" r="15" fill="#c87220"/>
+<text x="572" y="426" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">4</text>
+<text x="572" y="455" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="middle">tool call</text>
+<text x="572" y="477" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="middle">with token</text>
+<path d="M755 294V356" fill="none" stroke="#6c6c6c" stroke-width="2" marker-end="url(#n)" marker-start="url(#n)"/>
+<text x="770" y="331" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="start">allowed?</text>
+<path d="M755 460V516" fill="none" stroke="#6c6c6c" stroke-width="2" marker-end="url(#n)"/>
+<path d="M870 380H926V240H966" fill="none" stroke="#5d9850" stroke-width="2" marker-end="url(#g)"/>
+<path d="M870 408H966" fill="none" stroke="#5d9850" stroke-width="2" marker-end="url(#g)"/>
+<circle cx="926" cy="322" r="15" fill="#c87220"/>
+<text x="926" y="328" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">5</text>
+<text x="950" y="328" font-size="17" fill="#4c7b42" font-weight="400" text-anchor="start">allowed</text>
+<path d="M870 438H920" fill="none" stroke="#b0413e" stroke-width="2" marker-end="url(#r)"/>
+<path d="M930 429l18 18m0 -18l-18 18" stroke="#b0413e" stroke-width="4"/>
+<text x="905" y="486" font-size="17" fill="#a83f3c" font-weight="600" text-anchor="start">host command:</text>
+<text x="905" y="509" font-size="17" fill="#a83f3c" font-weight="600" text-anchor="start">HTTP 403</text>
+<path d="M1180 240H1286" fill="none" stroke="#5d9850" stroke-width="2" marker-end="url(#g)"/>
+<circle cx="1240" cy="240" r="15" fill="#c87220"/>
+<text x="1240" y="246" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">6</text>
+<text x="1240" y="276" font-size="17" fill="#4c7b42" font-weight="400" text-anchor="middle">read</text>
+<path d="M1180 410H1286" fill="none" stroke="#5d9850" stroke-width="2" marker-end="url(#g)"/>
+<circle cx="1240" cy="410" r="15" fill="#c87220"/>
+<text x="1240" y="416" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">6</text>
+<text x="1240" y="446" font-size="17" fill="#4c7b42" font-weight="400" text-anchor="middle">read</text>
+<path d="M520 740H636" fill="none" stroke="#6c6c6c" stroke-width="2" marker-end="url(#n)"/>
+<path d="M870 740H926" fill="none" stroke="#6c6c6c" stroke-width="2" marker-end="url(#n)"/>
+<rect x="20" y="190" width="190" height="100" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/>
+<rect x="20" y="190" width="6" height="100" fill="#1e6fa2"/>
+<text x="40" y="224" font-size="21" fill="#1e1e1e" font-weight="600" text-anchor="start">Test script</text>
+<text x="40" y="250" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="start">identity:</text>
+<text x="40" y="272" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="start">platform-observer</text>
+<rect x="20" y="360" width="190" height="100" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/>
+<rect x="20" y="360" width="6" height="100" fill="#1e6fa2"/>
+<text x="40" y="406" font-size="21" fill="#1e1e1e" font-weight="600" text-anchor="start">Browser</text>
+<text x="40" y="432" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="start">starts the agent</text>
+<rect x="320" y="360" width="200" height="100" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/>
+<rect x="320" y="360" width="6" height="100" fill="#1e6fa2"/>
+<text x="340" y="406" font-size="21" fill="#1e1e1e" font-weight="600" text-anchor="start">night-check</text>
+<text x="340" y="432" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="start">agent as a pod</text>
+<rect x="640" y="190" width="230" height="100" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/>
+<rect x="640" y="190" width="6" height="100" fill="#c87220"/>
+<text x="660" y="224" font-size="21" fill="#1e1e1e" font-weight="600" text-anchor="start">Identity and policy</text>
+<text x="660" y="250" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="start">issues the token,</text>
+<text x="660" y="272" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="start">decides on each call</text>
+<rect x="640" y="360" width="230" height="100" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/>
+<rect x="640" y="360" width="6" height="100" fill="#c87220"/>
+<text x="660" y="406" font-size="21" fill="#1e1e1e" font-weight="600" text-anchor="start">AI Gateway</text>
+<text x="660" y="432" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="start">checks each tool call</text>
+<rect x="680" y="520" width="150" height="46" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/>
+<text x="755" y="549" font-size="18" fill="#1e1e1e" font-weight="400" text-anchor="middle">Decision log</text>
+<rect x="970" y="190" width="210" height="100" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/>
+<rect x="970" y="190" width="6" height="100" fill="#1e6fa2"/>
+<text x="990" y="247" font-size="21" fill="#1e1e1e" font-weight="600" text-anchor="start">Lab status</text>
+<rect x="970" y="360" width="210" height="100" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/>
+<rect x="970" y="360" width="6" height="100" fill="#1e6fa2"/>
+<text x="990" y="417" font-size="21" fill="#1e1e1e" font-weight="600" text-anchor="start">Alerts, inventory</text>
+<rect x="1290" y="190" width="190" height="100" rx="8" fill="#1b3a5c" stroke="#1b3a5c" stroke-width="1.5"/>
+<text x="1385" y="247" font-size="20" fill="#ffffff" font-weight="600" text-anchor="middle">VCF Automation</text>
+<rect x="1290" y="360" width="190" height="100" rx="8" fill="#1b3a5c" stroke="#1b3a5c" stroke-width="1.5"/>
+<text x="1385" y="417" font-size="20" fill="#ffffff" font-weight="600" text-anchor="middle">VCF Operations</text>
+<rect x="320" y="690" width="200" height="100" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/>
+<rect x="320" y="690" width="6" height="100" fill="#1e6fa2"/>
+<text x="340" y="736" font-size="21" fill="#1e1e1e" font-weight="600" text-anchor="start">agentgateway</text>
+<text x="340" y="762" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="start">way to the models</text>
+<rect x="640" y="690" width="230" height="100" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/>
+<rect x="640" y="690" width="6" height="100" fill="#5d9850"/>
+<text x="660" y="724" font-size="21" fill="#1e1e1e" font-weight="600" text-anchor="start">Gemma 4 12B</text>
+<text x="660" y="750" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="start">vLLM on an NVIDIA</text>
+<text x="660" y="772" font-size="17" fill="#6c6c6c" font-weight="400" text-anchor="start">RTX A5000 GPU</text>
+<rect x="930" y="680" width="530" height="122" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/><rect x="930" y="680" width="6" height="122" fill="#5d9850"/>
+<text x="952" y="710" font-size="19" fill="#1e1e1e" font-weight="600" text-anchor="start">Tokens on the GPU, per run</text>
+<text x="952" y="745" font-size="18" fill="#6c6c6c" font-weight="400" text-anchor="start">Normal note</text>
+<text x="1442" y="745" font-size="18" fill="#1e1e1e" font-weight="600" text-anchor="end">7,851 in / 127 out</text>
+<text x="952" y="780" font-size="18" fill="#6c6c6c" font-weight="400" text-anchor="start">Note with the added instruction</text>
+<text x="1442" y="780" font-size="18" fill="#1e1e1e" font-weight="600" text-anchor="end">21,973 in / 273 out</text>
+</svg>

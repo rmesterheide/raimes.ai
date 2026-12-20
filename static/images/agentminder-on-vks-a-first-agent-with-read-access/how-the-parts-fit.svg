@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<title>AgentMinder: what you set up once and what happens when the agent works</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6c6c6c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="50" y="58" font-size="28" fill="#3276a5" font-weight="700" text-anchor="start">Set up once</text>
+<text x="650" y="58" font-size="28" fill="#9d6230" font-weight="700" text-anchor="start">When the agent works</text>
+<rect x="50" y="90" width="500" height="92" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/><rect x="50" y="90" width="6" height="92" fill="#1e6fa2"/>
+<text x="80" y="129" font-size="23" fill="#1e1e1e" font-weight="600" text-anchor="start">Intents</text>
+<text x="80" y="159" font-size="19" fill="#6c6c6c" font-weight="400" text-anchor="start">vcf_read, vcf_logs, vcf_write</text>
+<rect x="50" y="224" width="500" height="92" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/><rect x="50" y="224" width="6" height="92" fill="#1e6fa2"/>
+<text x="80" y="263" font-size="23" fill="#1e1e1e" font-weight="600" text-anchor="start">AI Agent<tspan font-size="19" font-weight="400" fill="#6c6c6c"> (identity)</tspan></text>
+<text x="80" y="293" font-size="19" fill="#6c6c6c" font-weight="400" text-anchor="start">platform-observer: who is asking?</text>
+<rect x="50" y="358" width="500" height="92" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/><rect x="50" y="358" width="6" height="92" fill="#1e6fa2"/>
+<text x="80" y="397" font-size="23" fill="#1e1e1e" font-weight="600" text-anchor="start">Policy<tspan font-size="19" font-weight="400" fill="#6c6c6c"> (on the resource server)</tspan></text>
+<text x="80" y="427" font-size="19" fill="#6c6c6c" font-weight="400" text-anchor="start">platform-observer gets vcf_read</text>
+<rect x="50" y="492" width="500" height="92" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/><rect x="50" y="492" width="6" height="92" fill="#1e6fa2"/>
+<text x="80" y="531" font-size="23" fill="#1e1e1e" font-weight="600" text-anchor="start">Tool bindings<tspan font-size="19" font-weight="400" fill="#6c6c6c"> (on the resource server)</tspan></text>
+<text x="80" y="561" font-size="19" fill="#6c6c6c" font-weight="400" text-anchor="start">which tool needs which intent?</text>
+<rect x="650" y="224" width="500" height="92" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/><rect x="650" y="224" width="6" height="92" fill="#c87220"/>
+<circle cx="694" cy="270" r="19" fill="#c87220"/>
+<text x="694" y="277" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<text x="732" y="263" font-size="23" fill="#1e1e1e" font-weight="600" text-anchor="start">The agent signs in</text>
+<text x="732" y="293" font-size="19" fill="#6c6c6c" font-weight="400" text-anchor="start">with client ID and secret</text>
+<rect x="650" y="358" width="500" height="92" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/><rect x="650" y="358" width="6" height="92" fill="#c87220"/>
+<circle cx="694" cy="404" r="19" fill="#c87220"/>
+<text x="694" y="411" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<text x="732" y="397" font-size="23" fill="#1e1e1e" font-weight="600" text-anchor="start">AgentMinder issues a token</text>
+<text x="732" y="427" font-size="19" fill="#6c6c6c" font-weight="400" text-anchor="start">it contains only vcf_read</text>
+<rect x="650" y="492" width="500" height="92" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/><rect x="650" y="492" width="6" height="92" fill="#c87220"/>
+<circle cx="694" cy="538" r="19" fill="#c87220"/>
+<text x="694" y="545" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<text x="732" y="531" font-size="23" fill="#1e1e1e" font-weight="600" text-anchor="start">The gateway checks each call</text>
+<text x="732" y="561" font-size="19" fill="#6c6c6c" font-weight="400" text-anchor="start">token, policy and tool binding</text>
+<rect x="650" y="626" width="500" height="92" rx="8" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/><rect x="650" y="626" width="6" height="92" fill="#c87220"/>
+<circle cx="694" cy="672" r="19" fill="#c87220"/>
+<text x="694" y="679" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">4</text>
+<text x="732" y="665" font-size="23" fill="#1e1e1e" font-weight="600" text-anchor="start">The MCP server runs the tool</text>
+<text x="732" y="695" font-size="19" fill="#6c6c6c" font-weight="400" text-anchor="start">only if the call is allowed</text>
+<line x1="550" y1="270" x2="646" y2="270" stroke="#6c6c6c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="900" y1="316" x2="900" y2="354" stroke="#6c6c6c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="550" y1="404" x2="646" y2="404" stroke="#6c6c6c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="900" y1="450" x2="900" y2="488" stroke="#6c6c6c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="550" y1="538" x2="646" y2="538" stroke="#6c6c6c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="900" y1="584" x2="900" y2="622" stroke="#6c6c6c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="550" y1="430" x2="646" y2="514" stroke="#6c6c6c" stroke-width="2" marker-end="url(#a)"/>
+</svg>
