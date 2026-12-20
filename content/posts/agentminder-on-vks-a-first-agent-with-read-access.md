@@ -259,3 +259,5 @@ The assistant does not run through AgentMinder in my lab. AgentMinder decides wh
 - VMware blog: [a hands-on guide to secure private AI, part 4](https://blogs.vmware.com/cloud-foundation/2026/10/28/from-infrastructure-to-agents-a-hands-on-guide-to-secure-private-ai-with-broadcom-part-4/), with an agent on Tanzu Platform and AgentMinder on a VKS cluster
 
 How the models in this lab are served is in [NVIDIA Run:ai and agentgateway on vSphere Kubernetes Service](/posts/run-ai-and-agentgateway-on-vks-gpu-fractions-and-one-gateway/).
+
+This is my last post before the holidays. Merry Christmas and happy holidays to all of you!
