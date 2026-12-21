@@ -9,7 +9,7 @@ cover:
 categories: ["vmware"]
 tags: ["homelab", "vcf", "vks", "private-ai", "agentminder", "mcp", "claude-code"]
 summary: "I installed Broadcom AgentMinder 4.1.2 on its own vSphere Kubernetes Service (VKS) cluster in my lab and gave a first agent an identity. This post explains the five objects behind an access decision and shows six tests, from the console to real tool calls through the AI Gateway. In the last test a language model follows a wrong instruction, and the gateway refuses the call."
-linkedin: ""
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7540653336799293441/"
 ---
 
 In my lab I decide alone what I try out. In an enterprise or in a regulated environment, other rules apply. Before an AI agent works there, somebody has to decide which tools it may use. And somebody else has to be able to check later what it did.
