@@ -2,5 +2,7 @@ public/
 resources/_gen/
 .hugo_build.lock
 .DS_Store
+# Stray build folder from a mistyped hugo call
+/--quiet/
 # Local working notes, kept outside this repo
 /CLAUDE.md

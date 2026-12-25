@@ -31,4 +31,9 @@ RewriteRule ^stats/today\.json$ stats/hit.php?json=1 [L]
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Added 2026-12-23. The site loads everything from itself; PaperMod and the layouts use inline
+  # scripts and styles, so 'unsafe-inline' stays. A new outside source (comments, embeds, a CDN)
+  # must be added here or the browser blocks it.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  Header always set X-Frame-Options "DENY"
 </IfModule>
