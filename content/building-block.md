@@ -1,7 +1,7 @@
 ---
 title: "The Enterprise Private AI Building Block"
 date: 2026-11-26T09:16:57+01:00
-lastmod: 2026-12-19T00:00:00+01:00
+lastmod: 2026-12-26T00:00:00+01:00
 draft: false
 url: /building-block/
 written_with_claude: true
@@ -137,7 +137,7 @@ Both sizes use the same parts:
 | Card, variant 1 | NVIDIA RTX PRO 6000 Blackwell Server Edition, 96 GB |
 | Card, variant 2 | NVIDIA H200 NVL, 141 GB |
 | Platform | VCF 9.1 |
-| GPU access | passthrough (DirectPath I/O) to the VKS VKS nodes |
+| GPU access | passthrough (DirectPath I/O) to the VKS nodes |
 | Scheduling and GPU sharing | NVIDIA Run:ai, with GPU fractions for small models |
 | Host network | 2 ports of 100 Gigabit Ethernet per server, two switches. It carries management, vMotion, storage and the requests to the models. |
 | Optional second network | a network with 200 or 400 Gbit/s per port for models that run across several servers, see below. |
@@ -299,7 +299,7 @@ I calculate with three kinds of HGX system, each time eight systems, of which se
 
 | System | Memory per GPU | Memory of one system | Power of 8 systems |
 |---|---:|---:|---:|
-| HGX H200 | 141 GB | 1,128 GB | 65 kW |
+| HGX H200 | 141 GB | 1,128 GB | 83 kW |
 | HGX B200 | 180 GB | 1,440 GB | 115 kW |
 | HGX B300 | 270 GB | 2,160 GB | 113 kW |
 
@@ -308,7 +308,7 @@ The large models of the model sets above need such a system: Qwen3-Coder-480B-A3
 Where the values for the HGX systems come from:
 
 - **Memory per GPU.** The [NVIDIA product page of the H200](https://www.nvidia.com/en-us/data-center/h200/) names 141 GB. The [page of the DGX B200](https://www.nvidia.com/en-us/data-center/dgx-b200/) names 1,440 GB for eight GPUs. The 270 GB of the B300 are part of the system name in the compatibility guide, as read on 11 December 2026.
-- **Power.** For the B200 and the B300 I use the values NVIDIA names for its own systems, the DGX B200 (14.3 kW) and the [DGX B300](https://www.nvidia.com/en-us/data-center/dgx-b300/) (about 14 kW). A system of another vendor can differ. For the HGX H200 I assume 8 kW per system.
+- **Power.** For the B200 and the B300 I use the values NVIDIA names for its own systems, the DGX B200 (14.3 kW) and the [DGX B300](https://www.nvidia.com/en-us/data-center/dgx-b300/) (about 14 kW). A system of another vendor can differ. For the HGX H200 I use the highest input NVIDIA names for the DGX H200 in its [user guide](https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html) (10.2 kW), as read on 23 December 2026.
 
 Five things that the stages depend on:
 
@@ -415,6 +415,7 @@ If you find an error, please [mail me](/imprint/).
 - New: a section on where the agents run. It describes the agent loop, how long different agents run, what the runtime around the models needs and which building blocks VCF has for it, with one measured example from my lab.
 - From this edition on, changes are collected into editions. A correction is made at once and gets its own line here.
 - 19 December 2026: the promise of a monthly check is off the page. The page changes in editions when the market or my lab gives a reason.
+- Correction of 26 December 2026: the power of eight HGX H200 systems is 83 kW and not 65 kW. I had assumed 8 kW per system. NVIDIA names up to 10.2 kW for its own system.
 
 **Edition 2, December 2026**
 
