@@ -64,7 +64,7 @@ jobs:
         run: |
           lftp -u "$SFTP_USER," \
             -e "set sftp:connect-program 'ssh -a -x -i ~/.ssh/id_ed25519 -o BatchMode=yes -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519'; \
-                mirror -R --delete --exclude ^asdlc-sizer/ --parallel=4 --verbose=1 public/ /public_html/; \
+                mirror -R --delete --exclude ^asdlc-sizer/ --exclude ^demos/ --parallel=4 --verbose=1 public/ /public_html/; \
                 quit" \
             "sftp://$SFTP_HOST:22"
       - name: Check live site
