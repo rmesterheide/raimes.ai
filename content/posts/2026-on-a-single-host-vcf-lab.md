@@ -10,7 +10,7 @@ cover:
 categories: ["vmware"]
 tags: ["homelab", "vcf", "vks", "private-ai"]
 summary: "Since 12 November 2026 my lab runs a complete VMware Cloud Foundation fleet on one physical host, built along William Lam's single-host path. This look back shows what ran on that one host in seven weeks, what I learned from it, what it cannot show, and how it compares with Holodeck for my purpose. It ends with a thank you."
-linkedin: ""
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7543591938596192256/"
 ---
 
 Since 12 November 2026 my lab runs a complete VMware Cloud Foundation (VCF) fleet on one physical host. I built it along the single-host path that William Lam documents in [VCF 9.1.1 - Single ESX Host for VCF Fleet, VCF Workload Domain or VCF Cluster](https://williamlam.com/2026/09/vcf-9-1-1-single-esx-host-for-vcf-fleet-vcf-workload-domain-or-vcf-cluster.html). When I look back at 2026, this setup is my personal highlight. This post explains why, using numbers from the lab.
