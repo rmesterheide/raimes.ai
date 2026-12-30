@@ -6,3 +6,6 @@ resources/_gen/
 /--quiet/
 # Local working notes, kept outside this repo
 /CLAUDE.md
+/EDITORIAL.md
+/UX-ROADMAP.md
+/SPRACHRUNDE-*.md
